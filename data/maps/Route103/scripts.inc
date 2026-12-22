@@ -35,6 +35,7 @@ Route103_EventScript_RivalMay::
 	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
 	waitmovement 0
 	msgbox Route103_Text_MayLetsBattle, MSGBOX_DEFAULT
+	call_if_unset FLAG_RECEIVED_RIVAL_FAKEMON, Route103_EventScript_MayGivesFakemon
 	switch VAR_STARTER_MON
 	case 0, Route103_EventScript_StartMayBattleTreecko
 	case 1, Route103_EventScript_StartMayBattleTorchic
@@ -52,11 +53,67 @@ Route103_EventScript_RivalBrendan::
 	applymovement LOCALID_ROUTE103_RIVAL, Common_Movement_Delay48
 	waitmovement 0
 	msgbox Route103_Text_BrendanLetsBattle, MSGBOX_DEFAULT
+	call_if_unset FLAG_RECEIVED_RIVAL_FAKEMON, Route103_EventScript_BrendanGivesFakemon
 	switch VAR_STARTER_MON
 	case 0, Route103_EventScript_StartBrendanBattleTreecko
 	case 1, Route103_EventScript_StartBrendanBattleTorchic
 	case 2, Route103_EventScript_StartBrendanBattleMudkip
 	end
+
+Route103_EventScript_MayGivesFakemon::
+	msgbox Route103_Text_MayGift, MSGBOX_DEFAULT
+	goto Route103_EventScript_GiveFakemon
+	end
+
+Route103_EventScript_BrendanGivesFakemon::
+	msgbox Route103_Text_BrendanGift, MSGBOX_DEFAULT
+	goto Route103_EventScript_GiveFakemon
+	end
+
+@ Starter Plante -> Fectre (Feu), Feu -> Geneau (Eau), Eau -> Acéteau (Plante)
+Route103_EventScript_GiveFakemon::
+	setvar VAR_0x8004, SPECIES_FECTRE
+	call_if_eq VAR_STARTER_MON, 1, Route103_EventScript_FakemonGeneau
+	call_if_eq VAR_STARTER_MON, 2, Route103_EventScript_FakemonAceteau
+	setvar VAR_0x8005, 2 @ SHINY_MODE_NEVER
+	random 2
+	call_if_eq VAR_RESULT, 0, Route103_EventScript_FakemonShiny
+	givemon VAR_0x8004, 5, ball=BALL_STRANGE, abilityNum=0, hpIv=31, atkIv=31, defIv=31, speedIv=31, spAtkIv=31, spDefIv=31, shinyMode=VAR_0x8005
+	setflag FLAG_RECEIVED_RIVAL_FAKEMON
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox Route103_Text_ReceivedFakemon, MSGBOX_DEFAULT
+	waitfanfare
+	return
+
+Route103_EventScript_FakemonGeneau::
+	setvar VAR_0x8004, SPECIES_GENEAU
+	return
+
+Route103_EventScript_FakemonAceteau::
+	setvar VAR_0x8004, SPECIES_ACETEAU
+	return
+
+Route103_EventScript_FakemonShiny::
+	setvar VAR_0x8005, 0 @ SHINY_MODE_ALWAYS
+	return
+
+Route103_Text_MayGift:
+	.string "FLORA: Attends! Tu n'as qu'un\n"
+	.string "POKéMON?\p"
+	.string "Les combats de DRESSEUR sont en\n"
+	.string "2 contre 2!\p"
+	.string "Tiens, prends celui-là!$"
+
+Route103_Text_BrendanGift:
+	.string "BRICE: Attends! Tu n'as qu'un\n"
+	.string "POKéMON?\p"
+	.string "Les combats de DRESSEUR sont en\n"
+	.string "2 contre 2!\p"
+	.string "Tiens, prends celui-là!$"
+
+Route103_Text_ReceivedFakemon:
+	.string "{PLAYER} reçoit {STR_VAR_1}!$"
 
 Route103_EventScript_StartMayBattleTreecko::
 	trainerbattle_no_intro TRAINER_MAY_ROUTE_103_TREECKO, Route103_Text_MayDefeated

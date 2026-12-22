@@ -110,15 +110,16 @@ static const u8 sStarterLabelCoords[STARTER_MON_COUNT][2] =
     {8, 4},
 };
 
-#define GRASS_STARTER (IS_FRLG ? SPECIES_BULBASAUR  : SPECIES_ACETEAU)
-#define FIRE_STARTER  (IS_FRLG ? SPECIES_CHARMANDER : SPECIES_FECTRE)
-#define WATER_STARTER (IS_FRLG ? SPECIES_SQUIRTLE   : SPECIES_GENEAU)
-
-static const u16 sStarterMon[STARTER_MON_COUNT] =
+// Les starters dépendent du sexe du joueur (ordre : Plante, Feu, Eau)
+static const u16 sStarterMon[GENDER_COUNT][STARTER_MON_COUNT] =
 {
-    GRASS_STARTER,
-    FIRE_STARTER,
-    WATER_STARTER,
+#if IS_FRLG
+    [MALE]   = { SPECIES_BULBASAUR, SPECIES_CHARMANDER, SPECIES_SQUIRTLE },
+    [FEMALE] = { SPECIES_BULBASAUR, SPECIES_CHARMANDER, SPECIES_SQUIRTLE },
+#else
+    [MALE]   = { SPECIES_BELLSPROUT, SPECIES_CHARMANDER, SPECIES_TOTODILE },
+    [FEMALE] = { SPECIES_CHIKORITA,  SPECIES_FENNEKIN,   SPECIES_MUDKIP },
+#endif
 };
 
 static const struct BgTemplate sBgTemplates[3] =
@@ -349,9 +350,9 @@ static const struct SpriteTemplate sSpriteTemplate_StarterCircle =
 // .text
 u16 GetStarterPokemon(u16 chosenStarterId)
 {
-    if (chosenStarterId > STARTER_MON_COUNT)
+    if (chosenStarterId >= STARTER_MON_COUNT)
         chosenStarterId = 0;
-    return sStarterMon[chosenStarterId];
+    return sStarterMon[gSaveBlock2Ptr->playerGender][chosenStarterId];
 }
 
 static void VblankCB_StarterChoose(void)

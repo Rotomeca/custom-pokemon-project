@@ -611,6 +611,7 @@ extern const u8 BattleScript_EffectFutureSight[];
 extern const u8 BattleScript_EffectTeleport[];
 extern const u8 BattleScript_EffectSoftboiled[];
 extern const u8 BattleScript_EffectSwallow[];
+extern const u8 BattleScript_EffectExifeu[];
 extern const u8 BattleScript_EffectOverwriteAbility[];
 extern const u8 BattleScript_EffectTorment[];
 extern const u8 BattleScript_EffectNonVolatileStatus[];

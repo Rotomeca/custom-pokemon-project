@@ -1156,6 +1156,31 @@ BattleScript_EffectHealingWishRestore:
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_EffectExifeu::
+	attackcanceler
+	jumpifability BS_ATTACKER, ABILITY_FLASH_FIRE, BattleScript_ExifeuDefense
+	callnative BS_ExifeuSetFlashFire
+	.4byte BattleScript_ButItFailed
+	attackanimation
+	waitanimation
+	copybyte gBattlerAbility, gBattlerAttacker
+	call BattleScript_AbilityPopUpOverwriteThenNormal
+	recordability BS_ATTACKER
+	printstring STRINGID_PKMNACQUIREDABILITY
+	waitmessage B_WAIT_TIME_LONG
+	trytoclearprimalweather
+	call BattleScript_TryRevertWeatherform
+	flushtextbox
+	tryendneutralizinggas
+	goto BattleScript_MoveEnd
+
+BattleScript_ExifeuDefense::
+	attackanimation
+	waitanimation
+	callnative BS_ExifeuRaiseDefense
+	trybattlerstatchange BS_ATTACKER, STAT_CHANGE_NO_FLAGS
+	goto BattleScript_MoveEnd
+
 BattleScript_EffectOverwriteAbility::
 	attackcanceler
 	accuracycheck

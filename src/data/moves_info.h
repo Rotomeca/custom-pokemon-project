@@ -16937,6 +16937,81 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Protect,
     },
 
+    [MOVE_HAUTE_PRESSION] =
+    {
+        .name = COMPOUND_STRING(
+            "Haute pression"
+        ),
+        .description = COMPOUND_STRING(
+            "Un jet qui perce l'Acier. Plus\n"
+            "puissant à partir du niveau 50."
+        ),
+        .effect = EFFECT_SUPER_EFFECTIVE_ON_ARG,
+        .power = 50,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .argument = { .type = TYPE_STEEL },
+        .priority = 0,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_HydroPump,
+    },
+
+    [MOVE_EXIFEU] =
+    {
+        .name = COMPOUND_STRING(
+            "Exifeu"
+        ),
+        .description = COMPOUND_STRING(
+            "Donne le talent Torche. S'il\n"
+            "l'a déjà, monte la Défense."
+        ),
+        .effect = EFFECT_EXIFEU,
+        .power = 0,
+        .type = TYPE_FIRE,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .priority = 0,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_SunnyDay,
+    },
+
+    [MOVE_COLOPLANTE] =
+    {
+        .name = COMPOUND_STRING(
+            "Coloplante"
+        ),
+        .description = COMPOUND_STRING(
+            "Un coup de liane, bien plus fort\n"
+            "à partir du niveau 50."
+        ),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_GRASS,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .priority = 0,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_PowerWhip,
+    },
+
     [MOVE_FLYING_PRESS] =
     {
         .name = COMPOUND_STRING(

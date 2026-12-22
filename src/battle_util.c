@@ -6308,6 +6308,11 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
     enum BattlerId battlerDef = ctx->battlerDef;
     enum Move move = ctx->move;
 
+    if (move == MOVE_HAUTE_PRESSION)
+        return gBattleMons[battlerAtk].level < 50 ? 50 : 80;
+    if (move == MOVE_COLOPLANTE)
+        return gBattleMons[battlerAtk].level < 50 ? 40 : 100;
+
     if (move == MOVE_HYDROLECULE)
     {
         enum Type second;

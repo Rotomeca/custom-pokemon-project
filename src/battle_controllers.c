@@ -152,7 +152,7 @@ void SetUpBattleVarsAndBirchZigzagoon(void)
     BattleAI_SetupFlags();
 
     if (!IS_FRLG && gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
-        CreateWildMon(SPECIES_MEOWTH_GALAR, 2);
+        CreateWildMon(SPECIES_TANDEMAUS, 2);
 }
 
 void InitBattleControllers(void)

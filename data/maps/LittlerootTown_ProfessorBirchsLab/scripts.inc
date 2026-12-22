@@ -515,6 +515,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls
 	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls
+	call LittlerootTown_ProfessorBirchsLab_EventScript_GiveElementalMonkey
 	setvar VAR_BIRCH_LAB_STATE, 5
 	setflag FLAG_ADVENTURE_STARTED
 	setvar VAR_OLDALE_TOWN_STATE, 1
@@ -522,6 +523,45 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
 	setvar VAR_LITTLEROOT_TOWN_STATE, 3
 	releaseall
 	end
+
+@ Le singe élémentaire du type qui manque à l'équipe
+LittlerootTown_ProfessorBirchsLab_EventScript_GiveElementalMonkey::
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	setvar VAR_0x8004, SPECIES_PANPOUR @ Plante + Feu : il manque l'Eau
+	setvar VAR_0x8005, MOVE_HAUTE_PRESSION
+	call_if_eq VAR_STARTER_MON, 1, LittlerootTown_ProfessorBirchsLab_EventScript_MonkeyPansage
+	call_if_eq VAR_STARTER_MON, 2, LittlerootTown_ProfessorBirchsLab_EventScript_MonkeyPansear
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_TakeThisMonkey, MSGBOX_DEFAULT
+	givemon VAR_0x8004, 5, ball=BALL_PREMIER, abilityNum=2, move4=VAR_0x8005, shinyMode=0 @ 0 = toujours shiny
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	playfanfare MUS_OBTAIN_ITEM
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_ReceivedMonkey, MSGBOX_DEFAULT
+	waitfanfare
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_MonkeyPansage::
+	setvar VAR_0x8004, SPECIES_PANSAGE
+	setvar VAR_0x8005, MOVE_COLOPLANTE
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_MonkeyPansear::
+	setvar VAR_0x8004, SPECIES_PANSEAR
+	setvar VAR_0x8005, MOVE_EXIFEU
+	return
+
+LittlerootTown_ProfessorBirchsLab_Text_TakeThisMonkey:
+	.string "PROF. SEKO: Oh! Avant que tu partes,\n"
+	.string "tiens, je te confie ce POKéMON.\p"
+	.string "Avoir un POKéMON Feu, Eau et Plante\n"
+	.string "dans ton équipe est une bonne\l"
+	.string "synergie.\p"
+	.string "N'hésite pas à expérimenter aussi\n"
+	.string "les combats de mille et une façons!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ReceivedMonkey:
+	.string "{PLAYER} reçoit {STR_VAR_1}!$"
 
 LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese, MSGBOX_DEFAULT

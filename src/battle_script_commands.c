@@ -11038,6 +11038,34 @@ bool32 CanFireMoveThawTarget(enum Move move, enum Type moveType)
     return GetConfig(B_HIT_THAW) >= GEN_3 && moveType == TYPE_FIRE && GetMovePower(move) != 0;
 }
 
+// Exifeu : le lanceur (qui est aussi la cible) prend le talent Torche
+void BS_ExifeuSetFlashFire(void)
+{
+    NATIVE_ARGS(const u8 *failInstr);
+    enum BattlerId battler = gBattlerAttacker;
+
+    if (gAbilitiesInfo[gBattleMons[battler].ability].cantBeOverwritten)
+    {
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
+    }
+
+    if (gBattleMons[battler].volatiles.neutralizingGas)
+        gSpecialStatuses[battler].neutralizingGasRemoved = TRUE;
+
+    RemoveAbilityFlags(battler);
+    gBattleScripting.abilityPopupOverwrite = gBattleMons[battler].ability;
+    gBattleMons[battler].ability = gBattleMons[battler].volatiles.overwrittenAbility = ABILITY_FLASH_FIRE;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_ExifeuRaiseDefense(void)
+{
+    NATIVE_ARGS();
+    SetStatChange(gBattlerAttacker, STAT_DEF, 1);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_CheckParentalBondCounter(void)
 {
     NATIVE_ARGS(u8 counter, const u8 *jumpInstr);
