@@ -1914,6 +1914,18 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_INSTABLE] =
+    {
+        .name = _("Instable"),
+        .description = COMPOUND_STRING(
+            "Explose au contact."
+        ),
+        .aiRating = 4,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
     [ABILITY_DARK_AURA] =
     {
         .name = _("Aura Ténébreuse"),

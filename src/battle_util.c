@@ -528,6 +528,7 @@ void HandleAction_UseMove(void)
     {
         gBattleStruct->battlerState[battler].wasAboveHalfHp = gBattleMons[battler].hp > gBattleMons[battler].maxHP / 2;
         gBattleMons[battler].volatiles.activateDancer = FALSE;
+        gBattleMons[battler].volatiles.activateInstable = FALSE;
     }
 
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
@@ -2898,8 +2899,36 @@ static bool32 IsRestrictedAbility(enum BattlerId battler, enum Ability ability)
         || GetSpeciesAbility(gBattleMons[battler].species, 2) == ability;
 }
 
+static bool32 TryInstable(void)
+{
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (!gBattleMons[battler].volatiles.activateInstable)
+            continue;
+
+        gBattleMons[battler].volatiles.activateInstable = FALSE;
+        if (!IsBattlerAlive(battler))
+            continue;
+
+        gSpecialStatuses[battler].dancerUsedMove = TRUE; // attaque gratuite : ni PP ni attaque mémorisée
+        gSpecialStatuses[battler].backUpTarget = gBattleStruct->moveTarget[battler] + 1;
+        gBattlerTarget = gBattlerAttacker;
+        gBattlerAttacker = gBattlerAbility = battler;
+        gCalledMove = MOVE_EXPLOSION;
+        gLastUsedAbility = ABILITY_INSTABLE;
+        RecordAbilityBattle(battler, ABILITY_INSTABLE);
+        BattleScriptExecute(BattleScript_DancerActivates);
+        return TRUE;
+    }
+
+    return FALSE;
+}
+
 static bool32 TryDancer(void)
 {
+    if (TryInstable())
+        return TRUE;
+
     u32 order = 0;
     enum BattlerId dancerBattler = MAX_BATTLERS_COUNT;
 
@@ -4070,6 +4099,12 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     effect++;
                 }
             }
+            break;
+        case ABILITY_INSTABLE:
+            if (IsBattlerAlive(gBattlerTarget)
+             && IsBattlerTurnDamaged(gBattlerTarget, EXCLUDING_SUBSTITUTES)
+             && !CanBattlerAvoidContactEffects(gBattlerAttacker, gBattlerTarget, GetBattlerAbility(gBattlerAttacker), GetBattlerHoldEffect(gBattlerAttacker), move))
+                gBattleMons[gBattlerTarget].volatiles.activateInstable = TRUE;
             break;
         case ABILITY_ROUGH_SKIN:
         case ABILITY_IRON_BARBS:

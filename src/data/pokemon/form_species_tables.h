@@ -2568,3 +2568,15 @@ static const u16 sTerapagosFormSpeciesIdTable[] = {
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_TERAPAGOS
+
+static const u16 sGarmissileFormSpeciesIdTable[] = {
+    SPECIES_GARMISSILE,
+    SPECIES_GARMISSILE_ROUGE,
+    FORM_SPECIES_END,
+};
+
+static const u16 sPoirmeFormSpeciesIdTable[] = {
+    SPECIES_POIRME,
+    SPECIES_POIRME_MINE,
+    FORM_SPECIES_END,
+};
