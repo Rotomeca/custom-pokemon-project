@@ -666,3 +666,24 @@ void Script_GiveRandomBerry(struct ScriptContext *ctx)
 
     gSpecialVar_Result = BerryTypeToItemId(RandomUniform(RNG_RANDOM_BERRY, loBerry, hiBerry));
 }
+
+// Les deux oeufs de Souriverte offerts par les facteurs (VAR_0x8004 : 0 ou 1)
+u16 GiveFacteurEgg(void)
+{
+    static const enum Move moves[2][MAX_MON_MOVES] = {
+        { MOVE_UPPER_HAND, MOVE_POUND, MOVE_SAND_ATTACK, MOVE_NONE },
+        { MOVE_FUSION_FLARE, MOVE_SAPPY_SEED, MOVE_ROCK_POLISH, MOVE_SPARKLY_SWIRL },
+    };
+    struct Pokemon mon;
+    u32 egg = gSpecialVar_0x8004 != 0;
+    u32 abilityNum = egg ? 2 : Random() % 2; // le second a le talent caché
+    enum PokeBall ball = BALL_STRANGE;
+
+    CreateEgg(&mon, GetRandomSpeciesForm(SPECIES_SOURIVERTE), TRUE);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(&mon, moves[egg][i], i);
+    SetMonData(&mon, MON_DATA_ABILITY_NUM, &abilityNum);
+    SetMonData(&mon, MON_DATA_POKEBALL, &ball);
+
+    return GiveCapturedMonToPlayer(&mon);
+}

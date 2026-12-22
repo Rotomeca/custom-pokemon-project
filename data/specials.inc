@@ -17,6 +17,7 @@
 		.align 2
 gSpecials::
 .endif
+	def_special GiveFacteurEgg
 	def_special HealPlayerParty
 	def_special SetCableClubWarp
 	def_special DoCableClubWarp, waitstate=TRUE

@@ -400,3 +400,49 @@ LavaridgeTown_Gym_1F_Text_FlanneryRematchNeedTwoMons:
 	.string "POKéMON qui peut se battre?\p"
 	.string "Désolée, mais je ne me battrai pas tant\n"
 	.string "que tu n'en auras pas au moins deux.$"
+
+LavaridgeTown_Gym_1F_EventScript_Facteur::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_FACTEUR_EGG_LAVARIDGE, LavaridgeTown_Gym_1F_EventScript_FacteurDone
+	msgbox LavaridgeTown_Gym_1F_Text_FacteurHello, MSGBOX_DEFAULT
+	goto LavaridgeTown_Gym_1F_EventScript_FacteurGive
+
+LavaridgeTown_Gym_1F_EventScript_FacteurGive::
+	setvar VAR_0x8004, 1
+	specialvar VAR_RESULT, GiveFacteurEgg
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, LavaridgeTown_Gym_1F_EventScript_FacteurFull
+	setflag FLAG_RECEIVED_FACTEUR_EGG_LAVARIDGE
+	playfanfare MUS_OBTAIN_ITEM
+	message LavaridgeTown_Gym_1F_Text_FacteurGot
+	waitmessage
+	waitfanfare
+	msgbox LavaridgeTown_Gym_1F_Text_FacteurCare, MSGBOX_DEFAULT
+	release
+	end
+
+LavaridgeTown_Gym_1F_EventScript_FacteurFull::
+	msgbox LavaridgeTown_Gym_1F_Text_FacteurFull, MSGBOX_DEFAULT
+	release
+	end
+
+LavaridgeTown_Gym_1F_EventScript_FacteurDone::
+	msgbox LavaridgeTown_Gym_1F_Text_FacteurCare, MSGBOX_DEFAULT
+	release
+	end
+
+LavaridgeTown_Gym_1F_Text_FacteurGot:
+	.string "{PLAYER} reçoit un OEUF!$"
+
+LavaridgeTown_Gym_1F_Text_FacteurFull:
+	.string "Tu n'as plus aucune place!\n"
+	.string "Reviens quand tu en auras.$"
+
+LavaridgeTown_Gym_1F_Text_FacteurHello:
+	.string "Un colis pour toi!\p"
+	.string "Il est resté bien au chaud. Ça tombe\n"
+	.string "bien, avec ce qu'il y a dedans!$"
+
+LavaridgeTown_Gym_1F_Text_FacteurCare:
+	.string "Prends soin de cet OEUF.\n"
+	.string "Il éclora à force de marcher.$"

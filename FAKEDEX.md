@@ -148,7 +148,7 @@
 - **Types :** Normal / Plante
 - **Talents :** Fuite / Ramassage ; caché : Sécheresse
 - **Stats :** PV 55, Att 81, Déf 60, AtqS 50, DéfS 70, Vit 97 (total 413)
-- **Évolution :** Escarchaud avec la Pierre Feu
+- **Évolution :** Escarchaud avec la Pierre Feu, Sourifier au niveau 30
 - **Capture / EXP :** 255 / 57 ; croissance : FAST
 - **Sexe / taille / poids :** PERCENT_FEMALE(50) ; 0.4 m ; 2.3 kg
 - **Par niveau :** 1 Écras'Face, 1 Jet de Sable, 3 Mimi-Queue, 5 Morsure, 8 Rugissement, 12 Poudre Toxik, 12 Para-Spore, 12 Poudre Dodo, 18 Tunnel, 24 Vampirisme, 29 Croc de Mort, 35 Larcin, 45 Queue de Fer, 51 Racines, 62 Queue-Poison, 75 Tranche-Nuit, 85 Crocs Éclair, 95 Crocs Givre, 95 Crocs Feu, 99 Tête de Fer
@@ -164,3 +164,14 @@
 - **Sexe / taille / poids :** PERCENT_FEMALE(25) ; 1.5 m ; 15.3 kg
 - **Par niveau :** Évo. Magmacho, Évo. Rempart Brûlant, 1 Écras'Face, 1 Groz'Yeux, 1 Pistolet à O, 1 Laser Glace, 20 Bulles d'O, 20 Sécrétion, 23 Abîme, 28 Jet-Pierres, 32 Séisme, 33 Gaz Toxik, 40 Toxik, 45 Destruction, 46 Éboulement, 52 Clonage, 60 Conversion 2, 70 Tempête Sable, 70 Aurore, 80 Camouflage, 90 Giclédo, 99 Rayon Gemme
 - **CT :** Plénitude, Toxik, Gonflette, Puiss. Cachée, Zénith, Provoc, Ultralaser, Mur Lumière, Abri, Giga-Sangsue, Rune Protect, Frustration, Lance-Soleil, Tonnerre, Séisme, Protection, Lance-Flammes, Déflagration, Tomberoche, Tourmente, Force Cachée, Repos, Attraction, Larcin, Saisie, Surchauffe, Surf, Force, Flash, Éclate-Roc, Cascade, Plongée, Exploforce, Saumure, Rayon Chargé, Ténacité, Feu Follet, Embargo, Explosion, Giga Impact, Poliroche, Avalanche, Gyroballe, Piège de Roc, Éboulement, Blabla Dodo, Vantardise, Clonage, Luminocanon
+
+## Sourifier (n° 1592)
+
+- **Types :** Normal / Fée
+- **Talents :** Toison Herbue / Infiltration ; caché : Créa-Herbe
+- **Stats :** PV 50, Att 110, Déf 55, AtqS 110, DéfS 50, Vit 130 (total 505)
+- **Évolution :** aucune
+- **Capture / EXP :** 127 / 116 ; croissance : MEDIUM_SLOW
+- **Sexe / taille / poids :** PERCENT_FEMALE(50) ; 0.6 m ; 3.3 kg
+- **Par niveau :** Évo. Solherbe, 1 Écras'Face, 1 Jet de Sable, 1 Mimi-Queue, 2 Morsure, 5 Rugissement, 13 Poudre Toxik, 13 Para-Spore, 13 Poudre Dodo, 25 Tunnel, 30 Vampirisme, 34 Croc de Mort, 35 Larcin, 45 Queue de Fer, 51 Racines, 53 Phytomixeur, 62 Queue-Poison, 75 Tranche-Nuit, 85 Crocs Éclair, 95 Crocs Givre, 95 Crocs Feu, 97 Éco-Sphère, 99 Tête de Fer
+- **CT :** Draco-Griffe, Balle Graine, Puiss. Cachée, Zénith, Provoc, Abri, Danse Pluie, Giga-Sangsue, Rune Protect, Queue de Fer, Retour, Reflet, Protection, Aéropique, Tourmente, Façade, Force Cachée, Repos, Attraction, Larcin, Échange, Saisie, Coupe, Éco-Sphère, Faux-Chage, Ténacité, Représailles, Danse Lames, Luminocanon

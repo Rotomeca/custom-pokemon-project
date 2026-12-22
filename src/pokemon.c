@@ -6813,5 +6813,7 @@ enum Species GetRandomSpeciesForm(enum Species species)
 {
     if (species == SPECIES_SOURIVERTE)
         return SPECIES_SOURIVERTE + Random() % (SPECIES_SOURIVERTE_5 - SPECIES_SOURIVERTE + 1);
+    if (species == SPECIES_SOURIFIER)
+        return SPECIES_SOURIFIER + Random() % (SPECIES_SOURIFIER_5 - SPECIES_SOURIFIER + 1);
     return species;
 }

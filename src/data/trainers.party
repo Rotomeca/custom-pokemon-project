@@ -16949,3 +16949,66 @@ AI: Basic Trainer
 Kyogre
 Level: 5
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+=== TRAINER_FACTEUR ===
+Name: FACTEUR
+Class: Gentleman
+Pic: Gentleman
+Gender: Male
+Music: Male
+Double Battle: Yes
+AI: Smart Trainer
+
+SPECIES_SOURIVERTE @ Heat Rock
+Ability: Drought
+Level: 20
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Sleep Powder
+- Leaf Blade
+- Super Fang
+- Protect
+
+SPECIES_SOURIVERTE_3 @ Focus Sash
+Ability: Pickup
+Level: 20
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Rage Powder
+- Helping Hand
+- Stun Spore
+- Upper Hand
+
+SPECIES_ESCARCHAUD @ Sitrus Berry
+Ability: Limber
+Level: 20
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Burning Bulwark
+- Magmacho
+- Heat Wave
+- Scald
+
+SPECIES_MELTAN @ Eviolite
+Ability: Magnet Pull
+Level: 20
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Thunder Wave
+- Flash Cannon
+- Thunderbolt
+- Protect
+
+SPECIES_TYPE_NULL @ Eviolite
+Ability: Battle Armor
+Level: 20
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Swords Dance
+- Double-Edge
+- Iron Head
+- Protect
+
+SPECIES_DRAMPA @ Drampanite
+Ability: Berserk
+Level: 20
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Thunder
+- Hyper Voice
+- Draco Meteor
+- Protect

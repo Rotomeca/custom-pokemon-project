@@ -93,3 +93,73 @@ PetalburgCity_PokemonCenter_1F_Text_MudkipIsWaterType:
 	.string "Mais il est faible contre les POKéMON\n"
 	.string "des types PLANTE et ELECTRIK.$"
 
+
+PetalburgCity_PokemonCenter_1F_EventScript_Facteur::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_FACTEUR_EGG_PETALBURG, PetalburgCity_PokemonCenter_1F_EventScript_FacteurDone
+	goto_if_defeated TRAINER_FACTEUR, PetalburgCity_PokemonCenter_1F_EventScript_FacteurGive
+	msgbox PetalburgCity_PokemonCenter_1F_Text_FacteurBadDay, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PetalburgCity_PokemonCenter_1F_EventScript_FacteurRefuse
+	trainerbattle_no_intro TRAINER_FACTEUR, PetalburgCity_PokemonCenter_1F_Text_FacteurDefeat
+	msgbox PetalburgCity_PokemonCenter_1F_Text_FacteurSorry, MSGBOX_DEFAULT
+	goto PetalburgCity_PokemonCenter_1F_EventScript_FacteurGive
+
+PetalburgCity_PokemonCenter_1F_EventScript_FacteurRefuse::
+	msgbox PetalburgCity_PokemonCenter_1F_Text_FacteurLater, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgCity_PokemonCenter_1F_EventScript_FacteurGive::
+	setvar VAR_0x8004, 0
+	specialvar VAR_RESULT, GiveFacteurEgg
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, PetalburgCity_PokemonCenter_1F_EventScript_FacteurFull
+	setflag FLAG_RECEIVED_FACTEUR_EGG_PETALBURG
+	playfanfare MUS_OBTAIN_ITEM
+	message PetalburgCity_PokemonCenter_1F_Text_FacteurGot
+	waitmessage
+	waitfanfare
+	msgbox PetalburgCity_PokemonCenter_1F_Text_FacteurCare, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgCity_PokemonCenter_1F_EventScript_FacteurFull::
+	msgbox PetalburgCity_PokemonCenter_1F_Text_FacteurFull, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgCity_PokemonCenter_1F_EventScript_FacteurDone::
+	msgbox PetalburgCity_PokemonCenter_1F_Text_FacteurCare, MSGBOX_DEFAULT
+	release
+	end
+
+PetalburgCity_PokemonCenter_1F_Text_FacteurGot:
+	.string "{PLAYER} reçoit un OEUF!$"
+
+PetalburgCity_PokemonCenter_1F_Text_FacteurFull:
+	.string "Tu n'as plus aucune place!\n"
+	.string "Reviens quand tu en auras.$"
+
+PetalburgCity_PokemonCenter_1F_Text_FacteurBadDay:
+	.string "J'ai passé une journée affreuse!\p"
+	.string "Des colis perdus, des POKéMON qui me\n"
+	.string "courent après, et la pluie en prime!\p"
+	.string "J'ai bien un colis pour toi, mais il\n"
+	.string "faut d'abord que je me défoule.\p"
+	.string "Je te préviens: je suis très fort!\n"
+	.string "Tu m'affrontes?$"
+
+PetalburgCity_PokemonCenter_1F_Text_FacteurLater:
+	.string "Sage décision.\n"
+	.string "Reviens quand tu seras prêt.$"
+
+PetalburgCity_PokemonCenter_1F_Text_FacteurDefeat:
+	.string "Eh bien... Ça fait du bien!$"
+
+PetalburgCity_PokemonCenter_1F_Text_FacteurSorry:
+	.string "Désolé pour mon humeur.\n"
+	.string "Voici ton colis. Il est fragile!$"
+
+PetalburgCity_PokemonCenter_1F_Text_FacteurCare:
+	.string "Prends soin de cet OEUF.\n"
+	.string "Il éclora à force de marcher.$"

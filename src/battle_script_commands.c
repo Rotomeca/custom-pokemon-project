@@ -3047,6 +3047,10 @@ void SetMoveEffect(enum BattlerId battlerAtk, enum BattlerId effectBattler, enum
     case MOVE_EFFECT_SANDSTORM:
     case MOVE_EFFECT_HAIL:
     {
+        // Solherbe n'appelle le soleil que sur un Champ Herbu
+        if (gCurrentMove == MOVE_SOLHERBE && !(gFieldStatuses & STATUS_FIELD_GRASSY_TERRAIN))
+            break;
+
         u8 weather = 0, msg = 0;
         switch (moveEffect)
         {

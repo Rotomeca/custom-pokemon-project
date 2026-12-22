@@ -918,6 +918,7 @@ enum __attribute__((packed)) Move
     MOVE_EXIFEU,
     MOVE_COLOPLANTE,
     MOVE_MAGMACHO,
+    MOVE_SOLHERBE,
     MOVES_COUNT_CUSTOM,
 
     MOVES_COUNT = MOVES_COUNT_CUSTOM,

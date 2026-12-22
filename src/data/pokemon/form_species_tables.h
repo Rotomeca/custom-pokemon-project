@@ -2589,3 +2589,12 @@ static const u16 sSouriverteFormSpeciesIdTable[] = {
     SPECIES_SOURIVERTE_5,
     FORM_SPECIES_END,
 };
+
+static const u16 sSourifierFormSpeciesIdTable[] = {
+    SPECIES_SOURIFIER,
+    SPECIES_SOURIFIER_2,
+    SPECIES_SOURIFIER_3,
+    SPECIES_SOURIFIER_4,
+    SPECIES_SOURIFIER_5,
+    FORM_SPECIES_END,
+};

@@ -13,4 +13,6 @@ void Script_GetChosenMonDefensiveEVs(void);
 void Script_GetChosenMonOffensiveIVs(void);
 void Script_GetChosenMonDefensiveIVs(void);
 
+u16 GiveFacteurEgg(void);
+
 #endif // GUARD_SCRIPT_POKEMON_UTIL_H
