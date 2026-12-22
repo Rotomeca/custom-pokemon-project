@@ -3433,4 +3433,25 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
             "capacité, il brûle l'adversaire."
         ),
     },
+
+    [ABILITY_TOXIC_NECTAR] =
+    {
+        .name = _("Nectar Toxique"),
+        .description = COMPOUND_STRING(
+            "Peut empoisonner au contact.\n"
+            "Ses attaques Poison percent\n"
+            "le type Acier."
+        ),
+        .aiRating = 7,
+    },
+    [ABILITY_LIVING_MAGMA] =
+    {
+        .name = _("Magma Vivant"),
+        .description = COMPOUND_STRING(
+            "Feu très puissant mais coûte\n"
+            "des PV. Résiste à l'Eau,\n"
+            "craint la Glace et la neige."
+        ),
+        .aiRating = 8,
+    },
 };

@@ -964,7 +964,12 @@ static void CB2_GiveStarter(void)
 
     *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
     starterMon = GetStarterPokemon(gSpecialVar_Result);
-    ScriptGiveMon(starterMon, 5, ITEM_NONE);
+    static const enum Item sStarterItems[] = { ITEM_VICTREEBELITE, ITEM_HEATRANITE, ITEM_DRAMPANITE };
+    ScriptGiveMon(starterMon, 5, sStarterItems[gSpecialVar_Result]);
+    if (starterMon == SPECIES_VICTREEBEL)                  
+        ScriptSetMonMoveSlot(0, MOVE_SLUDGE_BOMB, 0);      
+    else if (starterMon == SPECIES_HEATRAN)
+        ScriptSetMonMoveSlot(0, MOVE_SUNNY_DAY, 2);
     ResetTasks();
     PlayBattleBGM();
     SetMainCallback2(CB2_StartFirstBattle);

@@ -3880,7 +3880,24 @@ static enum MoveEndResult MoveEndLifeOrbShellBell(struct BattleCalcValues *cv)
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
 
     if (ItemBattleEffects(cv->battlerAtk, 0, cv->holdEffects[cv->battlerAtk], IsLifeOrbShellBellActivation))
+    {
         result = MOVEEND_RESULT_RUN_SCRIPT;
+    }
+    // Magma Vivant : perd des PV comme avec l'Orbe Vie, le double au soleil
+    else if (cv->abilities[cv->battlerAtk] == ABILITY_LIVING_MAGMA
+          && IsBattlerAlive(cv->battlerAtk)
+          && !gBattleStruct->unableToUseMove
+          && !gBattleStruct->battlerState[cv->battlerAtk].redCardSwitched
+          && (IsAnyTargetTurnDamaged(cv->battlerAtk, INCLUDING_SUBSTITUTES) || gBattleScripting.savedDmg > 0))
+    {
+        u32 diviseur = (GetWeather() & B_WEATHER_SUN) ? 5 : 10;
+
+        SetPassiveDamageAmount(cv->battlerAtk, GetNonDynamaxMaxHP(cv->battlerAtk) / diviseur);
+        gBattlerAbility = cv->battlerAtk;
+        gLastUsedAbility = ABILITY_LIVING_MAGMA;
+        BattleScriptCall(BattleScript_SolarPowerActivates); // affiche le talent, puis retire les PV
+        result = MOVEEND_RESULT_RUN_SCRIPT;
+    }
 
     gBattleScripting.moveendState++;
     return result;

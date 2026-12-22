@@ -202,6 +202,7 @@ void NewGameInitData(void)
     DeactivateAllRoamers();
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     ClearBag();
+    AddBagItem(ITEM_MEGA_RING, 1);
     NewGameInitPCItems();
     ClearPokeblocks();
     ClearDecorationInventories();

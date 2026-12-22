@@ -4683,6 +4683,8 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
         speed *= 2;
     else if (ability == ABILITY_SLUSH_RUSH  && weather & B_WEATHER_ICY_ANY)
         speed *= 2;
+    else if (ability == ABILITY_LIVING_MAGMA && weather & B_WEATHER_ICY_ANY)
+        speed /= 2;
 
     // other abilities
     if (ability == ABILITY_QUICK_FEET && gBattleMons[battler].status1 & STATUS1_ANY)
