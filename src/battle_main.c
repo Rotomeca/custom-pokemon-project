@@ -1747,6 +1747,14 @@ static void CB2_HandleStartMultiBattle(void)
 
 void BattleMainCB2(void)
 {
+    // Animations accélérées : on les fait avancer plusieurs fois par image
+    for (u32 i = 1; i < B_ANIM_SPEED && gAnimScriptActive; i++)
+    {
+        gAnimScriptCallback();
+        AnimateSprites();
+        RunTasks();
+    }
+
     AnimateSprites();
     BuildOamBuffer();
     RunTextPrinters();

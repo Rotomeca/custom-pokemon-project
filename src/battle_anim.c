@@ -637,6 +637,9 @@ static void WaitAnimFrameCount(void)
 
 static void RunAnimScriptCommand(void)
 {
+    if (!gAnimScriptActive)
+        return;
+
     do
     {
         sScriptCmdTable[sBattleAnimScriptPtr[0]]();
