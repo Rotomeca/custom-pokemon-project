@@ -431,6 +431,7 @@ extern const u8 BattleScript_HealingWishActivates[];
 extern const u8 BattleScript_LunarDanceActivates[];
 extern const u8 BattleScript_ShellTrapSetUp[];
 extern const u8 BattleScript_MoveEffectStealthRock[];
+extern const u8 BattleScript_RunesAbsorb[];
 extern const u8 BattleScript_TargetProtected[];
 extern const u8 BattleScript_CouldntFullyProtect[];
 extern const u8 BattleScript_TargetAvoidsAttack[];

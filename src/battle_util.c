@@ -2272,6 +2272,10 @@ bool32 CanAbilityAbsorbMove(struct DamageContext *ctx)
         if (ctx->moveType == TYPE_WATER)
             battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);
         break;
+    case ABILITY_ABSORB_AME:
+        if (ctx->moveType == TYPE_GHOST)
+            battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);
+        break;
     case ABILITY_EARTH_EATER:
         if (ctx->moveType == TYPE_GROUND)
             battleScript = AbsorbedByDrainHpAbility(ctx->battlerDef);
@@ -5963,6 +5967,8 @@ bool32 IsBattlerProtected(struct BattleCalcValues *cv)
         isProtected = TRUE;
     else if (gProtectStructs[cv->battlerDef].protected == PROTECT_BURNING_BULWARK)
         isProtected = TRUE;
+    else if (gProtectStructs[cv->battlerDef].protected == PROTECT_RUNES) // les attaques Ténèbres passent
+        isProtected = IsBattleMoveStatus(cv->move) || GetBattleMoveType(cv->move) != TYPE_DARK;
     else if (gProtectStructs[cv->battlerDef].protected == PROTECT_OBSTRUCT && !IsBattleMoveStatus(cv->move))
         isProtected = TRUE;
     else if (gProtectStructs[cv->battlerDef].protected == PROTECT_SILK_TRAP && !IsBattleMoveStatus(cv->move))
@@ -5990,6 +5996,7 @@ enum ProtectType GetProtectType(enum ProtectMethod method)
     case PROTECT_KINGS_SHIELD:
     case PROTECT_BANEFUL_BUNKER:
     case PROTECT_BURNING_BULWARK:
+    case PROTECT_RUNES:
     case PROTECT_OBSTRUCT:
     case PROTECT_SILK_TRAP:
     case PROTECT_MAX_GUARD:
@@ -7082,6 +7089,10 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
          && GetActiveGimmick(battlerAtk) != GIMMICK_DYNAMAX)
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
         break;
+    case ABILITY_SPECTRE:
+        if (moveType == TYPE_GHOST)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+        break;
     case ABILITY_NATURE_TENEBRES:
         if (moveType == TYPE_DARK)
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
@@ -7515,6 +7526,10 @@ static inline uq4_12_t GetGlaiveRushModifier(enum BattlerId battlerDef)
 
 static inline uq4_12_t GetZMaxMoveAgainstProtectionModifier(struct DamageContext *ctx)
 {
+    // Runes : une attaque Ténèbres passe avec 30 % de ses dégâts
+    if (gProtectStructs[ctx->battlerDef].protected == PROTECT_RUNES && ctx->moveType == TYPE_DARK)
+        return UQ_4_12(0.3);
+
     if (!IsZMove(ctx->move) && !IsMaxMove(ctx->move))
         return UQ_4_12(1.0);
 
@@ -7816,6 +7831,9 @@ static inline s32 DoMoveDamageCalcVars(struct DamageContext *ctx)
     }
 
     dmg = ApplyModifiersAfterDmgRoll(ctx, dmg);
+
+    if (gSpecialStatuses[ctx->battlerAtk].trioOn)
+        dmg /= 3; // Trio : arrondi à l'inférieur
 
     if (dmg == 0)
         dmg = 1;
@@ -8462,6 +8480,14 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
                 modifier = uq4_12_multiply(modifier, CalcTypeEffectivenessMultiplierInternal(ctx, UQ_4_12(1.0)));
                 ctx->moveType = primaryType;
             }
+        }
+        // Flammes Spectrales : le 3e coup est à la fois Feu et Spectre
+        else if (ctx->move == MOVE_FLAMMES_SPECTRALES && !ctx->isAnticipation
+              && gMultiHitCounter == 1 && ctx->moveType == TYPE_FIRE)
+        {
+            ctx->moveType = TYPE_GHOST;
+            modifier = uq4_12_multiply(modifier, CalcTypeEffectivenessMultiplierInternal(ctx, UQ_4_12(1.0)));
+            ctx->moveType = TYPE_FIRE;
         }
 
     // Hydrotension, Trankiherb, Roussit : "pas très efficace" devient neutre contre une Méga ou un Dynamax

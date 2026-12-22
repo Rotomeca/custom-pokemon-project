@@ -6209,6 +6209,14 @@ BattleScript_TargetAvoidsAttack::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_RunesAbsorb::
+	pause B_WAIT_TIME_SHORT
+	healthbarupdate BS_SCRIPTING, PASSIVE_HP_UPDATE
+	datahpupdate BS_SCRIPTING, PASSIVE_HP_UPDATE
+	printstring STRINGID_PKMNREGAINEDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_TargetProtected::
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNPROTECTEDITSELF

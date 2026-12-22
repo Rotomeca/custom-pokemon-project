@@ -2011,6 +2011,24 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
             gSpecialStatuses[cv->battlerDef].updateStallMons = TRUE;
             targetAvoidedAttack = TRUE;
         }
+        else if (gProtectStructs[cv->battlerDef].protected == PROTECT_RUNES
+              && (ctx.moveType == TYPE_GHOST || ctx.moveType == TYPE_PSYCHIC)
+              && IsBattlerProtected(cv))
+        {
+            SetOrClearRageVolatile();
+            gBattleStruct->moveResultFlags[cv->battlerDef] |= MOVE_RESULT_PROTECTED;
+            if (IsBattlerAtMaxHp(cv->battlerDef) || gBattleMons[cv->battlerDef].volatiles.healBlock)
+            {
+                BattleScriptCall(BattleScript_TargetProtected);
+            }
+            else
+            {
+                gBattleScripting.battler = cv->battlerDef;
+                SetHealAmount(cv->battlerDef, GetNonDynamaxMaxHP(cv->battlerDef) / 4);
+                BattleScriptCall(BattleScript_RunesAbsorb);
+            }
+            targetAvoidedAttack = TRUE;
+        }
         else if (IsBattlerProtected(cv))
         {
             SetOrClearRageVolatile();
@@ -2280,7 +2298,8 @@ static enum CancelerResult CancelerAccuracyCheck(struct BattleCalcValues *cv)
 
 static bool32 IsMoveParentalBondAffected(struct BattleCalcValues *cv)
 {
-    if ((cv->abilities[cv->battlerAtk] != ABILITY_PARENTAL_BOND && cv->abilities[cv->battlerAtk] != ABILITY_DUO)
+    if ((cv->abilities[cv->battlerAtk] != ABILITY_PARENTAL_BOND && cv->abilities[cv->battlerAtk] != ABILITY_DUO
+      && cv->abilities[cv->battlerAtk] != ABILITY_TRIO)
      || gBattleStruct->numSpreadTargets > 1
      || IsMoveParentalBondBanned(cv->move)
      || GetMoveCategory(cv->move) == DAMAGE_CATEGORY_STATUS
@@ -2381,6 +2400,12 @@ static enum CancelerResult CancelerMultihitMoves(struct BattleCalcValues *cv)
             }
         }
 
+        PREPARE_BYTE_NUMBER_BUFFER(gBattleScripting.multihitString, 1, 0)
+    }
+    else if (cv->abilities[cv->battlerAtk] == ABILITY_TRIO && IsMoveParentalBondAffected(cv))
+    {
+        gSpecialStatuses[cv->battlerAtk].trioOn = TRUE;
+        gMultiHitCounter = 3;
         PREPARE_BYTE_NUMBER_BUFFER(gBattleScripting.multihitString, 1, 0)
     }
     else if (IsMoveParentalBondAffected(cv))
@@ -2501,6 +2526,38 @@ static enum MoveEndResult MoveEndProtectLikeEffect(struct BattleCalcValues *cv)
 {
     enum MoveEndResult result = MOVEEND_RESULT_CONTINUE;
     enum ProtectMethod method = gProtectStructs[cv->battlerDef].protected;
+
+    // Runes : avant le test de contact, car les attaques spéciales comptent aussi
+    if (method == PROTECT_RUNES)
+    {
+        // Une attaque Ténèbres qui touche brise la protection (après son dernier coup)
+        if (GetBattleMoveType(cv->move) == TYPE_DARK && !IsBattleMoveStatus(cv->move))
+        {
+            if (cv->battlerAtk != cv->battlerDef
+             && gMultiHitCounter <= 1
+             && IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES))
+            {
+                gProtectStructs[cv->battlerDef].protected = PROTECT_NONE;
+                BattleScriptCall(BattleScript_CouldntFullyProtect);
+                result = MOVEEND_RESULT_RUN_SCRIPT;
+            }
+        }
+        else if (cv->battlerAtk != cv->battlerDef
+         && !gProtectStructs[cv->battlerAtk].chargingTurn
+         && IsBattlerAlive(cv->battlerAtk)
+         && !IsBattleMoveStatus(cv->move)
+         && !MoveIgnoresProtect(cv->move)
+         && !gSpecialStatuses[cv->battlerAtk].breaksThroughProtectFully
+         && CanBeBurned(cv->battlerDef, cv->battlerAtk, cv->abilities[cv->battlerAtk])
+         && RandomPercentage(RNG_RUNES, 10))
+        {
+            gBattleScripting.moveEffect = MOVE_EFFECT_BURN;
+            BattleScriptCall(BattleScript_BanefulBunkerEffect);
+            result = MOVEEND_RESULT_RUN_SCRIPT;
+        }
+        gBattleScripting.moveendState++;
+        return result;
+    }
 
     if (gProtectStructs[cv->battlerAtk].chargingTurn
      || !IsBattlerAlive(cv->battlerAtk)
@@ -3277,6 +3334,9 @@ static enum MoveEndResult MoveEndMultihitMove(struct BattleCalcValues *cv)
                 gBattleScripting.animTargetsHit = 0;
                 gBattleScripting.moveendState = 0;
                 gSpecialStatuses[cv->battlerAtk].multiHitOn = TRUE;
+                // Flammes Spectrales : Feu, puis Spectre, puis Feu + Spectre
+                if (cv->move == MOVE_FLAMMES_SPECTRALES)
+                    gBattleStruct->dynamicMoveType = (gMultiHitCounter == 2 ? TYPE_GHOST : TYPE_FIRE) | F_DYNAMIC_TYPE_SET;
                 BattleScriptPush(GetMoveBattleScript(cv->move));
                 gBattlescriptCurrInstr = BattleScript_FlushMessageBox;
                 return MOVEEND_RESULT_BREAK;
@@ -3291,6 +3351,7 @@ static enum MoveEndResult MoveEndMultihitMove(struct BattleCalcValues *cv)
 
     gMultiHitCounter = 0;
     gSpecialStatuses[cv->battlerAtk].parentalBondState = PARENTAL_BOND_OFF;
+    gSpecialStatuses[cv->battlerAtk].trioOn = FALSE;
     gSpecialStatuses[cv->battlerAtk].multiHitOn = 0;
     gBattleScripting.moveendState++;
     return result;

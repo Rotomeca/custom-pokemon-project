@@ -1886,6 +1886,34 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
     },
 
+    [ABILITY_SPECTRE] =
+    {
+        .name = _("Spectre"),
+        .description = COMPOUND_STRING(
+            "Attaques Spectre x1,5."
+        ),
+        .aiRating = 7,
+    },
+
+    [ABILITY_TRIO] =
+    {
+        .name = _("Trio"),
+        .description = COMPOUND_STRING(
+            "Attaque trois fois."
+        ),
+        .aiRating = 8,
+    },
+
+    [ABILITY_ABSORB_AME] =
+    {
+        .name = _("Absorb' Âme"),
+        .description = COMPOUND_STRING(
+            "Change le Spectre en PV."
+        ),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
+
     [ABILITY_DARK_AURA] =
     {
         .name = _("Aura Ténébreuse"),

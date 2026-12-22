@@ -16886,6 +16886,57 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_NightSlash,
     },
 
+    [MOVE_FLAMMES_SPECTRALES] =
+    {
+        .name = COMPOUND_STRING(
+            "Flam. Spectrales"
+        ),
+        .description = COMPOUND_STRING(
+            "Trois flammes : Feu, Spectre,\n"
+            "puis Feu et Spectre à la fois."
+        ),
+        .effect = EFFECT_HIT,
+        .power = 30,
+        .type = TYPE_FIRE,
+        .accuracy = 99,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .strikeCount = 3,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_InfernalParade,
+    },
+
+    [MOVE_RUNES] =
+    {
+        .name = COMPOUND_STRING(
+            "Runes"
+        ),
+        .description = COMPOUND_STRING(
+            "Protège, absorbe Spectre et Psy,\n"
+            "peut brûler. Cède aux Ténèbres."
+        ),
+        .effect = EFFECT_PROTECT,
+        .power = 0,
+        .type = TYPE_GHOST,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_USER,
+        .priority = 4,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .argument = { .protectMethod = PROTECT_RUNES },
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Protect,
+    },
+
     [MOVE_FLYING_PRESS] =
     {
         .name = COMPOUND_STRING(

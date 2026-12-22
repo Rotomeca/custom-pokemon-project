@@ -27554,6 +27554,33 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Sipherbe[] = INCGFX_U8("graphics/pokemon/sipherbe/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
+    const u32 gMonFrontPic_Fectre[] = INCGFX_U32("graphics/pokemon/fectre/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Fectre[] = INCGFX_U16("graphics/pokemon/fectre/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Fectre[] = INCGFX_U32("graphics/pokemon/fectre/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Fectre[] = INCGFX_U16("graphics/pokemon/fectre/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Fectre[] = INCGFX_U8("graphics/pokemon/fectre/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Fectre[] = INCGFX_U8("graphics/pokemon/fectre/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Fache[] = INCGFX_U32("graphics/pokemon/fache/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Fache[] = INCGFX_U16("graphics/pokemon/fache/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Fache[] = INCGFX_U32("graphics/pokemon/fache/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Fache[] = INCGFX_U16("graphics/pokemon/fache/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Fache[] = INCGFX_U8("graphics/pokemon/fache/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Fache[] = INCGFX_U8("graphics/pokemon/fache/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Faudron[] = INCGFX_U32("graphics/pokemon/faudron/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Faudron[] = INCGFX_U16("graphics/pokemon/faudron/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Faudron[] = INCGFX_U32("graphics/pokemon/faudron/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Faudron[] = INCGFX_U16("graphics/pokemon/faudron/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Faudron[] = INCGFX_U8("graphics/pokemon/faudron/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Faudron[] = INCGFX_U8("graphics/pokemon/faudron/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");

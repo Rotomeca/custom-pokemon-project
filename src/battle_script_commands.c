@@ -2312,6 +2312,14 @@ void SetMoveEffect(enum BattlerId battlerAtk, enum BattlerId effectBattler, enum
         return;
     }
 
+    if (gSpecialStatuses[gBattlerAttacker].trioOn && gMultiHitCounter > 1
+     && IsBattlerAlive(effectBattler)
+     && IsFinalStrikeEffect(moveEffect))
+    {
+        gBattlescriptCurrInstr = battleScript;
+        return;
+    }
+
     gBattleScripting.battler = battlerAtk;
     gEffectBattler = effectBattler;
 
