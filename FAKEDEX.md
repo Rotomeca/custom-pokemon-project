@@ -105,7 +105,7 @@
 - **Talents :** Sniper ; caché : Crachin
 - **Stats :** PV 70, Att 90, Déf 50, AtqS 80, DéfS 50, Vit 90 (total 430)
 - **Évolution :** Poirme (classique) au niveau 30
-- **Capture / EXP :** 35 / 150 ; croissance : FAST
+- **Capture / EXP :** 255 / 150 ; croissance : FAST
 - **Sexe / taille / poids :** PERCENT_FEMALE(12.5) ; 0.2 m ; 0.4 kg
 - **Par niveau :** 1 Bélier, 1 Flammèche, 1 Grincement, 5 Pilonnage, 6 Eau Revoir, 7 Furie, 13 Stockage, 13 Relâche, 13 Avale, 15 Camouflage, 18 Double Volée, 20 Tête de Fer, 24 Tir de Précision, 50 Boutefeu
 - **CT :** Vibraqua, Toxik, Puiss. Cachée, Provoc, Laser Glace, Blizzard, Ultralaser, Abri, Danse Pluie, Frustration, Queue de Fer, Onde de Choc, Façade, Force Cachée, Repos, Attraction, Larcin, Coupe, Surf, Force, Éclate-Roc, Cascade, Plongée, Ténacité, Vent Argenté, Explosion, Représailles, Giga Impact, Poliroche, Gyroballe, Piège de Roc, Blabla Dodo, Vantardise, Demi-Tour, Luminocanon
@@ -116,7 +116,7 @@
 - **Talents :** Infiltration ; caché : Turbo
 - **Stats :** PV 70, Att 90, Déf 50, AtqS 80, DéfS 50, Vit 90 (total 430)
 - **Évolution :** Poirme (mine) au niveau 30
-- **Capture / EXP :** 35 / 150 ; croissance : FAST
+- **Capture / EXP :** 255 / 150 ; croissance : FAST
 - **Sexe / taille / poids :** PERCENT_FEMALE(12.5) ; 0.2 m ; 0.4 kg
 - **Par niveau :** 1 Bélier, 1 Flammèche, 1 Grincement, 5 Pilonnage, 6 Eau Revoir, 7 Furie, 13 Stockage, 13 Relâche, 13 Avale, 15 Camouflage, 18 Double Volée, 20 Tête de Fer, 24 Tir de Précision, 50 Boutefeu
 - **CT :** Vibraqua, Toxik, Puiss. Cachée, Provoc, Laser Glace, Blizzard, Ultralaser, Abri, Danse Pluie, Frustration, Queue de Fer, Onde de Choc, Façade, Force Cachée, Repos, Attraction, Larcin, Coupe, Surf, Force, Éclate-Roc, Cascade, Plongée, Ténacité, Vent Argenté, Explosion, Représailles, Giga Impact, Poliroche, Gyroballe, Piège de Roc, Blabla Dodo, Vantardise, Demi-Tour, Luminocanon
@@ -127,7 +127,7 @@
 - **Talents :** Longue Portée ; caché : Crachin
 - **Stats :** PV 80, Att 110, Déf 80, AtqS 100, DéfS 80, Vit 100 (total 550)
 - **Évolution :** aucune
-- **Capture / EXP :** 90 / 200 ; croissance : MEDIUM_SLOW
+- **Capture / EXP :** 125 / 200 ; croissance : MEDIUM_SLOW
 - **Sexe / taille / poids :** PERCENT_FEMALE(25) ; 1.2 m ; 25.4 kg
 - **Par niveau :** Évo. Draco-Flèches, 1 Écras'Face, 1 Mimi-Queue, 5 Pistolet à O, 8 Yoga, 15 Protection, 19 Coud'Krâne, 22 Détection, 30 Corps Perdu, 33 Aqua-Brèche, 40 Triple Flèche, 45 Ébullition, 45 Rayon Lune, 50 Voile Miroir, 69 Baston, 69 Surpuissance, 79 Régénération
 - **CT :** Vibraqua, Plénitude, Toxik, Grêle, Gonflette, Puiss. Cachée, Provoc, Laser Glace, Abri, Danse Pluie, Rune Protect, Frustration, Queue de Fer, Séisme, Retour, Casse-Brique, Tomberoche, Aéropique, Façade, Force Cachée, Repos, Larcin, Coupe, Surf, Éclate-Roc, Cascade, Plongée, Saumure, Ténacité, Représailles, Poliroche, Lame de Roc, Danse Lames, Piège de Roc, Éboulement, Vantardise, Demi-Tour
@@ -138,7 +138,29 @@
 - **Talents :** Instable ; caché : Magnépiège
 - **Stats :** PV 80, Att 80, Déf 110, AtqS 80, DéfS 100, Vit 100 (total 550)
 - **Évolution :** aucune
-- **Capture / EXP :** 90 / 200 ; croissance : MEDIUM_SLOW
+- **Capture / EXP :** 125 / 200 ; croissance : MEDIUM_SLOW
 - **Sexe / taille / poids :** PERCENT_FEMALE(25) ; 1.2 m ; 25.4 kg
 - **Par niveau :** Évo. Destruction, 1 Écras'Face, 1 Mimi-Queue, 5 Pistolet à O, 8 Yoga, 15 Protection, 19 Coud'Krâne, 22 Détection, 30 Corps Perdu, 33 Big Splash, 45 Ébullition, 45 Rayon Lune, 50 Explosion, 50 Voile Miroir, 55 Métalaser, 69 Baston, 69 Surpuissance, 79 Régénération
 - **CT :** Vibraqua, Plénitude, Toxik, Grêle, Gonflette, Puiss. Cachée, Provoc, Laser Glace, Abri, Danse Pluie, Rune Protect, Frustration, Queue de Fer, Séisme, Retour, Casse-Brique, Tomberoche, Aéropique, Façade, Force Cachée, Repos, Larcin, Coupe, Surf, Éclate-Roc, Cascade, Plongée, Saumure, Ténacité, Représailles, Poliroche, Lame de Roc, Danse Lames, Piège de Roc, Éboulement, Vantardise, Demi-Tour
+
+## Souriverte (n° 1586)
+
+- **Types :** Normal / Plante
+- **Talents :** Fuite / Ramassage ; caché : Sécheresse
+- **Stats :** PV 55, Att 81, Déf 60, AtqS 50, DéfS 70, Vit 97 (total 413)
+- **Évolution :** Escarchaud avec la Pierre Feu
+- **Capture / EXP :** 255 / 57 ; croissance : FAST
+- **Sexe / taille / poids :** PERCENT_FEMALE(50) ; 0.4 m ; 2.3 kg
+- **Par niveau :** 1 Écras'Face, 1 Jet de Sable, 3 Mimi-Queue, 5 Morsure, 8 Rugissement, 12 Poudre Toxik, 12 Para-Spore, 12 Poudre Dodo, 18 Tunnel, 24 Vampirisme, 29 Croc de Mort, 35 Larcin, 45 Queue de Fer, 51 Racines, 62 Queue-Poison, 75 Tranche-Nuit, 85 Crocs Éclair, 95 Crocs Givre, 95 Crocs Feu, 99 Tête de Fer
+- **CT :** Draco-Griffe, Balle Graine, Puiss. Cachée, Zénith, Provoc, Abri, Danse Pluie, Giga-Sangsue, Rune Protect, Queue de Fer, Retour, Reflet, Protection, Aéropique, Tourmente, Façade, Force Cachée, Repos, Attraction, Larcin, Échange, Saisie, Coupe, Éco-Sphère, Faux-Chage, Ténacité, Représailles, Danse Lames
+
+## Escarchaud (n° 1591)
+
+- **Types :** Eau / Feu
+- **Talents :** Échauffement / Cuvette ; caché : Sécheresse
+- **Stats :** PV 85, Att 80, Déf 120, AtqS 80, DéfS 120, Vit 20 (total 505)
+- **Évolution :** aucune
+- **Capture / EXP :** 127 / 116 ; croissance : SLOW
+- **Sexe / taille / poids :** PERCENT_FEMALE(25) ; 1.5 m ; 15.3 kg
+- **Par niveau :** Évo. Magmacho, Évo. Rempart Brûlant, 1 Écras'Face, 1 Groz'Yeux, 1 Pistolet à O, 1 Laser Glace, 20 Bulles d'O, 20 Sécrétion, 23 Abîme, 28 Jet-Pierres, 32 Séisme, 33 Gaz Toxik, 40 Toxik, 45 Destruction, 46 Éboulement, 52 Clonage, 60 Conversion 2, 70 Tempête Sable, 70 Aurore, 80 Camouflage, 90 Giclédo, 99 Rayon Gemme
+- **CT :** Plénitude, Toxik, Gonflette, Puiss. Cachée, Zénith, Provoc, Ultralaser, Mur Lumière, Abri, Giga-Sangsue, Rune Protect, Frustration, Lance-Soleil, Tonnerre, Séisme, Protection, Lance-Flammes, Déflagration, Tomberoche, Tourmente, Force Cachée, Repos, Attraction, Larcin, Saisie, Surchauffe, Surf, Force, Flash, Éclate-Roc, Cascade, Plongée, Exploforce, Saumure, Rayon Chargé, Ténacité, Feu Follet, Embargo, Explosion, Giga Impact, Poliroche, Avalanche, Gyroballe, Piège de Roc, Éboulement, Blabla Dodo, Vantardise, Clonage, Luminocanon

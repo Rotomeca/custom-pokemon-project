@@ -27617,6 +27617,60 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_PoirmeMine[] = INCGFX_U8("graphics/pokemon/poirme_mine/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
+    const u32 gMonFrontPic_Souriverte[] = INCGFX_U32("graphics/pokemon/souriverte/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Souriverte[] = INCGFX_U16("graphics/pokemon/souriverte/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Souriverte[] = INCGFX_U32("graphics/pokemon/souriverte/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Souriverte[] = INCGFX_U16("graphics/pokemon/souriverte/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Souriverte[] = INCGFX_U8("graphics/pokemon/souriverte/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Souriverte[] = INCGFX_U8("graphics/pokemon/souriverte/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Souriverte2[] = INCGFX_U32("graphics/pokemon/souriverte_2/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Souriverte2[] = INCGFX_U16("graphics/pokemon/souriverte_2/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Souriverte2[] = INCGFX_U32("graphics/pokemon/souriverte_2/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Souriverte2[] = INCGFX_U16("graphics/pokemon/souriverte_2/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Souriverte2[] = INCGFX_U8("graphics/pokemon/souriverte_2/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Souriverte2[] = INCGFX_U8("graphics/pokemon/souriverte_2/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Souriverte3[] = INCGFX_U32("graphics/pokemon/souriverte_3/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Souriverte3[] = INCGFX_U16("graphics/pokemon/souriverte_3/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Souriverte3[] = INCGFX_U32("graphics/pokemon/souriverte_3/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Souriverte3[] = INCGFX_U16("graphics/pokemon/souriverte_3/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Souriverte3[] = INCGFX_U8("graphics/pokemon/souriverte_3/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Souriverte3[] = INCGFX_U8("graphics/pokemon/souriverte_3/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Souriverte4[] = INCGFX_U32("graphics/pokemon/souriverte_4/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Souriverte4[] = INCGFX_U16("graphics/pokemon/souriverte_4/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Souriverte4[] = INCGFX_U32("graphics/pokemon/souriverte_4/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Souriverte4[] = INCGFX_U16("graphics/pokemon/souriverte_4/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Souriverte4[] = INCGFX_U8("graphics/pokemon/souriverte_4/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Souriverte4[] = INCGFX_U8("graphics/pokemon/souriverte_4/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Souriverte5[] = INCGFX_U32("graphics/pokemon/souriverte_5/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Souriverte5[] = INCGFX_U16("graphics/pokemon/souriverte_5/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Souriverte5[] = INCGFX_U32("graphics/pokemon/souriverte_5/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Souriverte5[] = INCGFX_U16("graphics/pokemon/souriverte_5/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Souriverte5[] = INCGFX_U8("graphics/pokemon/souriverte_5/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Souriverte5[] = INCGFX_U8("graphics/pokemon/souriverte_5/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Escarchaud[] = INCGFX_U32("graphics/pokemon/escarchaud/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Escarchaud[] = INCGFX_U16("graphics/pokemon/escarchaud/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Escarchaud[] = INCGFX_U32("graphics/pokemon/escarchaud/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Escarchaud[] = INCGFX_U16("graphics/pokemon/escarchaud/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Escarchaud[] = INCGFX_U8("graphics/pokemon/escarchaud/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Escarchaud[] = INCGFX_U8("graphics/pokemon/escarchaud/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");

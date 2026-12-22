@@ -119,6 +119,7 @@ void CreateScriptedWildMon(enum Species species, u8 level, enum Item item)
     u8 heldItem[2];
 
     ZeroEnemyPartyMons();
+    species = GetRandomSpeciesForm(species);
     u32 personality = GetMonPersonality(species,
         GetSynchronizedGender(STATIC_WILDMON_ORIGIN, species),
         GetSynchronizedNature(STATIC_WILDMON_ORIGIN, species),
@@ -513,6 +514,8 @@ void ScrCmd_createmon(struct ScriptContext *ctx)
     u8 gender          = PARSE_FLAG(4, MON_GENDER_RANDOM);
 
     u32 i;
+
+    species = GetRandomSpeciesForm(species);
     u16 evs[NUM_STATS];
     for (i = 0; i < NUM_STATS; i++)
     {

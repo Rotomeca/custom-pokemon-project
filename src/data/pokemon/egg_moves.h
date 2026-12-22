@@ -2130,6 +2130,7 @@ static const u16 sTeddiursaEggMoveLearnset[] = {
 
 #if P_FAMILY_SLUGMA
 static const u16 sSlugmaEggMoveLearnset[] = {
+    MOVE_MAGMACHO,
     MOVE_ACID_ARMOR,
     MOVE_HEAT_WAVE,
     MOVE_CURSE,

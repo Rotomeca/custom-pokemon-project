@@ -1004,4 +1004,6 @@ static inline enum ReturnToIdleOWE OWE_GetReturnToIdleFromSpecies(enum Species s
     return gOWESpeciesBehavior[behavior].returnToIdle;
 }
 
+enum Species GetRandomSpeciesForm(enum Species species);
+
 #endif // GUARD_POKEMON_H

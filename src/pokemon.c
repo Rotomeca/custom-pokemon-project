@@ -6807,3 +6807,11 @@ bool32 HasShedinjaHPHandling(enum Species species)
         return TRUE;
     return FALSE;
 }
+
+// Certaines espèces changent d'apparence d'un individu à l'autre
+enum Species GetRandomSpeciesForm(enum Species species)
+{
+    if (species == SPECIES_SOURIVERTE)
+        return SPECIES_SOURIVERTE + Random() % (SPECIES_SOURIVERTE_5 - SPECIES_SOURIVERTE + 1);
+    return species;
+}

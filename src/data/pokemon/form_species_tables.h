@@ -2580,3 +2580,12 @@ static const u16 sPoirmeFormSpeciesIdTable[] = {
     SPECIES_POIRME_MINE,
     FORM_SPECIES_END,
 };
+
+static const u16 sSouriverteFormSpeciesIdTable[] = {
+    SPECIES_SOURIVERTE,
+    SPECIES_SOURIVERTE_2,
+    SPECIES_SOURIVERTE_3,
+    SPECIES_SOURIVERTE_4,
+    SPECIES_SOURIVERTE_5,
+    FORM_SPECIES_END,
+};
