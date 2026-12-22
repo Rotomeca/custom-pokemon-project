@@ -27527,6 +27527,33 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Genoche[] = INCGFX_U8("graphics/pokemon/genoche/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
+    const u32 gMonFrontPic_Aceteau[] = INCGFX_U32("graphics/pokemon/aceteau/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Aceteau[] = INCGFX_U16("graphics/pokemon/aceteau/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Aceteau[] = INCGFX_U32("graphics/pokemon/aceteau/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Aceteau[] = INCGFX_U16("graphics/pokemon/aceteau/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Aceteau[] = INCGFX_U8("graphics/pokemon/aceteau/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Aceteau[] = INCGFX_U8("graphics/pokemon/aceteau/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Hentacule[] = INCGFX_U32("graphics/pokemon/hentacule/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Hentacule[] = INCGFX_U16("graphics/pokemon/hentacule/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Hentacule[] = INCGFX_U32("graphics/pokemon/hentacule/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Hentacule[] = INCGFX_U16("graphics/pokemon/hentacule/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Hentacule[] = INCGFX_U8("graphics/pokemon/hentacule/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Hentacule[] = INCGFX_U8("graphics/pokemon/hentacule/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Sipherbe[] = INCGFX_U32("graphics/pokemon/sipherbe/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Sipherbe[] = INCGFX_U16("graphics/pokemon/sipherbe/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Sipherbe[] = INCGFX_U32("graphics/pokemon/sipherbe/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Sipherbe[] = INCGFX_U16("graphics/pokemon/sipherbe/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Sipherbe[] = INCGFX_U8("graphics/pokemon/sipherbe/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Sipherbe[] = INCGFX_U8("graphics/pokemon/sipherbe/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");

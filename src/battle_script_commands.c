@@ -3472,6 +3472,12 @@ static bool32 CanApplyAdditionalEffect(const struct AdditionalEffect *additional
     if (additionalEffect->preAttackEffect)
         return FALSE;
 
+    // Atk Danl'do : Vitesse +1 seulement pour un lanceur Ténèbres ou à Nature ténèbres
+    if (gCurrentMove == MOVE_ATK_DANLDO
+     && !IS_BATTLER_OF_TYPE(gBattlerAttacker, TYPE_DARK)
+     && GetBattlerAbility(gBattlerAttacker) != ABILITY_NATURE_TENEBRES)
+        return FALSE;
+
     if (additionalEffect->pledgeCombo && gBattleStruct->pledgeState != PLEDGE_COMBO_ATTACK)
         return FALSE;
 

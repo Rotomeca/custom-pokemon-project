@@ -1868,6 +1868,24 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 10,
     },
 
+    [ABILITY_DUO] =
+    {
+        .name = _("Duo"),
+        .description = COMPOUND_STRING(
+            "Attaque à deux."
+        ),
+        .aiRating = 10,
+    },
+
+    [ABILITY_NATURE_TENEBRES] =
+    {
+        .name = _("Nature ténèbres"),
+        .description = COMPOUND_STRING(
+            "Attaques Ténèbres x1,5."
+        ),
+        .aiRating = 7,
+    },
+
     [ABILITY_DARK_AURA] =
     {
         .name = _("Aura Ténébreuse"),
@@ -3453,6 +3471,26 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
             "craint la Glace et la neige."
         ),
         .aiRating = 8,
+    },
+    [ABILITY_TRANKIHERB] =
+    {
+        .name = _("Trankiherb"),
+        .description = COMPOUND_STRING(
+            "Renforce la Plante, qui perce la\n"
+            "résistance des Méga et des\n"
+            "Dynamax."
+        ),
+        .aiRating = 7,
+    },
+    [ABILITY_ROUSSIT] =
+    {
+        .name = _("Roussit"),
+        .description = COMPOUND_STRING(
+            "Renforce le Feu, qui perce la\n"
+            "résistance des Méga et des\n"
+            "Dynamax."
+        ),
+        .aiRating = 7,
     },
     [ABILITY_HYDROTENSION] =
     {

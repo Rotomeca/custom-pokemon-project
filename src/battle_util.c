@@ -6279,6 +6279,22 @@ static bool32 GetHydroleculeTypes(enum BattlerId battler, enum Type *second)
     return isWater;
 }
 
+// Type renforcé par Hydrotension, Trankiherb et Roussit
+static enum Type GetTensionType(enum Ability ability)
+{
+    switch (ability)
+    {
+    case ABILITY_HYDROTENSION:
+        return TYPE_WATER;
+    case ABILITY_TRANKIHERB:
+        return TYPE_GRASS;
+    case ABILITY_ROUSSIT:
+        return TYPE_FIRE;
+    default:
+        return TYPE_NONE;
+    }
+}
+
 static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
 {
     enum BattlerId battlerAtk = ctx->battlerAtk;
@@ -7066,8 +7082,14 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
          && GetActiveGimmick(battlerAtk) != GIMMICK_DYNAMAX)
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
         break;
+    case ABILITY_NATURE_TENEBRES:
+        if (moveType == TYPE_DARK)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+        break;
     case ABILITY_HYDROTENSION:
-        if (moveType == TYPE_WATER)
+    case ABILITY_TRANKIHERB:
+    case ABILITY_ROUSSIT:
+        if (moveType == GetTensionType(ctx->abilities[battlerAtk]))
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.1));
         break;
     case ABILITY_LIVING_MAGMA:
@@ -8442,10 +8464,10 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
             }
         }
 
-    // Hydrotension : "pas très efficace" devient neutre contre une Méga ou un Dynamax
+    // Hydrotension, Trankiherb, Roussit : "pas très efficace" devient neutre contre une Méga ou un Dynamax
     // (les immunités, à 0, ne sont pas concernées)
-    if (ctx->moveType == TYPE_WATER
-        && ctx->abilities[ctx->battlerAtk] == ABILITY_HYDROTENSION
+    if (ctx->moveType != TYPE_NONE
+        && ctx->moveType == GetTensionType(ctx->abilities[ctx->battlerAtk])
         && modifier > UQ_4_12(0.0) && modifier < UQ_4_12(1.0)
         && (GetActiveGimmick(ctx->battlerDef) == GIMMICK_DYNAMAX
          || gSpeciesInfo[gBattleMons[ctx->battlerDef].species].isMegaEvolution))
@@ -9192,6 +9214,13 @@ enum DamageCategory GetBattleMoveCategory(enum Move move)
 
 void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
+    // Peuralanuit : spéciale de base, physique si le lanceur peut encore évoluer
+    if (move == MOVE_PEURALANUIT)
+    {
+        gBattleStruct->swapDamageCategory = (GetSpeciesEvolutions(gBattleMons[battlerAtk].species) != NULL);
+        return;
+    }
+
     switch (GetMoveEffect(move))
     {
     case EFFECT_PHOTON_GEYSER:
