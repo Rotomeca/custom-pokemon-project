@@ -16748,6 +16748,57 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_FusionBolt,
     },
 
+    [MOVE_HYDROLECULE] =
+    {
+        .name = COMPOUND_STRING(
+            "Hydrolécule"
+        ),
+        .description = COMPOUND_STRING(
+            "Prend aussi le second type du\n"
+            "lanceur. Faible s'il n'est pas Eau."
+        ),
+        .effect = EFFECT_HIT,
+        .power = 60, // recalculé en combat : 90, 60 ou 5
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_BEAUTY,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_WaterPulse,
+    },
+
+    [MOVE_DEFERLANTE] =
+    {
+        .name = COMPOUND_STRING(
+            "Déferlante"
+        ),
+        .description = COMPOUND_STRING(
+            "Une vague s'écrase et laisse des\n"
+            "rochers flottant autour de la cible."
+        ),
+        .effect = EFFECT_STONE_AXE, // pose les Pièges de Roc
+        .power = 60,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .sheerForceOverride = TRUE,
+        }),
+        .contestEffect = CONTEST_EFFECT_HIGHLY_APPEALING,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_Surf,
+    },
+
     [MOVE_FLYING_PRESS] =
     {
         .name = COMPOUND_STRING(

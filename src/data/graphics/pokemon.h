@@ -27500,6 +27500,33 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_POKEMON_OBJECT_EVENTS
 #endif //P_FAMILY_PECHARUNT
 
+    const u32 gMonFrontPic_Geneau[] = INCGFX_U32("graphics/pokemon/geneau/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Geneau[] = INCGFX_U16("graphics/pokemon/geneau/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Geneau[] = INCGFX_U32("graphics/pokemon/geneau/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Geneau[] = INCGFX_U16("graphics/pokemon/geneau/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Geneau[] = INCGFX_U8("graphics/pokemon/geneau/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Geneau[] = INCGFX_U8("graphics/pokemon/geneau/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Frone[] = INCGFX_U32("graphics/pokemon/frone/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Frone[] = INCGFX_U16("graphics/pokemon/frone/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Frone[] = INCGFX_U32("graphics/pokemon/frone/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Frone[] = INCGFX_U16("graphics/pokemon/frone/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Frone[] = INCGFX_U8("graphics/pokemon/frone/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Frone[] = INCGFX_U8("graphics/pokemon/frone/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_Genoche[] = INCGFX_U32("graphics/pokemon/genoche/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Genoche[] = INCGFX_U16("graphics/pokemon/genoche/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Genoche[] = INCGFX_U32("graphics/pokemon/genoche/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Genoche[] = INCGFX_U16("graphics/pokemon/genoche/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Genoche[] = INCGFX_U8("graphics/pokemon/genoche/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Genoche[] = INCGFX_U8("graphics/pokemon/genoche/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");

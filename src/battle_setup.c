@@ -964,7 +964,7 @@ static void CB2_GiveStarter(void)
 
     *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
     starterMon = GetStarterPokemon(gSpecialVar_Result);
-    static const enum Item sStarterItems[] = { ITEM_VICTREEBELITE, ITEM_HEATRANITE, ITEM_MALAMARITE };
+    static const enum Item sStarterItems[] = { ITEM_VICTREEBELITE, ITEM_HEATRANITE, ITEM_NONE };
     ScriptGiveMon(starterMon, 5, sStarterItems[gSpecialVar_Result]);
     if (starterMon == SPECIES_VICTREEBEL)                  
         ScriptSetMonMoveSlot(0, MOVE_SLUDGE_BOMB, 0);      

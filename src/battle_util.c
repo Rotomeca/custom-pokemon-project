@@ -6260,11 +6260,39 @@ static inline u32 IsFieldWaterSportAffected(enum Type moveType)
     return FALSE;
 }
 
+// Hydrolécule : renvoie FALSE si le lanceur n'est pas de type Eau.
+// second reçoit son autre type, ou TYPE_NONE s'il est seulement Eau.
+static bool32 GetHydroleculeTypes(enum BattlerId battler, enum Type *second)
+{
+    enum Type types[3];
+    bool32 isWater = FALSE;
+
+    *second = TYPE_NONE;
+    GetBattlerTypes(battler, FALSE, types);
+    for (u32 i = 0; i < 2; i++)
+    {
+        if (types[i] == TYPE_WATER)
+            isWater = TRUE;
+        else if (types[i] != TYPE_MYSTERY)
+            *second = types[i];
+    }
+    return isWater;
+}
+
 static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
 {
     enum BattlerId battlerAtk = ctx->battlerAtk;
     enum BattlerId battlerDef = ctx->battlerDef;
     enum Move move = ctx->move;
+
+    if (move == MOVE_HYDROLECULE)
+    {
+        enum Type second;
+
+        if (!GetHydroleculeTypes(battlerAtk, &second))
+            return 5;
+        return second == TYPE_NONE ? 60 : 90;
+    }
 
     u32 i;
     u32 basePower = GetMovePower(move);
@@ -7037,6 +7065,10 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
          && !IsGimmickSelected(battlerAtk, GIMMICK_DYNAMAX)
          && GetActiveGimmick(battlerAtk) != GIMMICK_DYNAMAX)
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.5));
+        break;
+    case ABILITY_HYDROTENSION:
+        if (moveType == TYPE_WATER)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.1));
         break;
     case ABILITY_LIVING_MAGMA:
         if (moveType == TYPE_FIRE)
@@ -8396,6 +8428,28 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
             modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
             ctx->moveType = primaryType;
         }
+        else if (ctx->move == MOVE_HYDROLECULE && !ctx->isAnticipation)
+        {
+            enum Type second;
+
+            if (GetHydroleculeTypes(ctx->battlerAtk, &second) && second != TYPE_NONE)
+            {
+                enum Type primaryType = ctx->moveType;
+
+                ctx->moveType = second;
+                modifier = uq4_12_multiply(modifier, CalcTypeEffectivenessMultiplierInternal(ctx, UQ_4_12(1.0)));
+                ctx->moveType = primaryType;
+            }
+        }
+
+    // Hydrotension : "pas très efficace" devient neutre contre une Méga ou un Dynamax
+    // (les immunités, à 0, ne sont pas concernées)
+    if (ctx->moveType == TYPE_WATER
+        && ctx->abilities[ctx->battlerAtk] == ABILITY_HYDROTENSION
+        && modifier > UQ_4_12(0.0) && modifier < UQ_4_12(1.0)
+        && (GetActiveGimmick(ctx->battlerDef) == GIMMICK_DYNAMAX
+         || gSpeciesInfo[gBattleMons[ctx->battlerDef].species].isMegaEvolution))
+        modifier = UQ_4_12(1.0);
     }
 
     if (ctx->updateFlags)

@@ -3454,6 +3454,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         ),
         .aiRating = 8,
     },
+    [ABILITY_HYDROTENSION] =
+    {
+        .name = _("Hydrotension"),
+        .description = COMPOUND_STRING(
+            "Renforce l'Eau, qui perce la\n"
+            "résistance des Méga et des\n"
+            "Dynamax."
+        ),
+        .aiRating = 7,
+    },
     [ABILITY_HYPNOTIZER] =
     {
         .name = _("Hypnotiseur"),
