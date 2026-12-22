@@ -3386,6 +3386,45 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_HYPNOTIZER:
+            if (shouldAbilityTrigger)
+            {
+                // 0 = rien (50 %), 1 = endort l'adversaire (40 %), 2 = retour de bâton (10 %)
+                u32 tirage = RandomWeighted(RNG_HYPNOTIZER, 50, 40, 10);
+                // En double, "en face" à l'écran = le partenaire du battler opposé (comme Imposteur)
+                enum BattlerId cible = GetOppositeBattler(battler);
+                if (IsDoubleBattle())
+                    cible = GetPartnerBattler(cible);
+
+                if (tirage == 2)
+                {
+                    cible = battler;
+                    if (IsDoubleBattle() && IsBattlerAlive(GetPartnerBattler(battler))
+                     && RandomPercentage(RNG_HYPNOTIZER_TARGET, 50))
+                        cible = GetPartnerBattler(battler);
+                }
+
+                if (!IsBattlerAlive(cible))
+                    break;
+
+                if (tirage != 0
+                 && (cible == battler || !gBattleMons[cible].volatiles.substitute)
+                 && (tirage == 2 || !IsSafeguardProtected(battler, cible, gLastUsedAbility))
+                 && CanBeSlept(battler, cible, GetBattlerAbility(cible),
+                               tirage == 2 ? NOT_BLOCKED_BY_SLEEP_CLAUSE : BLOCKED_BY_SLEEP_CLAUSE))
+                {
+                    gEffectBattler = cible;
+                    gBattleScripting.moveEffect = MOVE_EFFECT_SLEEP;
+                    PREPARE_ABILITY_BUFFER(gBattleTextBuff1, gLastUsedAbility);
+                    BattleScriptCall(BattleScript_AbilityStatusEffect);
+                }
+                else
+                {
+                    BattleScriptCall(BattleScript_HypnotizerFails);
+                }
+                effect++;
+            }
+            break;
         case ABILITY_SUPERSWEET_SYRUP:
             if (shouldAbilityTrigger
              && !GetBattlerPartyState(battler)->supersweetSyrup

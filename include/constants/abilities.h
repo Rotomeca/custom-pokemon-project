@@ -343,6 +343,7 @@ enum __attribute__((packed)) Ability
     // Custom
     ABILITY_TOXIC_NECTAR = 319,
     ABILITY_LIVING_MAGMA = 320,
+    ABILITY_HYPNOTIZER = 321,
     ABILITIES_COUNT_GEN9,
     ABILITIES_COUNT = ABILITIES_COUNT_GEN9,
 };

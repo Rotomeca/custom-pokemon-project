@@ -3454,4 +3454,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         ),
         .aiRating = 8,
     },
+    [ABILITY_HYPNOTIZER] =
+    {
+        .name = _("Hypnotiseur"),
+        .description = COMPOUND_STRING(
+            "À l'entrée, peut endormir\n"
+            "l'adversaire d'en face, ou\n"
+            "son propre camp."
+        ),
+        .aiRating = 7,
+    },
 };

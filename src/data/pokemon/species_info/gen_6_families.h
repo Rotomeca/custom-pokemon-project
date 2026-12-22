@@ -3762,11 +3762,11 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     [SPECIES_MALAMAR_MEGA] =
     {
         .baseHP        = 86,
-        .baseAttack    = 102,
-        .baseDefense   = 88,
-        .baseSpeed     = 88,
-        .baseSpAttack  = 98,
-        .baseSpDefense = 120,
+        .baseAttack    = 60,
+        .baseDefense   = 101,
+        .baseSpeed     = 113,
+        .baseSpAttack  = 121,
+        .baseSpDefense = 101,
         .types = MON_TYPES(TYPE_DARK, TYPE_PSYCHIC),
         .catchRate = 80,
         .expYield = 169,
@@ -3776,7 +3776,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_1, EGG_GROUP_WATER_2),
-        .abilities = { ABILITY_CONTRARY, ABILITY_CONTRARY, ABILITY_CONTRARY },
+        .abilities = { ABILITY_HYPNOTIZER, ABILITY_HYPNOTIZER, ABILITY_HYPNOTIZER },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Sepiatroce"),
     #if P_MODIFIED_MEGA_CRIES
