@@ -7595,9 +7595,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .holdEffect = HOLD_EFFECT_MEGA_STONE,
         .description = COMPOUND_STRING(
-            "Une gemme qui vous fixe. Elle\n"
-            "permet à Sanscorps de méga-\n"
-            "évoluer au combat."
+            "Cette gemme vous\n"
+            "fixe. Sanscorps peut\n"
+            "méga-évoluer."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_MEGA_STONE,

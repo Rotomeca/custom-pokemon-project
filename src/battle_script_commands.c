@@ -13080,6 +13080,27 @@ void BS_TryElectrify(void)
     }
 }
 
+// Esprit Dragon sur un Pokémon Sol : le type Sol s'en va, le talent devient Mystique
+void BS_TryEspritDragon(void)
+{
+    NATIVE_ARGS(const u8 *failInstr);
+    enum Ability ability = gBattleMons[gBattlerAttacker].ability;
+    enum Type types[3];
+
+    if (gAbilitiesInfo[ability].cantBeSuppressed)
+    {
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
+    }
+
+    RemoveBattlerType(gBattlerAttacker, TYPE_GROUND);
+    GetBattlerTypes(gBattlerAttacker, FALSE, types);
+    if (types[0] == TYPE_MYSTERY && types[1] == TYPE_MYSTERY && types[2] == TYPE_MYSTERY)
+        SET_BATTLER_TYPE(gBattlerAttacker, TYPE_DRAGON); // un Sol pur devient Dragon
+    gBattleMons[gBattlerAttacker].ability = gBattleMons[gBattlerAttacker].volatiles.overwrittenAbility = ABILITY_MYSTIQUE;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_TrySoak(void)
 {
     NATIVE_ARGS(const u8 *failInstr);

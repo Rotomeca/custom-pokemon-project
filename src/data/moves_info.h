@@ -17096,6 +17096,33 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_RainDance,
     },
 
+    [MOVE_ESPRIT_DRAGON] =
+    {
+        .name = COMPOUND_STRING("Esprit Dragon"),
+        .description = COMPOUND_STRING(
+            "Type Sol : perd ce type et\n"
+            "devient Mystique. Sinon, monte\n"
+            "l'Atq. Spé. et la Vitesse."),
+        .effect = EFFECT_ESPRIT_DRAGON,
+        .power = 0,
+        .type = TYPE_DRAGON,
+        .accuracy = 0,
+        .pp = 20,
+        .target = TARGET_USER,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .spAtk = 1,
+            .speed = 1,
+        }),
+        .battleAnimScript = gBattleAnimMove_DragonDance,
+    },
+
     [MOVE_FLYING_PRESS] =
     {
         .name = COMPOUND_STRING(

@@ -6757,6 +6757,10 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
             modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
         }
         break;
+    case ABILITY_MYSTIQUE:
+        if (gBattleStruct->mystiqueBoost)
+           modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
+        break;
     case ABILITY_TOUGH_CLAWS:
         if (IsMoveMakingContact(battlerAtk, battlerDef, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk], ctx->move))
            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
@@ -9292,7 +9296,7 @@ enum DamageCategory GetBattleMoveCategory(enum Move move)
     return GetMoveCategory(move);
 }
 
-void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+static void SetMoveOwnDynamicCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
 {
     // Peuralanuit : spéciale de base, physique si le lanceur peut encore évoluer
     if (move == MOVE_PEURALANUIT)
@@ -9322,6 +9326,21 @@ void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef
         gBattleStruct->swapDamageCategory = FALSE;
         break;
     }
+}
+
+void SetDynamicMoveCategory(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move)
+{
+    SetMoveOwnDynamicCategory(battlerAtk, battlerDef, move);
+    gBattleStruct->mystiqueBoost = FALSE;
+
+    if (GetBattlerAbility(battlerAtk) != ABILITY_MYSTIQUE || GetBattleMoveCategory(move) != DAMAGE_CATEGORY_PHYSICAL)
+        return;
+
+    if (IsZMove(move) || IsMaxMove(move))
+        gBattleStruct->categoryOverride = DAMAGE_CATEGORY_SPECIAL;
+    else
+        gBattleStruct->swapDamageCategory = !gBattleStruct->swapDamageCategory;
+    gBattleStruct->mystiqueBoost = TRUE;
 }
 
 static bool32 TryRemoveScreens(enum BattlerId battler)

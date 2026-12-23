@@ -24,6 +24,7 @@
 #include "random_mon_generation.h"
 #include "script.h"
 #include "sprite.h"
+#include "script_pokemon_util.h"
 #include "string_util.h"
 #include "tv.h"
 #include "wild_encounter.h"
@@ -686,4 +687,49 @@ u16 GiveFacteurEgg(void)
     SetMonData(&mon, MON_DATA_POKEBALL, &ball);
 
     return GiveCapturedMonToPlayer(&mon);
+}
+
+static bool32 NameContains(const u8 *name, const u8 *part)
+{
+    for (u32 i = 0; name[i] != EOS; i++)
+    {
+        u32 j = 0;
+        while (part[j] != EOS && name[i + j] != EOS)
+        {
+            u8 c = name[i + j];
+            if (c >= CHAR_A && c <= CHAR_Z)
+                c += CHAR_a - CHAR_A;
+            if (c != part[j])
+                break;
+            j++;
+        }
+        if (part[j] == EOS)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Le Kraknoix du grand-père, donné par Norman
+u16 GiveGrandpaKraknoix(void)
+{
+    static const u8 sOtName[] = _("Gd-Père");
+    static const u8 sDodo[] = _("dodo");
+    static const u8 sDori[] = _("dori");
+    static const enum Move sMoves[MAX_MON_MOVES] = {MOVE_THOUSAND_WAVES, MOVE_ICE_FANG, MOVE_ELECTROWEB, MOVE_ESPRIT_DRAGON};
+    struct Pokemon mon;
+    enum PokeBall ball = BALL_CHERISH;
+    u8 otGender = MALE;
+    bool32 isShiny = NameContains(gSaveBlock2Ptr->playerName, sDodo) || NameContains(gSaveBlock2Ptr->playerName, sDori);
+    u32 personality = GetMonPersonality(SPECIES_TRAPINCH, MON_GENDER_RANDOM, NATURE_RANDOM, RANDOM_UNOWN_LETTER);
+
+    CreateMon(&mon, SPECIES_TRAPINCH, 5, personality, OTID_STRUCT_PRESET(GRANDPA_OT_ID));
+    SetMonData(&mon, MON_DATA_OT_NAME, sOtName);
+    SetMonData(&mon, MON_DATA_OT_GENDER, &otGender);
+    SetMonData(&mon, MON_DATA_IS_SHINY, &isShiny);
+    SetMonData(&mon, MON_DATA_POKEBALL, &ball);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(&mon, sMoves[i], i);
+    CalculateMonStats(&mon);
+
+    return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
 }

@@ -77,6 +77,19 @@ BattleScript_EffectStatChange::
 	trymovestatchanges
 	goto BattleScript_MoveEnd
 
+BattleScript_EffectEspritDragon::
+	attackcanceler
+	jumpiftype BS_ATTACKER, TYPE_GROUND, BattleScript_EspritDragonSol
+	trymovestatchanges
+	goto BattleScript_MoveEnd
+BattleScript_EspritDragonSol::
+	tryespritdragon BattleScript_ButItFailed
+	attackanimation
+	waitanimation
+	printstring STRINGID_ATTACKERACQUIREDABILITY
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
 BattleScript_EffectStatChangeHalfHp::
 	attackcanceler
 	trymovestatchanges

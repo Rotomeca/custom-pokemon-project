@@ -1875,6 +1875,11 @@
 	.4byte \failInstr
 	.endm
 
+	.macro tryespritdragon failInstr:req
+	callnative BS_TryEspritDragon
+	.4byte \failInstr
+	.endm
+
 	.macro trysoak failInstr:req
 	callnative BS_TrySoak
 	.4byte \failInstr

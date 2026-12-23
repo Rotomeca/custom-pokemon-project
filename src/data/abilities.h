@@ -1945,6 +1945,15 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .breakable = TRUE,
     },
 
+    [ABILITY_MYSTIQUE] =
+    {
+        .name = _("Mystique"),
+        .description = COMPOUND_STRING(
+            "Coups physiques spéciaux."
+        ),
+        .aiRating = 8,
+    },
+
     [ABILITY_DARK_AURA] =
     {
         .name = _("Aura Ténébreuse"),

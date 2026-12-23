@@ -392,6 +392,7 @@ static inline bool32 IgnoreMoveForSheerForceBoost(enum Move move)
         case MOVE_UPPER_HAND:    //  Bugged?
         case MOVE_GLITZY_GLOW:   //  Light Screen Move Effect seems to be bugged
         case MOVE_PAYBACK:
+        case MOVE_PLUIE_ROUGE:   //  La pluie du premier lancer renforce le second
             return TRUE;
         default:
             return FALSE;
@@ -401,6 +402,9 @@ static inline bool32 IgnoreMoveForSheerForceBoost(enum Move move)
 static inline bool32 IsMoveSheerForceBoosted(enum Move move)
 {
     switch (move) {
+        case MOVE_ATK_DANLDO:
+        case MOVE_MAGMACHO:
+        case MOVE_DEFERLANTE:
         case MOVE_AIR_SLASH:
         case MOVE_ANCIENT_POWER:
         case MOVE_ASTONISH:

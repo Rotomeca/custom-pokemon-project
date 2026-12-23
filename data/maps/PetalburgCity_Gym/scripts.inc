@@ -1609,3 +1609,104 @@ PetalburgCity_Gym_Text_TeraOrb:
 	.string "NORMAN: Tu as mérité cet ORBE.\p"
 	.string "Il se recharge dans les CENTRES\n"
 	.string "POKéMON.$"
+
+PetalburgCity_Gym_EventScript_GrandpaGift::
+	goto_if_set FLAG_RECEIVED_GRANDPA_KRAKNOIX, PetalburgCity_Gym_EventScript_GrandpaGiftDone
+	lockall
+	msgbox PetalburgCity_Gym_Text_DadWait, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+	call_if_eq VAR_0x8004, 4, PetalburgCity_Gym_EventScript_NormanCatchUpLeft
+	call_if_ne VAR_0x8004, 4, PetalburgCity_Gym_EventScript_NormanCatchUpRight
+	msgbox PetalburgCity_Gym_Text_DadGrandpaPokemon, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, GiveGrandpaKraknoix
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, PetalburgCity_Gym_EventScript_GrandpaNoRoom
+	setflag FLAG_RECEIVED_GRANDPA_KRAKNOIX
+	playfanfare MUS_OBTAIN_ITEM
+	message PetalburgCity_Gym_Text_ReceivedKraknoix
+	waitmessage
+	waitfanfare
+	closemessage
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PC, PetalburgCity_Gym_EventScript_KraknoixSentToPC
+	goto PetalburgCity_Gym_EventScript_NormanGoBack
+
+PetalburgCity_Gym_EventScript_KraknoixSentToPC::
+	msgbox PetalburgCity_Gym_Text_KraknoixSentToPC, MSGBOX_DEFAULT
+	closemessage
+	return
+
+PetalburgCity_Gym_EventScript_GrandpaNoRoom::
+	msgbox PetalburgCity_Gym_Text_DadNoRoom, MSGBOX_DEFAULT
+	closemessage
+PetalburgCity_Gym_EventScript_NormanGoBack::
+	call_if_eq VAR_0x8004, 4, PetalburgCity_Gym_EventScript_NormanReturnLeft
+	call_if_ne VAR_0x8004, 4, PetalburgCity_Gym_EventScript_NormanReturnRight
+	releaseall
+PetalburgCity_Gym_EventScript_GrandpaGiftDone::
+	end
+
+PetalburgCity_Gym_EventScript_NormanCatchUpLeft::
+	applymovement LOCALID_PETALBURG_GYM_NORMAN, PetalburgCity_Gym_Movement_NormanCatchUpLeft
+	waitmovement 0
+	return
+
+PetalburgCity_Gym_EventScript_NormanCatchUpRight::
+	applymovement LOCALID_PETALBURG_GYM_NORMAN, PetalburgCity_Gym_Movement_NormanCatchUpRight
+	waitmovement 0
+	return
+
+PetalburgCity_Gym_EventScript_NormanReturnLeft::
+	applymovement LOCALID_PETALBURG_GYM_NORMAN, PetalburgCity_Gym_Movement_NormanReturnLeft
+	waitmovement 0
+	return
+
+PetalburgCity_Gym_EventScript_NormanReturnRight::
+	applymovement LOCALID_PETALBURG_GYM_NORMAN, PetalburgCity_Gym_Movement_NormanReturnRight
+	waitmovement 0
+	return
+
+PetalburgCity_Gym_Movement_NormanCatchUpLeft:
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+PetalburgCity_Gym_Movement_NormanCatchUpRight:
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+PetalburgCity_Gym_Movement_NormanReturnLeft:
+	walk_up
+	walk_up
+	walk_in_place_faster_down
+	step_end
+
+PetalburgCity_Gym_Movement_NormanReturnRight:
+	walk_up
+	walk_up
+	walk_left
+	walk_in_place_faster_down
+	step_end
+
+PetalburgCity_Gym_Text_DadWait:
+	.string "NORMAN: Oh! Attends!$"
+
+PetalburgCity_Gym_Text_DadGrandpaPokemon:
+	.string "NORMAN: J'ai un cadeau pour toi.\p"
+	.string "C'est un POKéMON qui appartenait à\n"
+	.string "ton grand-père. J'espère qu'il te\l"
+	.string "conviendra.$"
+
+PetalburgCity_Gym_Text_ReceivedKraknoix:
+	.string "{PLAYER} reçoit KRAKNOIX!$"
+
+PetalburgCity_Gym_Text_KraknoixSentToPC:
+	.string "Ton équipe est pleine: KRAKNOIX a\n"
+	.string "été envoyé dans une BOîTE du PC.$"
+
+PetalburgCity_Gym_Text_DadNoRoom:
+	.string "NORMAN: Tu n'as plus de place!\p"
+	.string "Repasse quand tu en auras.$"

@@ -1234,6 +1234,14 @@ void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink,
 
 // AI Score Functions
 // AI_FLAG_CHECK_BAD_MOVE - decreases move scores
+// Sur un Pokémon Sol, l'attaque sert tant qu'il n'est pas déjà Mystique ; sinon elle monte des stats
+static bool32 IsEspritDragonUseful(enum BattlerId battler, enum Move move)
+{
+    if (IS_BATTLER_OF_TYPE(battler, TYPE_GROUND))
+        return gAiLogicData->abilities[battler] != ABILITY_MYSTIQUE;
+    return AI_CanAnyStatChange(battler, battler, move);
+}
+
 static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
 {
     if (IsTargetingPartner(battlerAtk, battlerDef))
@@ -3247,6 +3255,15 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             ADJUST_SCORE(GOOD_EFFECT);
         }
         break;
+    case EFFECT_EXIFEU:
+        // En double, un coup sur soi est évalué côté allié : sans bonus il est écarté
+        if (aiData->abilities[battlerAtk] != ABILITY_FLASH_FIRE)
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
+    case EFFECT_ESPRIT_DRAGON:
+        if (IsEspritDragonUseful(battlerAtk, move))
+            ADJUST_SCORE(DECENT_EFFECT);
+        break;
     default:
         break;
     } // our effect relative to partner
@@ -4376,6 +4393,20 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     }
     case EFFECT_EXTREME_EVOBOOST:
         ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        break;
+    case EFFECT_EXIFEU:
+        if (aiData->abilities[battlerAtk] != ABILITY_FLASH_FIRE)
+            ADJUST_SCORE(DECENT_EFFECT);
+        else
+            ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_DEF, 1));
+        break;
+    case EFFECT_ESPRIT_DRAGON:
+        if (!IsEspritDragonUseful(battlerAtk, move))
+            ADJUST_SCORE(-10);
+        else if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GROUND))
+            ADJUST_SCORE(DECENT_EFFECT);
+        else
+            ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
         break;
     case EFFECT_DEFENSE_CURL:
         if (HasMoveWithEffect(battlerAtk, EFFECT_ROLLOUT) && !gBattleMons[battlerAtk].volatiles.defenseCurl)

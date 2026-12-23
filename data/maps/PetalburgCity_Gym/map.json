@@ -430,7 +430,26 @@
       "dest_warp_id": "33"
     }
   ],
-  "coord_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 110,
+      "elevation": 3,
+      "var": "VAR_PETALBURG_GYM_STATE",
+      "var_value": "2",
+      "script": "PetalburgCity_Gym_EventScript_GrandpaGift"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 110,
+      "elevation": 3,
+      "var": "VAR_PETALBURG_GYM_STATE",
+      "var_value": "2",
+      "script": "PetalburgCity_Gym_EventScript_GrandpaGift"
+    }
+  ],
   "bg_events": [
     {
       "type": "sign",

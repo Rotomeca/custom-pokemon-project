@@ -57,7 +57,7 @@
 #define FLAG_DYNAMAX_BATTLE  0x23 // Dynamax autorisé en combat
 #define FLAG_TERA_ORB_CHARGED 0x24 // Orbe Téracristal chargé
 #define FLAG_RECEIVED_WALLY_FLOETTE 0x25
-#define FLAG_UNUSED_0x026    0x26 // Unused Flag
+#define FLAG_RECEIVED_GRANDPA_KRAKNOIX 0x26
 #define FLAG_UNUSED_0x027    0x27 // Unused Flag
 #define FLAG_UNUSED_0x028    0x28 // Unused Flag
 #define FLAG_UNUSED_0x029    0x29 // Unused Flag
