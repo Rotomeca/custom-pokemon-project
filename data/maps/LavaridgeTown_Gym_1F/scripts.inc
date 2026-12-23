@@ -60,6 +60,7 @@ LavaridgeTown_Gym_1F_EventScript_FlanneryDefeated::
 	setflag FLAG_WHITEOUT_TO_LAVARIDGE
 	setflag FLAG_DEFEATED_LAVARIDGE_GYM
 	setflag FLAG_BADGE04_GET
+	call LavaridgeTown_Gym_1F_EventScript_GiveGimmick
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	setvar VAR_0x8008, 4
@@ -446,3 +447,13 @@ LavaridgeTown_Gym_1F_Text_FacteurHello:
 LavaridgeTown_Gym_1F_Text_FacteurCare:
 	.string "Prends soin de cet OEUF.\n"
 	.string "Il éclora à force de marcher.$"
+
+LavaridgeTown_Gym_1F_EventScript_GiveGimmick::
+	msgbox LavaridgeTown_Gym_1F_Text_Dynamax, MSGBOX_DEFAULT
+	giveitem ITEM_DYNAMAX_BAND
+	setflag FLAG_DYNAMAX_BATTLE
+	return
+
+LavaridgeTown_Gym_1F_Text_Dynamax:
+	.string "ADRIANE: Tu as tenu face au géant!\n"
+	.string "Ce poignet est à toi.$"

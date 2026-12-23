@@ -1926,6 +1926,25 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .cantBeTraced = TRUE,
     },
 
+    [ABILITY_IL_TE_FIXE] =
+    {
+        .name = _("Il te fixe"),
+        .description = COMPOUND_STRING(
+            "Perce abris et murs."
+        ),
+        .aiRating = 8,
+    },
+
+    [ABILITY_VIDE] =
+    {
+        .name = _("Vide"),
+        .description = COMPOUND_STRING(
+            "Intouchable avant d'agir."
+        ),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
+
     [ABILITY_DARK_AURA] =
     {
         .name = _("Aura Ténébreuse"),

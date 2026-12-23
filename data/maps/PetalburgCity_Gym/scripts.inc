@@ -378,6 +378,7 @@ PetalburgCity_Gym_EventScript_NormanBattle::
 	setflag FLAG_DEFEATED_PETALBURG_GYM
 	setvar VAR_PETALBURG_GYM_STATE, 7
 	setflag FLAG_BADGE05_GET
+	call PetalburgCity_Gym_EventScript_GiveGimmick
 	special ResetHealLocationFromDewford
 	call EventScript_HideMrBriney
 	setflag FLAG_HIDE_MAUVILLE_GYM_WATTSON
@@ -1598,3 +1599,13 @@ PetalburgCity_Gym_Text_NormanRematchNeedTwoMons:
 	.string "Désolé, mais tu devras revenir avec\n"
 	.string "au moins deux POKéMON.$"
 
+PetalburgCity_Gym_EventScript_GiveGimmick::
+	msgbox PetalburgCity_Gym_Text_TeraOrb, MSGBOX_DEFAULT
+	giveitem ITEM_TERA_ORB
+	setflag FLAG_TERA_ORB_CHARGED
+	return
+
+PetalburgCity_Gym_Text_TeraOrb:
+	.string "NORMAN: Tu as mérité cet ORBE.\p"
+	.string "Il se recharge dans les CENTRES\n"
+	.string "POKéMON.$"

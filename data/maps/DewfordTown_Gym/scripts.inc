@@ -149,6 +149,7 @@ DewfordTown_Gym_EventScript_BrawlyDefeated::
 	msgbox DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_DEWFORD_GYM
 	setflag FLAG_BADGE02_GET
+	call DewfordTown_Gym_EventScript_GiveGimmick
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	setvar VAR_0x8008, 2
@@ -458,3 +459,15 @@ DewfordTown_Gym_Text_BrawlyRematchNeedTwoMons:
 	.string "au combat?\p"
 	.string "Je suis désolé, mais je préfère que tu\n"
 	.string "reviennes avec au moins deux POKéMON.$"
+
+DewfordTown_Gym_EventScript_GiveGimmick::
+	msgbox DewfordTown_Gym_Text_ZPower, MSGBOX_DEFAULT
+	giveitem ITEM_Z_POWER_RING
+	giveitem ITEM_FIGHTINIUM_Z
+	return
+
+DewfordTown_Gym_Text_ZPower:
+	.string "BASTIEN: Tu as senti la Force Z?\n"
+	.string "Prends ce bracelet et ce cristal.\p"
+	.string "Fais-le tenir à un POKéMON qui a\n"
+	.string "une attaque COMBAT!$"

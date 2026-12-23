@@ -232,6 +232,11 @@ enum Move GetSignatureZMove(enum Move move, enum Species species, enum Item item
 {
     u32 i;
 
+    // Sanscorpsozélite : n'importe quelle attaque Spectre offensive de Sanscorps
+    if (item == ITEM_SANSCORPSIUM_Z && species == SPECIES_SANSCORPS && move != MOVE_NONE
+     && GetMoveType(move) == TYPE_GHOST && !IsBattleMoveStatus(move))
+        return MOVE_SCREAMEUR;
+
     // Check signature z move
     for (i = 0; i < ARRAY_COUNT(sSignatureZMoves); ++i)
     {

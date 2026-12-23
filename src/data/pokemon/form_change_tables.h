@@ -1630,6 +1630,15 @@ static const struct FormChange sMimikyuTotemFormChangeTable[] =
 };
 #endif //P_FAMILY_MIMIKYU
 
+static const struct FormChange sSanscorpsFormChangeTable[] =
+{
+    {FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM,    SPECIES_SANSCORPS_MEGA, ITEM_SANSCORPSITE},
+    {FORM_CHANGE_BATTLE_GIGANTAMAX,             SPECIES_SANSCORPS_GMAX},
+    {FORM_CHANGE_FAINT,                         SPECIES_SANSCORPS},
+    {FORM_CHANGE_END_BATTLE,                    SPECIES_SANSCORPS},
+    {FORM_CHANGE_TERMINATOR},
+};
+
 #if P_FAMILY_DRAMPA
 static const struct FormChange sDrampaFormChangeTable[] =
 {

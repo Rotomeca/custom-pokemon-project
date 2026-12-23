@@ -479,7 +479,7 @@ MauvilleCity_Text_UncleYourePushingIt:
 
 MauvilleCity_Text_WallyWeCanBeatAnyone:
 	.string "TIMMY: Pas du tout.\p"
-	.string "Quand je suis avec mon TARSAL,\n"
+	.string "Quand je suis avec ma FLOETTE,\n"
 	.string "on peut battre n'importe qui!$"
 
 MauvilleCity_Text_WallyWillYouBattleMe:

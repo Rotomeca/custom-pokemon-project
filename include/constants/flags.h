@@ -54,9 +54,9 @@
 #define FLAG_RECEIVED_RIVAL_FAKEMON 0x20
 #define FLAG_RECEIVED_FACTEUR_EGG_PETALBURG 0x21
 #define FLAG_RECEIVED_FACTEUR_EGG_LAVARIDGE 0x22
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
-#define FLAG_UNUSED_0x024    0x24 // Unused Flag
-#define FLAG_UNUSED_0x025    0x25 // Unused Flag
+#define FLAG_DYNAMAX_BATTLE  0x23 // Dynamax autorisé en combat
+#define FLAG_TERA_ORB_CHARGED 0x24 // Orbe Téracristal chargé
+#define FLAG_RECEIVED_WALLY_FLOETTE 0x25
 #define FLAG_UNUSED_0x026    0x26 // Unused Flag
 #define FLAG_UNUSED_0x027    0x27 // Unused Flag
 #define FLAG_UNUSED_0x028    0x28 // Unused Flag

@@ -950,6 +950,7 @@ const u16 gItemIconPalette_Zygardite[] = INCGFX_U16("graphics/items/icon_palette
 
 const u32 gItemIcon_Drampanite[] = INCGFX_U32("graphics/items/icons/drampanite.png", ".4bpp.smol");
 const u16 gItemIconPalette_Drampanite[] = INCGFX_U16("graphics/items/icon_palettes/drampanite.pal", ".gbapal");
+const u16 gItemIconPalette_Sanscorpsite[] = INCGFX_U16("graphics/items/icon_palettes/sanscorpsite.pal", ".gbapal");
 
 const u32 gItemIcon_Falinksite[] = INCGFX_U32("graphics/items/icons/falinksite.png", ".4bpp.smol");
 const u16 gItemIconPalette_Falinksite[] = INCGFX_U16("graphics/items/icon_palettes/falinksite.pal", ".gbapal");
@@ -1130,6 +1131,7 @@ const u16 gItemIconPalette_LunaliumZ[] = INCGFX_U16("graphics/items/icon_palette
 
 const u32 gItemIcon_MarshadiumZ[] = INCGFX_U32("graphics/items/icons/marshadium_z.png", ".4bpp.smol");
 const u16 gItemIconPalette_MarshadiumZ[] = INCGFX_U16("graphics/items/icon_palettes/marshadium_z.pal", ".gbapal");
+const u16 gItemIconPalette_SanscorpsiumZ[] = INCGFX_U16("graphics/items/icon_palettes/sanscorpsium_z.pal", ".gbapal");
 
 const u32 gItemIcon_AloraichiumZ[] = INCGFX_U32("graphics/items/icons/aloraichium_z.png", ".4bpp.smol");
 const u16 gItemIconPalette_AloraichiumZ[] = INCGFX_U16("graphics/items/icon_palettes/aloraichium_z.pal", ".gbapal");

@@ -2491,6 +2491,10 @@ void SetMoveEffect(enum BattlerId battlerAtk, enum BattlerId effectBattler, enum
     case MOVE_EFFECT_STAT_PLUS:
     case MOVE_EFFECT_STAT_MINUS:
     {
+        // Pupille ne coûte de la précision que contre un type Normal
+        if (gCurrentMove == MOVE_PUPILLE && !IS_BATTLER_OF_TYPE(gBattlerTarget, TYPE_NORMAL))
+            break;
+
         // Better to pass the addtional effect as an argument but for now that works
         const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(gCurrentMove, gBattleStruct->additionalEffectsCounter);
 
@@ -2898,6 +2902,14 @@ void SetMoveEffect(enum BattlerId battlerAtk, enum BattlerId effectBattler, enum
         {
             BattleScriptPush(battleScript);
             gBattlescriptCurrInstr = BattleScript_MoveEffectScreens;
+        }
+        break;
+    case MOVE_EFFECT_CURSE:
+        if (!gBattleMons[effectBattler].volatiles.cursed)
+        {
+            gBattleMons[effectBattler].volatiles.cursed = TRUE;
+            BattleScriptPush(battleScript);
+            gBattlescriptCurrInstr = BattleScript_MoveEffectCurse;
         }
         break;
     case MOVE_EFFECT_SALT_CURE:
@@ -9511,6 +9523,8 @@ bool32 IsSubstituteProtected(enum BattlerId battlerAtk, enum BattlerId battlerDe
     else if (move == MOVE_NONE)
         return TRUE;
     else if (MoveIgnoresSubstitute(move))
+        return FALSE;
+    else if (abilityAtk == ABILITY_IL_TE_FIXE && GetMoveEffect(move) != EFFECT_TRANSFORM && GetMoveEffect(move) != EFFECT_SKY_DROP)
         return FALSE;
     else if (GetConfig(B_INFILTRATOR_SUBSTITUTE) < GEN_6)
         return TRUE;

@@ -1869,6 +1869,97 @@ void CustomTrainerPartyAssignMoves(struct Pokemon *mon, const struct TrainerMon 
     }
 }
 
+// Après le 8e badge, chaque dresseur a au moins un cristal Z.
+// Sur la Route Victoire, un autre Pokémon a en plus une méga-gemme ou le Téracristal.
+static bool32 HoldsGimmickItem(struct Pokemon *mon, enum HoldEffect wanted)
+{
+    return GetItemHoldEffect(GetMonData(mon, MON_DATA_HELD_ITEM)) == wanted;
+}
+
+static enum Item GetZCrystalForMon(struct Pokemon *mon)
+{
+    u32 bestPower = 0;
+    enum Type bestType = TYPE_NONE;
+
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = GetMonData(mon, MON_DATA_MOVE1 + i);
+        if (move != MOVE_NONE && GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS && GetMovePower(move) > bestPower)
+        {
+            bestPower = GetMovePower(move);
+            bestType = GetMoveType(move);
+        }
+    }
+
+    for (enum Item item = ITEM_NORMALIUM_Z; bestType != TYPE_NONE && item <= ITEM_FAIRIUM_Z; item++)
+    {
+        if (GetItemSecondaryId(item) == bestType)
+            return item;
+    }
+    return ITEM_NONE;
+}
+
+static enum Item GetMegaStoneForMon(struct Pokemon *mon)
+{
+    const struct FormChange *changes = GetSpeciesFormChanges(GetMonData(mon, MON_DATA_SPECIES));
+
+    for (u32 i = 0; changes != NULL && changes[i].method != FORM_CHANGE_TERMINATOR; i++)
+    {
+        if (changes[i].method == FORM_CHANGE_BATTLE_MEGA_EVOLUTION_ITEM)
+            return changes[i].param1;
+    }
+    return ITEM_NONE;
+}
+
+void AddLateGameGimmicks(struct Pokemon *party, u32 count, bool32 victoryRoad, bool32 preferMega)
+{
+    s32 zSlot = -1;
+    bool32 hasOther = FALSE;
+
+    for (u32 i = 0; i < count; i++)
+    {
+        if (HoldsGimmickItem(&party[i], HOLD_EFFECT_Z_CRYSTAL))
+            zSlot = i;
+        if (HoldsGimmickItem(&party[i], HOLD_EFFECT_MEGA_STONE))
+            hasOther = TRUE;
+    }
+
+    for (s32 i = count - 1; i >= 0 && zSlot < 0; i--)
+    {
+        enum Item crystal = GetZCrystalForMon(&party[i]);
+        if (crystal != ITEM_NONE && !HoldsGimmickItem(&party[i], HOLD_EFFECT_MEGA_STONE))
+        {
+            SetMonData(&party[i], MON_DATA_HELD_ITEM, &crystal);
+            zSlot = i;
+        }
+    }
+
+    if (!victoryRoad || hasOther || gBattleStruct->opponentMonCanTera != 0)
+        return;
+
+    for (s32 i = count - 1; preferMega && i >= 0; i--)
+    {
+        enum Item stone = GetMegaStoneForMon(&party[i]);
+        if (i != zSlot && stone != ITEM_NONE)
+        {
+            SetMonData(&party[i], MON_DATA_HELD_ITEM, &stone);
+            CalculateMonStats(&party[i]);
+            return;
+        }
+    }
+
+    for (s32 i = count - 1; i >= 0; i--)
+    {
+        if (i != zSlot)
+        {
+            enum Type type = GetSpeciesType(GetMonData(&party[i], MON_DATA_SPECIES), 0);
+            SetMonData(&party[i], MON_DATA_TERA_TYPE, &type);
+            gBattleStruct->opponentMonCanTera |= 1 << i;
+            return;
+        }
+    }
+}
+
 u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer *trainer, bool32 halfTeam, u32 battleTypeFlags)
 {
     u32 personalityValue;
@@ -2033,6 +2124,14 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     else
     {
         retVal = CreateNPCTrainerPartyFromTrainer(party, GetTrainerStructFromId(trainerNum), halfTeam, gBattleTypeFlags);
+    }
+
+    if (party != gParties[B_TRAINER_PLAYER] && FlagGet(FLAG_BADGE08_GET))
+    {
+        u32 count = 0;
+        while (count < PARTY_SIZE && GetMonData(&party[count], MON_DATA_SPECIES) != SPECIES_NONE)
+            count++;
+        AddLateGameGimmicks(party, count, gMapHeader.regionMapSectionId == MAPSEC_VICTORY_ROAD, trainerNum & 1);
     }
     return retVal;
 }

@@ -2049,6 +2049,18 @@ static enum CancelerResult CancelerTargetFailure(struct BattleCalcValues *cv)
             gSpecialStatuses[cv->battlerDef].updateStallMons = TRUE;
             targetAvoidedAttack = TRUE;
         }
+        else if (cv->abilities[cv->battlerDef] == ABILITY_VIDE
+              && cv->battlerDef != cv->battlerAtk
+              && !IsBattleMoveStatus(cv->move)
+              && !HasBattlerActedThisTurn(cv->battlerDef))
+        {
+            gSpecialStatuses[cv->battlerDef].updateStallMons = TRUE;
+            gBattleStruct->moveResultFlags[cv->battlerDef] = MOVE_RESULT_FAILED;
+            gBattlerAbility = cv->battlerDef;
+            RecordAbilityBattle(cv->battlerDef, cv->abilities[cv->battlerDef]);
+            BattleScriptCall(BattleScript_AbilityProtectedTarget);
+            targetAvoidedAttack = TRUE;
+        }
         else if (cv->moveEffect == EFFECT_SYNCHRONOISE && !DoBattlersShareType(cv->battlerAtk, cv->battlerDef))
         {
             gBattleStruct->moveResultFlags[cv->battlerDef] = MOVE_RESULT_NO_EFFECT;

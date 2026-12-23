@@ -7589,6 +7589,44 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Zygardite,
     },
 
+    [ITEM_SANSCORPSITE] =
+    {
+        .name = ITEM_NAME("Sanscorpsite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEGA_STONE,
+        .description = COMPOUND_STRING(
+            "Une gemme qui vous fixe. Elle\n"
+            "permet à Sanscorps de méga-\n"
+            "évoluer au combat."
+        ),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_MEGA_STONE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 80,
+        .iconPic = gItemIcon_Drampanite,
+        .iconPalette = gItemIconPalette_Sanscorpsite,
+    },
+
+    [ITEM_SANSCORPSIUM_Z] =
+    {
+        .name = ITEM_NAME("Sanscorpsozélite"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_Z_CRYSTAL,
+        .description = COMPOUND_STRING(
+            "Force Z qui transforme les\n"
+            "capacités Spectre de\n"
+            "Sanscorps en Screameur."
+        ),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_Z_CRYSTAL,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .secondaryId = 255,  // signature z move
+        .iconPic = gItemIcon_MarshadiumZ,
+        .iconPalette = gItemIconPalette_SanscorpsiumZ,
+    },
+
     [ITEM_DRAMPANITE] =
     {
         .name = ITEM_NAME("Draïeulite"),

@@ -175,3 +175,36 @@
 - **Sexe / taille / poids :** PERCENT_FEMALE(50) ; 0.6 m ; 3.3 kg
 - **Par niveau :** Évo. Solherbe, 1 Écras'Face, 1 Jet de Sable, 1 Mimi-Queue, 2 Morsure, 5 Rugissement, 13 Poudre Toxik, 13 Para-Spore, 13 Poudre Dodo, 25 Tunnel, 30 Vampirisme, 34 Croc de Mort, 35 Larcin, 45 Queue de Fer, 51 Racines, 53 Phytomixeur, 62 Queue-Poison, 75 Tranche-Nuit, 85 Crocs Éclair, 95 Crocs Givre, 95 Crocs Feu, 97 Éco-Sphère, 99 Tête de Fer
 - **CT :** Draco-Griffe, Balle Graine, Puiss. Cachée, Zénith, Provoc, Abri, Danse Pluie, Giga-Sangsue, Rune Protect, Queue de Fer, Retour, Reflet, Protection, Aéropique, Tourmente, Façade, Force Cachée, Repos, Attraction, Larcin, Échange, Saisie, Coupe, Éco-Sphère, Faux-Chage, Ténacité, Représailles, Danse Lames, Luminocanon
+
+## Sanscorps (n° 1597)
+
+- **Types :** Spectre / Normal
+- **Talents :** Boom Final / Aura Ténébreuse ; caché : Il te fixe
+- **Stats :** PV 75, Att 100, Déf 100, AtqS 110, DéfS 120, Vit 69 (total 574)
+- **Évolution :** aucune
+- **Capture / EXP :** 25 / 285 ; croissance : MEDIUM_SLOW
+- **Sexe / taille / poids :** PERCENT_FEMALE(75) ; 2.7 m ; 1.7 kg
+- **Par niveau :** 1 Hantise, 1 Hypnose, 1 Buée Noire, 1 Giga-Sangsue, 1 Pics Toxik, 1 Étonnement, 1 Léchouille, 5 Regard Noir, 8 Grimace, 10 Ball'Ombre, 13 Bluff, 17 Onde Folie, 20 Ombre Nocturne, 22 Dépit, 25 Souvenir, 30 Ball'Météo, 35 Vibrobscur, 40 Regard Médusant, 42 Châtiment, 45 Onde Vide, 48 Cauchemar, 50 Distorsion, 55 Malédiction, 60 Vent Mauvais, 65 Change Éclair, 70 Rayon Simple, 75 Lien du Destin, 80 Revenant, 85 Poison Croix, 88 Requiem, 91 Boue-Bombe, 95 Hydro-Queue, 99 Explonuit, 99 Pupille, 100 Pluie rouge
+- **CT :** Plénitude, Toxik, Grêle, Gonflette, Puiss. Cachée, Zénith, Provoc, Blizzard, Ultralaser, Mur Lumière, Abri, Danse Pluie, Giga-Sangsue, Rune Protect, Frustration, Lance-Soleil, Queue de Fer, Fatal-Foudre, Retour, Psyko, Ball'Ombre, Reflet, Protection, Onde de Choc, Repos, Attraction, Larcin, Échange, Saisie, Coupe, Force, Flash, Éclate-Roc, Atterrissage, Exploforce, Éco-Sphère, Faux-Chage, Rayon Chargé, Draco-Choc, Feu Follet, Embargo, Boost, Vibrobscur, Plaie Croix, Blabla Dodo, Dévorêve, Vantardise, Demi-Tour, Clonage, Luminocanon, Distorsion
+
+## Méga-Sanscorps (n° 1598)
+
+- **Types :** Spectre / Ténèbres
+- **Talents :** Vide / Vide ; caché : Vide
+- **Stats :** PV 75, Att 140, Déf 100, AtqS 150, DéfS 100, Vit 109 (total 674)
+- **Évolution :** aucune
+- **Capture / EXP :** 25 / 285 ; croissance : MEDIUM_SLOW
+- **Sexe / taille / poids :** PERCENT_FEMALE(75) ; 2.7 m ; 1.7 kg
+- **Par niveau :** 1 Hantise, 1 Hypnose, 1 Buée Noire, 1 Giga-Sangsue, 1 Pics Toxik, 1 Étonnement, 1 Léchouille, 5 Regard Noir, 8 Grimace, 10 Ball'Ombre, 13 Bluff, 17 Onde Folie, 20 Ombre Nocturne, 22 Dépit, 25 Souvenir, 30 Ball'Météo, 35 Vibrobscur, 40 Regard Médusant, 42 Châtiment, 45 Onde Vide, 48 Cauchemar, 50 Distorsion, 55 Malédiction, 60 Vent Mauvais, 65 Change Éclair, 70 Rayon Simple, 75 Lien du Destin, 80 Revenant, 85 Poison Croix, 88 Requiem, 91 Boue-Bombe, 95 Hydro-Queue, 99 Explonuit, 99 Pupille, 100 Pluie rouge
+- **CT :** Plénitude, Toxik, Grêle, Gonflette, Puiss. Cachée, Zénith, Provoc, Blizzard, Ultralaser, Mur Lumière, Abri, Danse Pluie, Giga-Sangsue, Rune Protect, Frustration, Lance-Soleil, Queue de Fer, Fatal-Foudre, Retour, Psyko, Ball'Ombre, Reflet, Protection, Onde de Choc, Repos, Attraction, Larcin, Échange, Saisie, Coupe, Force, Flash, Éclate-Roc, Atterrissage, Exploforce, Éco-Sphère, Faux-Chage, Rayon Chargé, Draco-Choc, Feu Follet, Embargo, Boost, Vibrobscur, Plaie Croix, Blabla Dodo, Dévorêve, Vantardise, Demi-Tour, Clonage, Luminocanon, Distorsion
+
+## Sanscorps Gigamax (n° 1599)
+
+- **Types :** Spectre / Normal
+- **Talents :** Boom Final / Aura Ténébreuse ; caché : Il te fixe
+- **Stats :** PV 75, Att 100, Déf 100, AtqS 110, DéfS 120, Vit 69 (total 574)
+- **Évolution :** aucune
+- **Capture / EXP :** 25 / 285 ; croissance : MEDIUM_SLOW
+- **Sexe / taille / poids :** PERCENT_FEMALE(75) ; 24.0 m ; 1.7 kg
+- **Par niveau :** 1 Hantise, 1 Hypnose, 1 Buée Noire, 1 Giga-Sangsue, 1 Pics Toxik, 1 Étonnement, 1 Léchouille, 5 Regard Noir, 8 Grimace, 10 Ball'Ombre, 13 Bluff, 17 Onde Folie, 20 Ombre Nocturne, 22 Dépit, 25 Souvenir, 30 Ball'Météo, 35 Vibrobscur, 40 Regard Médusant, 42 Châtiment, 45 Onde Vide, 48 Cauchemar, 50 Distorsion, 55 Malédiction, 60 Vent Mauvais, 65 Change Éclair, 70 Rayon Simple, 75 Lien du Destin, 80 Revenant, 85 Poison Croix, 88 Requiem, 91 Boue-Bombe, 95 Hydro-Queue, 99 Explonuit, 99 Pupille, 100 Pluie rouge
+- **CT :** Plénitude, Toxik, Grêle, Gonflette, Puiss. Cachée, Zénith, Provoc, Blizzard, Ultralaser, Mur Lumière, Abri, Danse Pluie, Giga-Sangsue, Rune Protect, Frustration, Lance-Soleil, Queue de Fer, Fatal-Foudre, Retour, Psyko, Ball'Ombre, Reflet, Protection, Onde de Choc, Repos, Attraction, Larcin, Échange, Saisie, Coupe, Force, Flash, Éclate-Roc, Atterrissage, Exploforce, Éco-Sphère, Faux-Chage, Rayon Chargé, Draco-Choc, Feu Follet, Embargo, Boost, Vibrobscur, Plaie Croix, Blabla Dodo, Dévorêve, Vantardise, Demi-Tour, Clonage, Luminocanon, Distorsion

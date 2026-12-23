@@ -92,6 +92,7 @@ static void Task_UpdateLvlInHealthbox(u8);
 static void PrintLinkStandbyMsg(void);
 
 static void ReloadMoveNames(enum BattlerId battler);
+static void SwitchGimmick(enum BattlerId battler, enum Gimmick gimmick, bool32 selected);
 static u32 CheckTypeEffectiveness(enum BattlerId battlerAtk, enum BattlerId battlerDef);
 static u32 CheckTargetTypeEffectiveness(enum BattlerId battler);
 static void MoveSelectionDisplayMoveEffectiveness(u32 foeEffectiveness, enum BattlerId battler);
@@ -909,6 +910,17 @@ void HandleInputChooseMove(enum BattlerId battler)
         gBattleStruct->descriptionSubmenu = TRUE;
         TryMoveSelectionDisplayMoveDescription(battler);
     }
+    else if (JOY_NEW(START_BUTTON) && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_DYNAMAX
+          && (gBattleStruct->gimmick.playerSelect || HasTrainerUsedGimmick(battler, GIMMICK_DYNAMAX))
+          && CanActivateGimmick(battler, GIMMICK_TERA))
+    {
+        SwitchGimmick(battler, GIMMICK_TERA, TRUE);
+    }
+    else if (JOY_NEW(START_BUTTON) && gBattleStruct->gimmick.usableGimmick[battler] == GIMMICK_TERA
+          && gBattleStruct->gimmick.playerSelect && CanActivateGimmick(battler, GIMMICK_DYNAMAX))
+    {
+        SwitchGimmick(battler, GIMMICK_DYNAMAX, FALSE);
+    }
     else if (JOY_NEW(START_BUTTON))
     {
         if (gBattleStruct->gimmick.usableGimmick[battler] != GIMMICK_NONE
@@ -922,6 +934,18 @@ void HandleInputChooseMove(enum BattlerId battler)
             PlaySE(SE_SELECT);
         }
     }
+}
+
+static void SwitchGimmick(enum BattlerId battler, enum Gimmick gimmick, bool32 selected)
+{
+    gBattleStruct->gimmick.usableGimmick[battler] = gimmick;
+    gBattleStruct->gimmick.playerSelect = selected;
+    DestroyGimmickTriggerSprite();
+    CreateGimmickTriggerSprite(battler);
+    if (selected && gBattleStruct->gimmick.triggerSpriteId != 0xFF)
+        ChangeGimmickTriggerSprite(gBattleStruct->gimmick.triggerSpriteId, 1);
+    ReloadMoveNames(battler);
+    PlaySE(SE_SELECT);
 }
 
 static void ReloadMoveNames(enum BattlerId battler)

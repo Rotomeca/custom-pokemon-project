@@ -2062,7 +2062,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .types = MON_TYPES(TYPE_FAIRY),                                         \
         .catchRate = 120,                                                       \
         .evYield_SpDefense = 2,                                                 \
-        .genderRatio = MON_FEMALE,                                              \
+        .genderRatio = SPECIES_FLOETTE_##FORM == SPECIES_FLOETTE_ETERNAL ? PERCENT_FEMALE(50) : MON_FEMALE, \
         .eggCycles = 20,                                                        \
         .friendship = STANDARD_FRIENDSHIP,                                      \
         .growthRate = GROWTH_MEDIUM_FAST,                                       \
@@ -2314,7 +2314,7 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
         .catchRate = 120,
         .expYield = 1,
         .evYield_SpDefense = 2,
-        .genderRatio = MON_FEMALE,
+        .genderRatio = PERCENT_FEMALE(50),
         .eggCycles = 20,
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_MEDIUM_FAST,

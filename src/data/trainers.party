@@ -89,7 +89,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -102,7 +102,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -115,7 +115,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -132,7 +132,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -145,7 +145,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -158,7 +158,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -171,7 +171,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -184,7 +184,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -197,7 +197,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skitty
@@ -249,7 +249,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -266,7 +266,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -283,7 +283,7 @@ Class: Collector
 Pic: Collector
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zangoose
@@ -300,7 +300,7 @@ Class: Team Aqua
 Pic: Aqua Grunt F
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -313,7 +313,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gyarados
@@ -326,7 +326,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -339,7 +339,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -356,7 +356,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -373,7 +373,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -394,7 +394,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -407,7 +407,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -424,7 +424,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -437,7 +437,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -450,7 +450,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -463,7 +463,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -480,7 +480,7 @@ Class: Team Aqua
 Pic: Aqua Grunt F
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -493,7 +493,7 @@ Class: Team Aqua
 Pic: Aqua Grunt F
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -506,7 +506,7 @@ Class: Team Aqua
 Pic: Aqua Grunt F
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -519,7 +519,7 @@ Class: Expert
 Pic: Expert M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Makuhita
@@ -537,7 +537,7 @@ Pic: Aqua Admin M
 Gender: Male
 Music: Aqua
 Items: Super Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Mightyena
@@ -554,7 +554,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Hariyama
@@ -567,7 +567,7 @@ Class: Aqua Admin
 Pic: Aqua Admin F
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Carvanha
@@ -584,7 +584,7 @@ Class: Aqua Admin
 Pic: Aqua Admin F
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Sharpedo
@@ -602,7 +602,7 @@ Pic: Aqua Leader Archie
 Gender: Male
 Music: Aqua
 Items: Super Potion / Super Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Mightyena
@@ -623,7 +623,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spoink
@@ -636,7 +636,7 @@ Class: Aroma Lady
 Pic: Aroma Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -653,7 +653,7 @@ Class: Aroma Lady
 Pic: Aroma Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Roselia
@@ -675,7 +675,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Medicham
@@ -695,7 +695,7 @@ Class: Aroma Lady
 Pic: Aroma Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Roselia
@@ -712,7 +712,7 @@ Class: Aroma Lady
 Pic: Aroma Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -729,7 +729,7 @@ Class: Aroma Lady
 Pic: Aroma Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -750,7 +750,7 @@ Class: Aroma Lady
 Pic: Aroma Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -771,7 +771,7 @@ Class: Aroma Lady
 Pic: Aroma Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -792,7 +792,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandslash
@@ -809,7 +809,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Baltoy
@@ -842,7 +842,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -867,7 +867,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandslash
@@ -884,7 +884,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandslash
@@ -901,7 +901,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandslash
@@ -918,7 +918,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandslash
@@ -1045,7 +1045,7 @@ Class: Tuber F
 Pic: Tuber F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Azurill
@@ -1062,7 +1062,7 @@ Class: Tuber F
 Pic: Tuber F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -1075,7 +1075,7 @@ Class: Tuber F
 Pic: Tuber F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -1088,7 +1088,7 @@ Class: Tuber F
 Pic: Tuber F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -1105,7 +1105,7 @@ Class: Tuber F
 Pic: Tuber F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -1122,7 +1122,7 @@ Class: Tuber F
 Pic: Tuber F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -1139,7 +1139,7 @@ Class: Tuber F
 Pic: Tuber F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Azumarill
@@ -1156,7 +1156,7 @@ Class: Tuber M
 Pic: Tuber M
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zigzagoon
@@ -1173,7 +1173,7 @@ Class: Tuber M
 Pic: Tuber M
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Azurill
@@ -1190,7 +1190,7 @@ Class: Tuber M
 Pic: Tuber M
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -1203,7 +1203,7 @@ Class: Tuber M
 Pic: Tuber M
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone
@@ -1220,7 +1220,7 @@ Class: Tuber M
 Pic: Tuber M
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone
@@ -1237,7 +1237,7 @@ Class: Tuber M
 Pic: Tuber M
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone
@@ -1254,7 +1254,7 @@ Class: Tuber M
 Pic: Tuber M
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone
@@ -1272,7 +1272,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -1289,7 +1289,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spinda
@@ -1306,7 +1306,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Slakoth @ Sitrus Berry
@@ -1323,7 +1323,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Vigoroth
@@ -1339,7 +1339,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -1389,7 +1389,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sableye
@@ -1411,7 +1411,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Mawile
@@ -1429,7 +1429,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Super Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Electrike
@@ -1451,7 +1451,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Cacturne
@@ -1469,7 +1469,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Magneton
@@ -1487,7 +1487,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Swellow
@@ -1509,7 +1509,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Dodrio
@@ -1535,7 +1535,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Kecleon
@@ -1557,7 +1557,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Electrike
@@ -1579,7 +1579,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -1601,7 +1601,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -1623,7 +1623,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -1645,7 +1645,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Graveler
@@ -1663,7 +1663,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Delcatty
@@ -1679,7 +1679,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wigglytuff
@@ -1696,7 +1696,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zangoose
@@ -1712,7 +1712,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Mawile
@@ -1746,7 +1746,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lairon
@@ -1764,7 +1764,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Super Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -1786,7 +1786,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sableye
@@ -1800,7 +1800,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Roselia
@@ -1814,7 +1814,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Claydol
@@ -1828,7 +1828,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Torkoal
@@ -1850,7 +1850,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Skarmory
@@ -1868,7 +1868,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Sandslash
@@ -1890,7 +1890,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -1912,7 +1912,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -1934,7 +1934,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -1956,7 +1956,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -1977,7 +1977,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Banette
@@ -1994,7 +1994,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Duskull
@@ -2011,7 +2011,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Duskull
@@ -2028,7 +2028,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sableye
@@ -2041,7 +2041,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shuppet
@@ -2054,7 +2054,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sableye
@@ -2071,7 +2071,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spoink
@@ -2088,7 +2088,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spoink
@@ -2105,7 +2105,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Duskull
@@ -2145,7 +2145,7 @@ Pic: Lady
 Gender: Female
 Music: Female
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Luvdisc @ Nugget
@@ -2170,7 +2170,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Mightyena
@@ -2192,7 +2192,7 @@ Pic: Lady
 Gender: Female
 Music: Female
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zigzagoon @ Nugget
@@ -2208,7 +2208,7 @@ Pic: Lady
 Gender: Female
 Music: Female
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Seaking @ Nugget
@@ -2222,7 +2222,7 @@ Pic: Lady
 Gender: Female
 Music: Female
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Roselia @ Nugget
@@ -2236,7 +2236,7 @@ Pic: Lady
 Gender: Female
 Music: Female
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone @ Nugget
@@ -2250,7 +2250,7 @@ Pic: Lady
 Gender: Female
 Music: Female
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone @ Nugget
@@ -2264,7 +2264,7 @@ Pic: Lady
 Gender: Female
 Music: Female
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone @ Nugget
@@ -2278,7 +2278,7 @@ Pic: Lady
 Gender: Female
 Music: Female
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone @ Nugget
@@ -2295,7 +2295,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -2308,7 +2308,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -2321,7 +2321,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -2334,7 +2334,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kecleon
@@ -2359,7 +2359,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Goldeen
@@ -2372,7 +2372,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Azumarill
@@ -2385,7 +2385,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Clamperl
@@ -2417,7 +2417,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -2434,7 +2434,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kecleon
@@ -2459,7 +2459,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kecleon
@@ -2484,7 +2484,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kecleon
@@ -2509,7 +2509,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kecleon
@@ -2555,7 +2555,7 @@ Class: Expert
 Pic: Expert F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Whiscash
@@ -2573,7 +2573,7 @@ Pic: Rich Boy
 Gender: Male
 Music: Rich
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Azumarill @ Nugget
@@ -2587,7 +2587,7 @@ Pic: Rich Boy
 Gender: Male
 Music: Rich
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone @ Nugget
@@ -2601,7 +2601,7 @@ Pic: Rich Boy
 Gender: Male
 Music: Rich
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone @ Nugget
@@ -2615,7 +2615,7 @@ Pic: Rich Boy
 Gender: Male
 Music: Rich
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone @ Nugget
@@ -2629,7 +2629,7 @@ Pic: Rich Boy
 Gender: Male
 Music: Rich
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone @ Nugget
@@ -2646,7 +2646,7 @@ Class: Pokemaniac
 Pic: Pokemaniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Aron
@@ -2659,7 +2659,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -2676,7 +2676,7 @@ Class: Pokemaniac
 Pic: Pokemaniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Rhyhorn
@@ -2689,7 +2689,7 @@ Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -2702,7 +2702,7 @@ Class: Pokemaniac
 Pic: Pokemaniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lairon
@@ -2715,7 +2715,7 @@ Class: Pokemaniac
 Pic: Pokemaniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lairon
@@ -2732,7 +2732,7 @@ Class: Pokemaniac
 Pic: Pokemaniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lairon
@@ -2749,7 +2749,7 @@ Class: Pokemaniac
 Pic: Pokemaniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Aggron
@@ -2766,7 +2766,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -2779,7 +2779,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -2792,7 +2792,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -2809,7 +2809,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -2830,7 +2830,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -2843,7 +2843,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacruel
@@ -2856,7 +2856,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -2869,7 +2869,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -2886,7 +2886,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -2903,7 +2903,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -2916,7 +2916,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacruel
@@ -2929,7 +2929,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Horsea
@@ -2942,7 +2942,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gyarados
@@ -2955,7 +2955,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -2976,7 +2976,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gyarados
@@ -2989,7 +2989,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -3002,7 +3002,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -3019,7 +3019,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacruel
@@ -3036,7 +3036,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sharpedo
@@ -3049,7 +3049,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sealeo
@@ -3062,7 +3062,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spheal
@@ -3075,7 +3075,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gyarados
@@ -3088,7 +3088,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -3109,7 +3109,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -3126,7 +3126,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sharpedo
@@ -3139,7 +3139,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sharpedo
@@ -3152,7 +3152,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -3169,7 +3169,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Starmie
@@ -3186,7 +3186,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -3199,7 +3199,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -3216,7 +3216,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Hariyama
@@ -3229,7 +3229,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -3246,7 +3246,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -3259,7 +3259,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machoke
@@ -3272,7 +3272,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -3289,7 +3289,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -3310,7 +3310,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -3335,7 +3335,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Makuhita
@@ -3352,7 +3352,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -3365,7 +3365,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Hariyama
@@ -3378,7 +3378,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Electrike
@@ -3402,7 +3402,7 @@ Class: Team Aqua
 Pic: Aqua Grunt F
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -3419,7 +3419,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -3432,7 +3432,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Voltorb
@@ -3449,7 +3449,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Electrike
@@ -3466,7 +3466,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -3483,7 +3483,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -3504,7 +3504,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -3525,7 +3525,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magneton
@@ -3546,7 +3546,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magneton
@@ -3567,7 +3567,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -3580,7 +3580,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Slugma
@@ -3597,7 +3597,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -3610,7 +3610,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Slugma
@@ -3623,7 +3623,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Slugma
@@ -3636,7 +3636,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Slugma
@@ -3653,7 +3653,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Slugma
@@ -3670,7 +3670,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Slugma
@@ -3687,7 +3687,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Slugma
@@ -3704,7 +3704,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magcargo
@@ -3721,7 +3721,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -3738,7 +3738,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Baltoy
@@ -3771,7 +3771,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Nuzleaf
@@ -3784,7 +3784,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -3801,7 +3801,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kecleon
@@ -3814,7 +3814,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zigzagoon
@@ -3831,7 +3831,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -3844,7 +3844,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -3857,7 +3857,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zigzagoon
@@ -3874,7 +3874,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone
@@ -3891,7 +3891,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -3912,7 +3912,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -3933,7 +3933,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Surskit
@@ -3946,7 +3946,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wurmple
@@ -3967,7 +3967,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wurmple
@@ -3988,7 +3988,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Surskit
@@ -4009,7 +4009,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Dustox
@@ -4026,7 +4026,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Surskit
@@ -4047,7 +4047,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Surskit
@@ -4068,7 +4068,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Surskit
@@ -4093,7 +4093,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Surskit
@@ -4122,7 +4122,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Abra
@@ -4136,7 +4136,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kirlia
@@ -4149,7 +4149,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ralts
@@ -4162,7 +4162,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Girafarig
@@ -4175,7 +4175,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ralts
@@ -4196,7 +4196,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -4213,7 +4213,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Solrock
@@ -4226,7 +4226,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -4243,7 +4243,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -4260,7 +4260,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -4277,7 +4277,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Solrock
@@ -4294,7 +4294,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Abra
@@ -4308,7 +4308,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kirlia
@@ -4321,7 +4321,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Xatu
@@ -4334,7 +4334,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -4347,7 +4347,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wobbuffet
@@ -4368,7 +4368,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kirlia
@@ -4385,7 +4385,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -4402,7 +4402,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -4419,7 +4419,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -4436,7 +4436,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -4453,7 +4453,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lunatone
@@ -4470,7 +4470,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -4483,7 +4483,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -4500,7 +4500,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zangoose
@@ -4513,7 +4513,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -4526,7 +4526,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone
@@ -4551,7 +4551,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone
@@ -4575,7 +4575,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Linoone
@@ -4609,49 +4609,78 @@ Pic: Elite Four Sidney
 Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Purple
 
-Mightyena
+SPECIES_WEAVILE @ ITEM_FOCUS_SASH
+Ability: ABILITY_PRESSURE
 Level: 46
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Roar
-- Double Edge
-- Sand Attack
-- Crunch
-
-Shiftry
-Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Torment
-- Double Team
-- Swagger
-- Extrasensory
-
-Cacturne
-Level: 46
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Leech Seed
-- Feint Attack
-- Needle Arm
-- Cotton Spore
-
-Crawdaunt
-Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Surf
-- Swords Dance
-- Strength
-- Facade
-
-Absol @ Sitrus Berry
-Level: 49
+Nature: Jolly
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Aerial Ace
-- Rock Slide
-- Swords Dance
-- Slash
+EVs: 252 Atk / 252 Spe
+- MOVE_BEAT_UP
+- MOVE_FAKE_OUT
+- MOVE_ICICLE_CRASH
+- MOVE_PROTECT
+
+SPECIES_TYRANITAR @ ITEM_TYRANITARITE
+Ability: ABILITY_SAND_STREAM
+Level: 48
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 HP
+- MOVE_ROCK_SLIDE
+- MOVE_CRUNCH
+- MOVE_LOW_KICK
+- MOVE_PROTECT
+
+SPECIES_SHIFTRY @ ITEM_GRASSIUM_Z
+Ability: ABILITY_CHLOROPHYLL
+Level: 47
+Nature: Naive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+- MOVE_LEAF_STORM
+- MOVE_DARK_PULSE
+- MOVE_FAKE_OUT
+- MOVE_PROTECT
+
+SPECIES_GRIMMSNARL @ ITEM_LIGHT_CLAY
+Ability: ABILITY_PRANKSTER
+Level: 47
+Nature: Careful
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpD
+Dynamax Level: 10
+Gigantamax: Yes
+- MOVE_SPIRIT_BREAK
+- MOVE_REFLECT
+- MOVE_LIGHT_SCREEN
+- MOVE_THUNDER_WAVE
+
+SPECIES_ABSOL @ ITEM_SCOPE_LENS
+Ability: ABILITY_JUSTIFIED
+Level: 48
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe
+Tera Type: TYPE_DARK
+- MOVE_SUCKER_PUNCH
+- MOVE_PSYCHO_CUT
+- MOVE_SWORDS_DANCE
+- MOVE_PROTECT
+
+SPECIES_YVELTAL @ ITEM_SITRUS_BERRY
+Ability: ABILITY_DARK_AURA
+Level: 49
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+- MOVE_OBLIVION_WING
+- MOVE_DARK_PULSE
+- MOVE_TAILWIND
+- MOVE_PROTECT
 
 === TRAINER_PHOEBE ===
 Name: SPECTRA
@@ -4660,49 +4689,77 @@ Pic: Elite Four Phoebe
 Gender: Female
 Music: Elite Four
 Items: Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Green
 
-Dusclops
-Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Punch
-- Confuse Ray
-- Curse
-- Protect
-
-Banette
+SPECIES_SABLEYE @ ITEM_MENTAL_HERB
+Ability: ABILITY_PRANKSTER
 Level: 49
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Grudge
-- Will O Wisp
-- Feint Attack
-
-Sableye
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Double Team
-- Night Shade
-- Feint Attack
-
-Banette
-Level: 49
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Psychic
-- Thunderbolt
-- Facade
-
-Dusclops @ Sitrus Berry
-Level: 51
+Nature: Calm
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Shadow Ball
-- Ice Beam
-- Rock Slide
-- Earthquake
+EVs: 252 HP / 252 SpD
+- MOVE_FAKE_OUT
+- MOVE_WILL_O_WISP
+- MOVE_QUASH
+- MOVE_RECOVER
+
+SPECIES_GENGAR @ ITEM_GENGARITE
+Ability: ABILITY_CURSED_BODY
+Level: 50
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+- MOVE_PERISH_SONG
+- MOVE_SHADOW_BALL
+- MOVE_SLUDGE_BOMB
+- MOVE_PROTECT
+
+SPECIES_MIMIKYU_DISGUISED @ ITEM_GHOSTIUM_Z
+Ability: ABILITY_DISGUISE
+Level: 49
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe
+- MOVE_SHADOW_CLAW
+- MOVE_PLAY_ROUGH
+- MOVE_SHADOW_SNEAK
+- MOVE_PROTECT
+
+SPECIES_DUSCLOPS @ ITEM_EVIOLITE
+Ability: ABILITY_PRESSURE
+Level: 50
+Nature: Sassy
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpD
+Tera Type: TYPE_DARK
+- MOVE_TRICK_ROOM
+- MOVE_NIGHT_SHADE
+- MOVE_PAIN_SPLIT
+- MOVE_HELPING_HAND
+
+SPECIES_DRAGAPULT @ ITEM_LIFE_ORB
+Ability: ABILITY_CLEAR_BODY
+Level: 50
+Nature: Naive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+- MOVE_DRACO_METEOR
+- MOVE_SHADOW_BALL
+- MOVE_FLAMETHROWER
+- MOVE_PROTECT
+
+SPECIES_GIRATINA_ALTERED @ ITEM_LEFTOVERS
+Ability: ABILITY_PRESSURE
+Level: 51
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def
+Dynamax Level: 10
+- MOVE_SHADOW_BALL
+- MOVE_DRAGON_PULSE
+- MOVE_ICY_WIND
+- MOVE_PROTECT
 
 === TRAINER_GLACIA ===
 Name: GLACIA
@@ -4711,49 +4768,77 @@ Pic: Elite Four Glacia
 Gender: Female
 Music: Elite Four
 Items: Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Pink
 
-Sealeo
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Encore
-- Body Slam
-- Hail
-- Ice Ball
-
-Glalie
-Level: 50
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Light Screen
-- Crunch
-- Icy Wind
-- Ice Beam
-
-Sealeo
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Attract
-- Double Edge
-- Hail
-- Blizzard
-
-Glalie
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Shadow Ball
-- Explosion
-- Hail
-- Ice Beam
-
-Walrein @ Sitrus Berry
-Level: 53
+SPECIES_NINETALES_ALOLA @ ITEM_LIGHT_CLAY
+Ability: ABILITY_SNOW_WARNING
+Level: 51
+Nature: Timid
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Surf
-- Body Slam
-- Ice Beam
-- Sheer Cold
+EVs: 252 SpA / 252 Spe
+- MOVE_AURORA_VEIL
+- MOVE_BLIZZARD
+- MOVE_MOONBLAST
+- MOVE_PROTECT
+
+SPECIES_GLALIE @ ITEM_FOCUS_SASH
+Ability: ABILITY_INNER_FOCUS
+Level: 52
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe
+- MOVE_ICE_FANG
+- MOVE_EARTHQUAKE
+- MOVE_ICE_SHARD
+- MOVE_PROTECT
+
+SPECIES_MAMOSWINE @ ITEM_GROUNDIUM_Z
+Ability: ABILITY_THICK_FAT
+Level: 52
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe
+- MOVE_EARTHQUAKE
+- MOVE_ICICLE_CRASH
+- MOVE_ICE_SHARD
+- MOVE_PROTECT
+
+SPECIES_WALREIN @ ITEM_SITRUS_BERRY
+Ability: ABILITY_THICK_FAT
+Level: 52
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA
+Tera Type: TYPE_WATER
+- MOVE_BLIZZARD
+- MOVE_SURF
+- MOVE_ENCORE
+- MOVE_PROTECT
+
+SPECIES_FROSLASS @ ITEM_FROSLASSITE
+Ability: ABILITY_SNOW_CLOAK
+Level: 51
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+- MOVE_SHADOW_BALL
+- MOVE_BLIZZARD
+- MOVE_DESTINY_BOND
+- MOVE_PROTECT
+
+SPECIES_KYUREM @ ITEM_LIFE_ORB
+Ability: ABILITY_PRESSURE
+Level: 53
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+Dynamax Level: 10
+- MOVE_BLIZZARD
+- MOVE_DRACO_METEOR
+- MOVE_EARTH_POWER
+- MOVE_PROTECT
 
 === TRAINER_DRAKE ===
 Name: ARAGON
@@ -4762,49 +4847,77 @@ Pic: Elite Four Drake
 Gender: Male
 Music: Elite Four
 Items: Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Blue
 
-Shelgon
-Level: 52
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Rock Tomb
-- Dragon Claw
-- Protect
-- Double Edge
-
-Altaria
-Level: 54
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Edge
-- Dragon Breath
-- Dragon Dance
-- Aerial Ace
-
-Kingdra
+SPECIES_ALTARIA @ ITEM_SITRUS_BERRY
+Ability: ABILITY_CLOUD_NINE
 Level: 53
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Smokescreen
-- Dragon Dance
-- Surf
-- Body Slam
-
-Flygon
-Level: 53
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Flamethrower
-- Crunch
-- Dragon Breath
-- Earthquake
-
-Salamence @ Sitrus Berry
-Level: 55
+Nature: Calm
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Flamethrower
-- Dragon Claw
-- Rock Slide
-- Crunch
+EVs: 252 HP / 252 SpD
+- MOVE_TAILWIND
+- MOVE_HELPING_HAND
+- MOVE_DRAGON_PULSE
+- MOVE_ROOST
+
+SPECIES_SALAMENCE @ ITEM_SALAMENCITE
+Ability: ABILITY_INTIMIDATE
+Level: 55
+Nature: Naive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe
+- MOVE_DOUBLE_EDGE
+- MOVE_DRAGON_DANCE
+- MOVE_FIRE_BLAST
+- MOVE_PROTECT
+
+SPECIES_FLYGON @ ITEM_DRAGONIUM_Z
+Ability: ABILITY_LEVITATE
+Level: 53
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe
+- MOVE_DRAGON_CLAW
+- MOVE_EARTHQUAKE
+- MOVE_DRAGON_DANCE
+- MOVE_PROTECT
+
+SPECIES_KINGDRA @ ITEM_SCOPE_LENS
+Ability: ABILITY_SNIPER
+Level: 53
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+Tera Type: TYPE_DRAGON
+- MOVE_DRACO_METEOR
+- MOVE_HYDRO_PUMP
+- MOVE_FOCUS_ENERGY
+- MOVE_PROTECT
+
+SPECIES_DRAGONITE @ ITEM_LUM_BERRY
+Ability: ABILITY_MULTISCALE
+Level: 54
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 HP
+- MOVE_EXTREME_SPEED
+- MOVE_DRAGON_CLAW
+- MOVE_TAILWIND
+- MOVE_PROTECT
+
+SPECIES_RAYQUAZA @ ITEM_LIFE_ORB
+Ability: ABILITY_AIR_LOCK
+Level: 55
+Nature: Naive
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe
+Dynamax Level: 10
+- MOVE_DRAGON_ASCENT
+- MOVE_EXTREME_SPEED
+- MOVE_EARTH_POWER
+- MOVE_PROTECT
 
 === TRAINER_ROXANNE_1 ===
 Name: ROXANNE
@@ -4813,32 +4926,68 @@ Pic: Leader Roxanne
 Gender: Female
 Music: Female
 Items: Potion / Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
-Geodude
+SPECIES_NACLI @ ITEM_ORAN_BERRY
+Ability: ABILITY_STURDY
 Level: 12
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Tackle
-- Defense Curl
-- Rock Throw
-- Rock Tomb
+Nature: Careful
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- MOVE_ROCK_THROW
+- MOVE_MUD_SHOT
+- MOVE_HARDEN
+- MOVE_PROTECT
 
-Geodude
+SPECIES_ROGGENROLA
+Ability: ABILITY_STURDY
 Level: 12
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Tackle
-- Defense Curl
-- Rock Throw
-- Rock Tomb
+Nature: Adamant
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- MOVE_ROCK_BLAST
+- MOVE_HEADBUTT
+- MOVE_HARDEN
+- MOVE_MUD_SLAP
 
-Nosepass @ Oran Berry
+SPECIES_ROCKRUFF
+Ability: ABILITY_VITAL_SPIRIT
+Level: 13
+Nature: Jolly
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- MOVE_ROCK_THROW
+- MOVE_BITE
+- MOVE_HOWL
+- MOVE_PROTECT
+
+SPECIES_ROLYCOLY
+Ability: ABILITY_HEATPROOF
+Level: 12
+Nature: Impish
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- MOVE_ROCK_TOMB
+- MOVE_SMOKESCREEN
+- MOVE_RAPID_SPIN
+- MOVE_PROTECT
+
+SPECIES_ANORITH
+Ability: ABILITY_BATTLE_ARMOR
+Level: 13
+Nature: Adamant
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- MOVE_ROCK_TOMB
+- MOVE_FURY_CUTTER
+- MOVE_WATER_GUN
+- MOVE_PROTECT
+
+SPECIES_NOSEPASS @ ITEM_SITRUS_BERRY
+Ability: ABILITY_STURDY
 Level: 15
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Block
-- Harden
-- Tackle
-- Rock Tomb
+Nature: Relaxed
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- MOVE_SANDSTORM
+- MOVE_ROCK_TOMB
+- MOVE_THUNDER_WAVE
+- MOVE_PROTECT
 
 === TRAINER_BRAWLY_1 ===
 Name: BASTIEN
@@ -4847,32 +4996,74 @@ Pic: Leader Brawly
 Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
-Machop
-Level: 16
+SPECIES_MIENFOO @ ITEM_ORAN_BERRY
+Ability: ABILITY_INNER_FOCUS
+Level: 17
+Nature: Jolly
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Karate Chop
-- Low Kick
-- Seismic Toss
-- Bulk Up
+EVs: 40 Spe / 40 Atk
+- MOVE_FAKE_OUT
+- MOVE_FORCE_PALM
+- MOVE_SWIFT
+- MOVE_PROTECT
 
-Meditite
+SPECIES_PANCHAM @ ITEM_ORAN_BERRY
+Ability: ABILITY_IRON_FIST
 Level: 16
+Nature: Adamant
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Focus Punch
-- Light Screen
-- Reflect
-- Bulk Up
+EVs: 40 Atk / 40 HP
+- MOVE_HELPING_HAND
+- MOVE_ARM_THRUST
+- MOVE_ROCK_TOMB
+- MOVE_PROTECT
 
-Makuhita @ Sitrus Berry
+SPECIES_TIMBURR
+Ability: ABILITY_GUTS
+Level: 16
+Nature: Adamant
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+EVs: 40 Atk / 40 HP
+- MOVE_LOW_SWEEP
+- MOVE_ROCK_THROW
+- MOVE_FOCUS_ENERGY
+- MOVE_PROTECT
+
+SPECIES_MEDITITE
+Ability: ABILITY_PURE_POWER
+Level: 17
+Nature: Jolly
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+EVs: 40 Spe / 40 Atk
+- MOVE_HELPING_HAND
+- MOVE_FORCE_PALM
+- MOVE_CONFUSION
+- MOVE_PROTECT
+
+SPECIES_MACHOP @ ITEM_ORAN_BERRY
+Ability: ABILITY_NO_GUARD
+Level: 17
+Nature: Adamant
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+EVs: 40 Atk / 40 HP
+- MOVE_LOW_SWEEP
+- MOVE_BULLET_PUNCH
+- MOVE_ROCK_TOMB
+- MOVE_BULK_UP
+
+SPECIES_MAKUHITA @ ITEM_FIGHTINIUM_Z
+Ability: ABILITY_THICK_FAT
 Level: 19
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Arm Thrust
-- Vital Throw
-- Reversal
-- Bulk Up
+Nature: Adamant
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+EVs: 40 Atk / 40 HP
+- MOVE_FORCE_PALM
+- MOVE_FAKE_OUT
+- MOVE_ROCK_TOMB
+- MOVE_PROTECT
 
 === TRAINER_WATTSON_1 ===
 Name: VOLTERE
@@ -4881,40 +5072,74 @@ Pic: Leader Wattson
 Gender: Male
 Music: Male
 Items: Super Potion / Super Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
-Voltorb
-Level: 20
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Rollout
-- Spark
-- Self Destruct
-- Shock Wave
+SPECIES_EMOLGA @ ITEM_ORAN_BERRY
+Ability: ABILITY_MOTOR_DRIVE
+Level: 21
+Nature: Timid
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+EVs: 64 Spe / 64 SpA
+- MOVE_SHOCK_WAVE
+- MOVE_ACROBATICS
+- MOVE_ENCORE
+- MOVE_PROTECT
 
-Electrike
-Level: 20
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Shock Wave
-- Leer
-- Quick Attack
-- Howl
+SPECIES_PACHIRISU @ ITEM_SITRUS_BERRY
+Ability: ABILITY_VOLT_ABSORB
+Level: 21
+Nature: Calm
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+EVs: 64 HP / 64 SpD
+- MOVE_FOLLOW_ME
+- MOVE_NUZZLE
+- MOVE_HELPING_HAND
+- MOVE_PROTECT
 
-Magneton
+SPECIES_PLUSLE
+Ability: ABILITY_PLUS
+Level: 21
+Nature: Timid
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+EVs: 64 Spe / 64 SpA
+- MOVE_SHOCK_WAVE
+- MOVE_HELPING_HAND
+- MOVE_SWIFT
+- MOVE_PROTECT
+
+SPECIES_MINUN
+Ability: ABILITY_MINUS
+Level: 21
+Nature: Timid
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+EVs: 64 Spe / 64 SpA
+- MOVE_SHOCK_WAVE
+- MOVE_THUNDER_WAVE
+- MOVE_SWIFT
+- MOVE_PROTECT
+
+SPECIES_MAGNETON @ ITEM_ORAN_BERRY
+Ability: ABILITY_STURDY
 Level: 22
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Supersonic
-- Shock Wave
-- Thunder Wave
-- Sonic Boom
+Nature: Modest
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+EVs: 64 SpA / 64 HP
+- MOVE_DISCHARGE
+- MOVE_MIRROR_SHOT
+- MOVE_THUNDER_WAVE
+- MOVE_PROTECT
 
-Manectric @ Sitrus Berry
+SPECIES_MANECTRIC @ ITEM_MANECTITE
+Ability: ABILITY_LIGHTNING_ROD
 Level: 24
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Quick Attack
-- Thunder Wave
-- Shock Wave
-- Howl
+Nature: Timid
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+EVs: 64 SpA / 64 Spe
+- MOVE_DISCHARGE
+- MOVE_SNARL
+- MOVE_FLAME_BURST
+- MOVE_PROTECT
 
 === TRAINER_FLANNERY_1 ===
 Name: ADRIANE
@@ -4923,40 +5148,76 @@ Pic: Leader Flannery
 Gender: Female
 Music: Female
 Items: Hyper Potion / Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
-Numel
-Level: 24
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Overheat
-- Take Down
-- Magnitude
-- Sunny Day
+SPECIES_VULPIX @ ITEM_HEAT_ROCK
+Ability: ABILITY_DROUGHT
+Level: 25
+Nature: Timid
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 100 Spe / 100 SpA
+- MOVE_EMBER
+- MOVE_DISABLE
+- MOVE_WILL_O_WISP
+- MOVE_PROTECT
 
-Slugma
-Level: 24
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Overheat
-- Smog
-- Light Screen
-- Sunny Day
+SPECIES_SCOVILLAIN @ ITEM_ORAN_BERRY
+Ability: ABILITY_CHLOROPHYLL
+Level: 27
+Nature: Modest
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 100 SpA / 100 Spe
+- MOVE_FLAMETHROWER
+- MOVE_GIGA_DRAIN
+- MOVE_RAGE_POWDER
+- MOVE_PROTECT
 
-Camerupt
-Level: 26
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Overheat
-- Tackle
-- Sunny Day
-- Attract
+SPECIES_PONYTA
+Ability: ABILITY_FLASH_FIRE
+Level: 25
+Nature: Jolly
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 100 Atk / 100 Spe
+- MOVE_FLAME_WHEEL
+- MOVE_STOMP
+- MOVE_HYPNOSIS
+- MOVE_PROTECT
 
-Torkoal @ White Herb
+SPECIES_CAMERUPT @ ITEM_PASSHO_BERRY
+Ability: ABILITY_SOLID_ROCK
+Level: 27
+Nature: Quiet
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 100 SpA / 100 HP
+- MOVE_LAVA_PLUME
+- MOVE_EARTH_POWER
+- MOVE_YAWN
+- MOVE_PROTECT
+
+SPECIES_CENTISKORCH @ ITEM_SITRUS_BERRY
+Ability: ABILITY_FLASH_FIRE
+Level: 28
+Nature: Adamant
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 100 Atk / 100 HP
+Dynamax Level: 10
+Gigantamax: Yes
+- MOVE_FLAME_WHEEL
+- MOVE_BUG_BITE
+- MOVE_BRUTAL_SWING
+- MOVE_PROTECT
+
+SPECIES_TORKOAL @ ITEM_CHARCOAL
+Ability: ABILITY_DROUGHT
 Level: 29
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Overheat
-- Sunny Day
-- Body Slam
-- Attract
+Nature: Quiet
+IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+EVs: 100 SpA / 100 HP
+- MOVE_LAVA_PLUME
+- MOVE_SOLAR_BEAM
+- MOVE_YAWN
+- MOVE_PROTECT
 
 === TRAINER_NORMAN_1 ===
 Name: NORMAN
@@ -4965,40 +5226,75 @@ Pic: Leader Norman
 Gender: Male
 Music: Male
 Items: Hyper Potion / Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
-Spinda
-Level: 27
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Teeter Dance
-- Psybeam
-- Facade
-- Encore
-
-Vigoroth
-Level: 27
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Slash
-- Facade
-- Encore
-- Feint Attack
-
-Linoone
+SPECIES_PORYGON2 @ ITEM_EVIOLITE
+Ability: ABILITY_DOWNLOAD
 Level: 29
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Slash
-- Belly Drum
-- Facade
-- Headbutt
+Nature: Sassy
+IVs: 21 HP / 21 Atk / 21 Def / 21 SpA / 21 SpD / 21 Spe
+EVs: 128 HP / 124 SpD
+- MOVE_TRICK_ROOM
+- MOVE_TRI_ATTACK
+- MOVE_ICY_WIND
+- MOVE_RECOVER
 
-Slaking @ Sitrus Berry
+SPECIES_ORANGURU @ ITEM_MENTAL_HERB
+Ability: ABILITY_INNER_FOCUS
+Level: 29
+Nature: Relaxed
+IVs: 21 HP / 21 Atk / 21 Def / 21 SpA / 21 SpD / 21 Spe
+EVs: 128 HP / 124 Def
+- MOVE_TRICK_ROOM
+- MOVE_INSTRUCT
+- MOVE_PSYBEAM
+- MOVE_PROTECT
+
+SPECIES_SPINDA @ ITEM_FOCUS_SASH
+Ability: ABILITY_OWN_TEMPO
+Level: 27
+Nature: Brave
+IVs: 21 HP / 21 Atk / 21 Def / 21 SpA / 21 SpD / 21 Spe
+EVs: 128 HP / 124 Atk
+- MOVE_SKILL_SWAP
+- MOVE_FAKE_OUT
+- MOVE_HELPING_HAND
+- MOVE_PROTECT
+
+SPECIES_LINOONE @ ITEM_SITRUS_BERRY
+Ability: ABILITY_GLUTTONY
+Level: 29
+Nature: Adamant
+IVs: 21 HP / 21 Atk / 21 Def / 21 SpA / 21 SpD / 21 Spe
+EVs: 128 Atk / 124 HP
+- MOVE_BELLY_DRUM
+- MOVE_EXTREME_SPEED
+- MOVE_SHADOW_CLAW
+- MOVE_PROTECT
+
+SPECIES_DUDUNSPARCE_TWO_SEGMENT @ ITEM_LEFTOVERS
+Ability: ABILITY_SERENE_GRACE
+Level: 30
+Nature: Quiet
+IVs: 21 HP / 21 Atk / 21 Def / 21 SpA / 21 SpD / 21 Spe
+EVs: 128 HP / 124 SpA
+- MOVE_HYPER_DRILL
+- MOVE_BODY_SLAM
+- MOVE_GLARE
+- MOVE_PROTECT
+
+SPECIES_SLAKING @ ITEM_SILK_SCARF
+Ability: ABILITY_TRUANT
 Level: 31
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Counter
-- Yawn
-- Facade
-- Feint Attack
+Nature: Brave
+IVs: 21 HP / 21 Atk / 21 Def / 21 SpA / 21 SpD / 21 Spe
+EVs: 128 Atk / 124 HP
+Tera Type: TYPE_NORMAL
+- MOVE_DOUBLE_EDGE
+- MOVE_HAMMER_ARM
+- MOVE_SHADOW_CLAW
+- MOVE_SUCKER_PUNCH
 
 === TRAINER_WINONA_1 ===
 Name: ALIZEE
@@ -5007,48 +5303,74 @@ Pic: Leader Winona
 Gender: Female
 Music: Female
 Items: Hyper Potion / Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
-Swablu
-Level: 29
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Perish Song
-- Mirror Move
-- Safeguard
-- Aerial Ace
-
-Tropius
-Level: 29
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Sunny Day
-- Aerial Ace
-- Solar Beam
-- Synthesis
-
-Pelipper
+SPECIES_MURKROW @ ITEM_EVIOLITE
+Ability: ABILITY_PRANKSTER
 Level: 30
-IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
-- Water Gun
-- Supersonic
-- Protect
-- Aerial Ace
+Nature: Calm
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 180 HP / 180 SpD
+- MOVE_TAILWIND
+- MOVE_HAZE
+- MOVE_SNARL
+- MOVE_PROTECT
 
-Skarmory
+SPECIES_PELIPPER @ ITEM_WATERIUM_Z
+Ability: ABILITY_DRIZZLE
 Level: 31
-IVs: 26 HP / 26 Atk / 26 Def / 26 SpA / 26 SpD / 26 Spe
-- Sand Attack
-- Fury Attack
-- Steel Wing
-- Aerial Ace
+Nature: Modest
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 180 SpA / 180 HP
+- MOVE_WATER_PULSE
+- MOVE_AIR_SLASH
+- MOVE_HURRICANE
+- MOVE_PROTECT
 
-Altaria @ Oran Berry
+SPECIES_HAWLUCHA @ ITEM_SITRUS_BERRY
+Ability: ABILITY_UNBURDEN
+Level: 31
+Nature: Jolly
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 180 Atk / 180 Spe
+- MOVE_BRICK_BREAK
+- MOVE_ACROBATICS
+- MOVE_ROCK_TOMB
+- MOVE_PROTECT
+
+SPECIES_TROPIUS @ ITEM_LEFTOVERS
+Ability: ABILITY_HARVEST
+Level: 30
+Nature: Modest
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 180 HP / 180 SpA
+- MOVE_AIR_SLASH
+- MOVE_GIGA_DRAIN
+- MOVE_WIDE_GUARD
+- MOVE_PROTECT
+
+SPECIES_CORVIKNIGHT @ ITEM_ROCKY_HELMET
+Ability: ABILITY_MIRROR_ARMOR
+Level: 32
+Nature: Impish
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 180 HP / 180 Def
+- MOVE_IRON_HEAD
+- MOVE_BODY_PRESS
+- MOVE_DRILL_PECK
+- MOVE_ROOST
+
+SPECIES_ALTARIA @ ITEM_ALTARIANITE
+Ability: ABILITY_NATURAL_CURE
 Level: 33
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Dragon Breath
-- Dragon Dance
-- Aerial Ace
+Nature: Modest
+IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+EVs: 180 SpA / 180 HP
+- MOVE_HYPER_VOICE
+- MOVE_DRAGON_PULSE
+- MOVE_HEAT_WAVE
+- MOVE_PROTECT
 
 === TRAINER_TATE_AND_LIZA_1 ===
 Name: LEVY&TATIA
@@ -5060,37 +5382,72 @@ Items: Hyper Potion / Hyper Potion / Hyper Potion / Hyper Potion
 Double Battle: Yes
 AI: Smart Trainer / Prediction
 
-Claydol
+SPECIES_SIGILYPH @ ITEM_LIFE_ORB
+Ability: ABILITY_MAGIC_GUARD
 Level: 41
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Earthquake
-- Ancient Power
-- Psychic
-- Light Screen
+Nature: Timid
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+EVs: 220 SpA / 220 Spe
+- MOVE_PSYCHIC
+- MOVE_AIR_SLASH
+- MOVE_TAILWIND
+- MOVE_PROTECT
 
-Xatu
+SPECIES_BRONZONG @ ITEM_SITRUS_BERRY
+Ability: ABILITY_LEVITATE
 Level: 41
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Psychic
-- Sunny Day
-- Confuse Ray
-- Calm Mind
+Nature: Sassy
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+EVs: 220 HP / 220 SpD
+Dynamax Level: 10
+- MOVE_TRICK_ROOM
+- MOVE_GYRO_BALL
+- MOVE_HYPNOSIS
+- MOVE_PSYCHIC
 
-Lunatone @ Sitrus Berry
+SPECIES_LUNATONE @ ITEM_LIGHT_CLAY
+Ability: ABILITY_LEVITATE
 Level: 42
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Light Screen
-- Psychic
-- Hypnosis
-- Calm Mind
+Nature: Modest
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+EVs: 220 SpA / 220 HP
+- MOVE_MOONBLAST
+- MOVE_POWER_GEM
+- MOVE_LIGHT_SCREEN
+- MOVE_REFLECT
 
-Solrock @ Sitrus Berry
+SPECIES_SOLROCK @ ITEM_FIRIUM_Z
+Ability: ABILITY_LEVITATE
 Level: 42
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Sunny Day
-- Solar Beam
-- Psychic
-- Flamethrower
+Nature: Adamant
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+EVs: 220 Atk / 220 HP
+- MOVE_FLARE_BLITZ
+- MOVE_ROCK_SLIDE
+- MOVE_ZEN_HEADBUTT
+- MOVE_PROTECT
+
+SPECIES_CLAYDOL @ ITEM_MENTAL_HERB
+Ability: ABILITY_LEVITATE
+Level: 41
+Nature: Relaxed
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+EVs: 220 HP / 220 Atk
+- MOVE_EARTHQUAKE
+- MOVE_ALLY_SWITCH
+- MOVE_ICE_BEAM
+- MOVE_PROTECT
+
+SPECIES_METAGROSS @ ITEM_METAGROSSITE
+Ability: ABILITY_CLEAR_BODY
+Level: 42
+Nature: Jolly
+IVs: 27 HP / 27 Atk / 27 Def / 27 SpA / 27 SpD / 27 Spe
+EVs: 220 Atk / 220 Spe
+- MOVE_EARTHQUAKE
+- MOVE_METEOR_MASH
+- MOVE_ZEN_HEADBUTT
+- MOVE_PROTECT
 
 === TRAINER_JUAN_1 ===
 Name: JUAN
@@ -5099,48 +5456,77 @@ Pic: Leader Juan
 Gender: Male
 Music: Male
 Items: Hyper Potion / Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
-Luvdisc
-Level: 41
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Water Pulse
-- Attract
-- Sweet Kiss
-- Flail
+SPECIES_POLITOED @ ITEM_DAMP_ROCK
+Ability: ABILITY_DRIZZLE
+Level: 42
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def
+- MOVE_MUDDY_WATER
+- MOVE_HELPING_HAND
+- MOVE_PERISH_SONG
+- MOVE_PROTECT
 
-Whiscash
-Level: 41
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Rain Dance
-- Water Pulse
-- Amnesia
-- Earthquake
-
-Sealeo
+SPECIES_GRENINJA @ ITEM_DARKINIUM_Z
+Ability: ABILITY_PROTEAN
 Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Encore
-- Body Slam
-- Aurora Beam
-- Water Pulse
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+- MOVE_DARK_PULSE
+- MOVE_ICE_BEAM
+- MOVE_SURF
+- MOVE_PROTECT
 
-Crawdaunt
-Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Water Pulse
-- Crabhammer
-- Taunt
-- Leer
+SPECIES_LAPRAS @ ITEM_SITRUS_BERRY
+Ability: ABILITY_WATER_ABSORB
+Level: 44
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 HP
+Dynamax Level: 10
+Gigantamax: Yes
+- MOVE_SURF
+- MOVE_FREEZE_DRY
+- MOVE_THUNDERBOLT
+- MOVE_PROTECT
 
-Kingdra @ Chesto Berry
+SPECIES_KINGDRA @ ITEM_LIFE_ORB
+Ability: ABILITY_SWIFT_SWIM
 Level: 46
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Water Pulse
-- Double Team
-- Ice Beam
-- Rest
+Nature: Modest
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+Tera Type: TYPE_WATER
+- MOVE_MUDDY_WATER
+- MOVE_DRACO_METEOR
+- MOVE_ICE_BEAM
+- MOVE_PROTECT
+
+SPECIES_GYARADOS @ ITEM_GYARADOSITE
+Ability: ABILITY_INTIMIDATE
+Level: 44
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe
+- MOVE_WATERFALL
+- MOVE_CRUNCH
+- MOVE_DRAGON_DANCE
+- MOVE_PROTECT
+
+SPECIES_SUICUNE @ ITEM_LEFTOVERS
+Ability: ABILITY_INNER_FOCUS
+Level: 45
+Nature: Calm
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpD
+- MOVE_TAILWIND
+- MOVE_SCALD
+- MOVE_SNARL
+- MOVE_PROTECT
 
 === TRAINER_JERRY_1 ===
 Name: JULIEN
@@ -5148,7 +5534,7 @@ Class: School Kid
 Pic: School Kid M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ralts
@@ -5161,7 +5547,7 @@ Class: School Kid
 Pic: School Kid M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ralts
@@ -5174,7 +5560,7 @@ Class: School Kid
 Pic: School Kid M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -5195,7 +5581,7 @@ Class: School Kid
 Pic: School Kid M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ralts
@@ -5212,7 +5598,7 @@ Class: School Kid
 Pic: School Kid M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kirlia
@@ -5229,7 +5615,7 @@ Class: School Kid
 Pic: School Kid M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kirlia
@@ -5246,7 +5632,7 @@ Class: School Kid
 Pic: School Kid M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kirlia
@@ -5267,7 +5653,7 @@ Class: School Kid
 Pic: School Kid F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -5280,7 +5666,7 @@ Class: School Kid
 Pic: School Kid F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -5297,7 +5683,7 @@ Class: School Kid
 Pic: School Kid F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -5314,7 +5700,7 @@ Class: School Kid
 Pic: School Kid F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -5331,7 +5717,7 @@ Class: School Kid
 Pic: School Kid F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -5348,7 +5734,7 @@ Class: School Kid
 Pic: School Kid F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -5510,7 +5896,7 @@ Class: Winstrate
 Pic: Pokefan M
 Gender: Male
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Taillow @ Oran Berry
@@ -5527,7 +5913,7 @@ Class: Pokefan
 Pic: Pokefan M
 Gender: Male
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skitty @ Oran Berry
@@ -5540,7 +5926,7 @@ Class: Pokefan
 Pic: Pokefan M
 Gender: Male
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skitty @ Oran Berry
@@ -5597,7 +5983,7 @@ Class: Pokefan
 Pic: Pokefan M
 Gender: Male
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skitty @ Oran Berry
@@ -5610,7 +5996,7 @@ Class: Pokefan
 Pic: Pokefan M
 Gender: Male
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skitty @ Oran Berry
@@ -5623,7 +6009,7 @@ Class: Pokefan
 Pic: Pokefan M
 Gender: Male
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Delcatty @ Oran Berry
@@ -5636,7 +6022,7 @@ Class: Pokefan
 Pic: Pokefan M
 Gender: Male
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Delcatty @ Sitrus Berry
@@ -5649,7 +6035,7 @@ Class: Winstrate
 Pic: Pokefan F
 Gender: Female
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Roselia @ Oran Berry
@@ -5662,7 +6048,7 @@ Class: Pokefan
 Pic: Pokefan F
 Gender: Female
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pikachu @ Oran Berry
@@ -5675,7 +6061,7 @@ Class: Pokefan
 Pic: Pokefan F
 Gender: Female
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Azurill @ Oran Berry
@@ -5696,7 +6082,7 @@ Class: Pokefan
 Pic: Pokefan F
 Gender: Female
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Plusle @ Oran Berry
@@ -5713,7 +6099,7 @@ Class: Pokefan
 Pic: Pokefan F
 Gender: Female
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Plusle @ Oran Berry
@@ -5730,7 +6116,7 @@ Class: Pokefan
 Pic: Pokefan F
 Gender: Female
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Plusle @ Oran Berry
@@ -5747,7 +6133,7 @@ Class: Pokefan
 Pic: Pokefan F
 Gender: Female
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Plusle @ Oran Berry
@@ -5764,7 +6150,7 @@ Class: Pokefan
 Pic: Pokefan F
 Gender: Female
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Plusle @ Sitrus Berry
@@ -5781,7 +6167,7 @@ Class: Expert
 Pic: Expert M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Hariyama
@@ -5794,7 +6180,7 @@ Class: Expert
 Pic: Expert M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Hariyama
@@ -5811,7 +6197,7 @@ Class: Expert
 Pic: Expert M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Hariyama
@@ -5828,7 +6214,7 @@ Class: Expert
 Pic: Expert M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Hariyama
@@ -5845,7 +6231,7 @@ Class: Expert
 Pic: Expert M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Hariyama
@@ -5862,7 +6248,7 @@ Class: Winstrate
 Pic: Expert F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -5879,7 +6265,7 @@ Class: Expert
 Pic: Expert F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -5896,7 +6282,7 @@ Class: Expert
 Pic: Expert F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -5913,7 +6299,7 @@ Class: Expert
 Pic: Expert F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Medicham
@@ -5930,7 +6316,7 @@ Class: Expert
 Pic: Expert F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Medicham
@@ -5947,7 +6333,7 @@ Class: Expert
 Pic: Expert F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Medicham
@@ -5998,7 +6384,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -6012,7 +6398,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -6029,7 +6415,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -6042,7 +6428,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zigzagoon
@@ -6068,7 +6454,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Slaking
@@ -6094,7 +6480,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Gardevoir
@@ -6119,7 +6505,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Trapinch
@@ -6132,7 +6518,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Aron
@@ -6145,7 +6531,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Mightyena
@@ -6158,7 +6544,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -6175,7 +6561,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -6196,7 +6582,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -6217,7 +6603,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zigzagoon
@@ -6251,7 +6637,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Aron
@@ -6269,57 +6655,77 @@ Pic: Champion Wallace
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 Mugshot: Yellow
 
-Wailord
+SPECIES_INCINEROAR @ ITEM_SITRUS_BERRY
+Ability: ABILITY_INTIMIDATE
+Level: 56
+Nature: Careful
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpD
+- MOVE_FAKE_OUT
+- MOVE_FLARE_BLITZ
+- MOVE_PARTING_SHOT
+- MOVE_KNOCK_OFF
+
+SPECIES_KANGASKHAN @ ITEM_KANGASKHANITE
+Ability: ABILITY_SCRAPPY
 Level: 57
+Nature: Adamant
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Rain Dance
-- Water Spout
-- Double Edge
-- Blizzard
+EVs: 252 Atk / 252 HP
+- MOVE_DOUBLE_EDGE
+- MOVE_SUCKER_PUNCH
+- MOVE_LOW_KICK
+- MOVE_PROTECT
 
-Tentacruel
-Level: 55
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Toxic
-- Hydro Pump
-- Sludge Bomb
-- Ice Beam
-
-Ludicolo
+SPECIES_TORNADUS_INCARNATE @ ITEM_FOCUS_SASH
+Ability: ABILITY_PRANKSTER
 Level: 56
+Nature: Timid
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Giga Drain
-- Surf
-- Leech Seed
-- Double Team
+EVs: 252 SpA / 252 Spe
+Dynamax Level: 10
+- MOVE_TAILWIND
+- MOVE_BLEAKWIND_STORM
+- MOVE_TAUNT
+- MOVE_PROTECT
 
-Whiscash
-Level: 56
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Earthquake
-- Surf
-- Amnesia
-- Hyper Beam
-
-Gyarados
-Level: 56
-IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Dragon Dance
-- Earthquake
-- Hyper Beam
-- Surf
-
-Milotic @ Sitrus Berry
+SPECIES_KYOGRE @ ITEM_WATERIUM_Z
+Ability: ABILITY_DRIZZLE
 Level: 58
+Nature: Modest
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
-- Recover
-- Surf
-- Ice Beam
-- Toxic
+EVs: 252 SpA / 252 Spe
+- MOVE_WATER_SPOUT
+- MOVE_ORIGIN_PULSE
+- MOVE_ICE_BEAM
+- MOVE_PROTECT
+
+SPECIES_CALYREX_SHADOW @ ITEM_LIFE_ORB
+Ability: ABILITY_AS_ONE_SHADOW_RIDER
+Level: 58
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe
+Tera Type: TYPE_GHOST
+- MOVE_ASTRAL_BARRAGE
+- MOVE_PSYCHIC
+- MOVE_NASTY_PLOT
+- MOVE_PROTECT
+
+SPECIES_JIRACHI @ ITEM_LEFTOVERS
+Ability: ABILITY_SERENE_GRACE
+Level: 57
+Nature: Careful
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpD
+- MOVE_FOLLOW_ME
+- MOVE_IRON_HEAD
+- MOVE_ICY_WIND
+- MOVE_HELPING_HAND
 
 === TRAINER_ANDREW ===
 Name: ALI
@@ -6327,7 +6733,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magikarp
@@ -6365,7 +6771,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magikarp
@@ -6386,7 +6792,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magikarp
@@ -6407,7 +6813,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -6420,7 +6826,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -6445,7 +6851,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Barboach
@@ -6458,7 +6864,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -6475,7 +6881,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -6488,7 +6894,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -6505,7 +6911,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -6526,7 +6932,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gyarados
@@ -6551,7 +6957,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gyarados
@@ -6576,7 +6982,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gyarados
@@ -6601,7 +7007,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magikarp
@@ -6634,7 +7040,7 @@ Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Voltorb
@@ -6655,7 +7061,7 @@ Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -6672,7 +7078,7 @@ Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -6685,7 +7091,7 @@ Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -6698,7 +7104,7 @@ Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -6711,7 +7117,7 @@ Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magneton
@@ -6724,7 +7130,7 @@ Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magneton
@@ -6737,7 +7143,7 @@ Class: Triathlete
 Pic: Cycling Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -6750,7 +7156,7 @@ Class: Triathlete
 Pic: Cycling Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -6771,7 +7177,7 @@ Class: Triathlete
 Pic: Cycling Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -6784,7 +7190,7 @@ Class: Triathlete
 Pic: Cycling Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -6797,7 +7203,7 @@ Class: Triathlete
 Pic: Cycling Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magneton
@@ -6810,7 +7216,7 @@ Class: Triathlete
 Pic: Cycling Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magneton
@@ -6823,7 +7229,7 @@ Class: Triathlete
 Pic: Running Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Doduo
@@ -6836,7 +7242,7 @@ Class: Triathlete
 Pic: Running Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Doduo
@@ -6849,7 +7255,7 @@ Class: Triathlete
 Pic: Running Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Doduo
@@ -6862,7 +7268,7 @@ Class: Triathlete
 Pic: Running Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Dodrio
@@ -6875,7 +7281,7 @@ Class: Triathlete
 Pic: Running Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Dodrio
@@ -6888,7 +7294,7 @@ Class: Triathlete
 Pic: Running Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Doduo
@@ -6901,7 +7307,7 @@ Class: Triathlete
 Pic: Running Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Doduo
@@ -6914,7 +7320,7 @@ Class: Triathlete
 Pic: Running Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Doduo
@@ -6927,7 +7333,7 @@ Class: Triathlete
 Pic: Running Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Dodrio
@@ -6940,7 +7346,7 @@ Class: Triathlete
 Pic: Running Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Dodrio
@@ -6953,7 +7359,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -6970,7 +7376,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zigzagoon
@@ -6987,7 +7393,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -7000,7 +7406,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -7017,7 +7423,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -7034,7 +7440,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -7047,7 +7453,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -7060,7 +7466,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Starmie
@@ -7073,7 +7479,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Starmie
@@ -7086,7 +7492,7 @@ Class: Triathlete
 Pic: Swimming Triathlete F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -7099,7 +7505,7 @@ Class: Triathlete
 Pic: Swimming Triathlete F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -7116,7 +7522,7 @@ Class: Triathlete
 Pic: Swimming Triathlete F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -7129,7 +7535,7 @@ Class: Triathlete
 Pic: Swimming Triathlete F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -7142,7 +7548,7 @@ Class: Triathlete
 Pic: Swimming Triathlete F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -7159,7 +7565,7 @@ Class: Triathlete
 Pic: Swimming Triathlete F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -7172,7 +7578,7 @@ Class: Triathlete
 Pic: Swimming Triathlete F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -7185,7 +7591,7 @@ Class: Triathlete
 Pic: Swimming Triathlete F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Starmie
@@ -7198,7 +7604,7 @@ Class: Triathlete
 Pic: Swimming Triathlete F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Starmie
@@ -7211,7 +7617,7 @@ Class: Dragon Tamer
 Pic: Dragon Tamer
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Altaria
@@ -7228,7 +7634,7 @@ Class: Dragon Tamer
 Pic: Dragon Tamer
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Altaria
@@ -7245,7 +7651,7 @@ Class: Dragon Tamer
 Pic: Dragon Tamer
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Altaria
@@ -7262,7 +7668,7 @@ Class: Dragon Tamer
 Pic: Dragon Tamer
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Bagon
@@ -7283,7 +7689,7 @@ Class: Dragon Tamer
 Pic: Dragon Tamer
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Altaria
@@ -7304,7 +7710,7 @@ Class: Dragon Tamer
 Pic: Dragon Tamer
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Bagon
@@ -7321,7 +7727,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -7334,7 +7740,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -7351,7 +7757,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -7364,7 +7770,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Doduo
@@ -7385,7 +7791,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skarmory
@@ -7398,7 +7804,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tropius
@@ -7415,7 +7821,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Doduo
@@ -7432,7 +7838,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -7449,7 +7855,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swablu
@@ -7462,7 +7868,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -7483,7 +7889,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Taillow
@@ -7500,7 +7906,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Natu
@@ -7517,7 +7923,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Natu
@@ -7534,7 +7940,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Natu
@@ -7551,7 +7957,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Altaria
@@ -7568,7 +7974,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Natu
@@ -7585,7 +7991,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tropius
@@ -7598,7 +8004,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ninjask
@@ -7611,7 +8017,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ninjask
@@ -7629,7 +8035,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Claydol
@@ -7650,7 +8056,7 @@ Class: Tuber F
 Pic: Tuber F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -7663,7 +8069,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Koffing
@@ -7696,7 +8102,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Koffing
@@ -7713,7 +8119,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Koffing
@@ -7751,7 +8157,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Koffing
@@ -7789,7 +8195,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Koffing
@@ -7825,7 +8231,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Koffing
@@ -7863,7 +8269,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -7876,7 +8282,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -7889,7 +8295,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -7906,7 +8312,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -7919,7 +8325,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -7932,7 +8338,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -7949,7 +8355,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -7966,7 +8372,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Medicham
@@ -7983,7 +8389,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Medicham
@@ -8000,7 +8406,7 @@ Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -8017,7 +8423,7 @@ Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Roselia
@@ -8034,7 +8440,7 @@ Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Castform
@@ -8051,7 +8457,7 @@ Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -8068,7 +8474,7 @@ Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -8085,7 +8491,7 @@ Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Roselia
@@ -8110,7 +8516,7 @@ Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Roselia
@@ -8135,7 +8541,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -8152,7 +8558,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -8165,7 +8571,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -8178,7 +8584,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -8195,7 +8601,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Goldeen
@@ -8208,7 +8614,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Horsea
@@ -8225,7 +8631,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Goldeen
@@ -8238,7 +8644,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Goldeen
@@ -8259,7 +8665,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -8272,7 +8678,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -8285,7 +8691,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Luvdisc
@@ -8298,7 +8704,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Seaking
@@ -8311,7 +8717,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -8328,7 +8734,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Goldeen
@@ -8341,7 +8747,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Goldeen
@@ -8358,7 +8764,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Luvdisc
@@ -8371,7 +8777,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Seaking
@@ -8384,7 +8790,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Azumarill
@@ -8397,7 +8803,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Luvdisc
@@ -8414,7 +8820,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Seaking
@@ -8427,7 +8833,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Horsea
@@ -8444,7 +8850,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lanturn
@@ -8461,7 +8867,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Luvdisc
@@ -8478,7 +8884,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Seaking
@@ -8491,7 +8897,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -8504,7 +8910,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -8517,7 +8923,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -8534,7 +8940,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Luvdisc
@@ -8555,7 +8961,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -8580,7 +8986,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -8605,7 +9011,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Taillow
@@ -8622,7 +9028,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -8639,7 +9045,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skitty
@@ -8656,7 +9062,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -8677,7 +9083,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wobbuffet
@@ -8694,7 +9100,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -8711,7 +9117,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -8732,7 +9138,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -8753,7 +9159,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -8774,7 +9180,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -8968,7 +9374,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -8985,7 +9391,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -8998,7 +9404,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -9015,7 +9421,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -9036,7 +9442,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacruel
@@ -9053,7 +9459,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -9074,7 +9480,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spheal
@@ -9091,7 +9497,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -9112,7 +9518,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -9133,7 +9539,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -9154,7 +9560,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -9175,7 +9581,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -9188,7 +9594,7 @@ Class: Pokefan
 Pic: Pokefan F
 Gender: Female
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Feebas @ Oran Berry
@@ -9214,7 +9620,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Absol
@@ -9227,7 +9633,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Koffing
@@ -9244,7 +9650,7 @@ Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Castform
@@ -9261,7 +9667,7 @@ Class: Expert
 Pic: Expert M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -9278,7 +9684,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machoke
@@ -9296,7 +9702,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -9313,7 +9719,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -9330,7 +9736,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -9343,7 +9749,7 @@ Class: Expert
 Pic: Expert M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Chinchou
@@ -9360,7 +9766,7 @@ Class: Collector
 Pic: Collector
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lombre
@@ -9377,7 +9783,7 @@ Class: Collector
 Pic: Collector
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zangoose
@@ -9394,7 +9800,7 @@ Class: Magma Admin
 Pic: Magma Admin
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 Multi Party: Half
 
@@ -9416,7 +9822,7 @@ Class: Collector
 Pic: Collector
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lombre
@@ -9433,7 +9839,7 @@ Class: Collector
 Pic: Collector
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lombre
@@ -9450,7 +9856,7 @@ Class: Collector
 Pic: Collector
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lombre
@@ -9467,7 +9873,7 @@ Class: Collector
 Pic: Collector
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ludicolo
@@ -9485,48 +9891,77 @@ Pic: Wally
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore
-Double Battle: No
-AI: Smart Trainer
+Double Battle: Yes
+AI: Smart Trainer / Prediction
 
-Altaria
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Aerial Ace
-- Safeguard
-- Dragon Breath
-- Dragon Dance
+SPECIES_FLOETTE_ETERNAL (M) @ ITEM_FLOETTITE
+Ability: ABILITY_FLOWER_VEIL
+Level: 48
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- MOVE_LIGHT_OF_RUIN
+- MOVE_DAZZLING_GLEAM
+- MOVE_CALM_MIND
+- MOVE_PROTECT
 
-Delcatty
-Level: 43
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Sing
-- Assist
-- Charm
-- Feint Attack
+SPECIES_URSHIFU_SINGLE_STRIKE @ ITEM_FOCUS_SASH
+Ability: ABILITY_UNSEEN_FIST
+Level: 47
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+Dynamax Level: 10
+Gigantamax: Yes
+- MOVE_WICKED_BLOW
+- MOVE_CLOSE_COMBAT
+- MOVE_SUCKER_PUNCH
+- MOVE_PROTECT
 
-Roselia
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Magical Leaf
-- Leech Seed
-- Giga Drain
-- Toxic
+SPECIES_OGERPON_HEARTHFLAME @ ITEM_HEARTHFLAME_MASK
+Ability: ABILITY_MOLD_BREAKER
+Level: 47
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+Tera Type: TYPE_FIRE
+- MOVE_IVY_CUDGEL
+- MOVE_FOLLOW_ME
+- MOVE_HORN_LEECH
+- MOVE_SPIKY_SHIELD
 
-Magneton
-Level: 41
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Supersonic
-- Thunderbolt
-- Tri Attack
-- Screech
+SPECIES_LYCANROC_DUSK @ ITEM_LYCANIUM_Z
+Ability: ABILITY_TOUGH_CLAWS
+Level: 46
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- MOVE_STONE_EDGE
+- MOVE_ACCELEROCK
+- MOVE_CLOSE_COMBAT
+- MOVE_PROTECT
 
-Gardevoir
-Level: 45
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
-- Calm Mind
-- Psychic
-- Future Sight
+SPECIES_WISHIWASHI_SOLO @ ITEM_SITRUS_BERRY
+Ability: ABILITY_SCHOOLING
+Level: 46
+Nature: Quiet
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 Def
+- MOVE_MUDDY_WATER
+- MOVE_HELPING_HAND
+- MOVE_ICE_BEAM
+- MOVE_PROTECT
+
+SPECIES_PECHARUNT @ ITEM_LEFTOVERS
+Ability: ABILITY_POISON_PUPPETEER
+Level: 46
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+- MOVE_MALIGNANT_CHAIN
+- MOVE_PARTING_SHOT
+- MOVE_SHADOW_BALL
+- MOVE_PROTECT
 
 === TRAINER_BRENDAN_ROUTE_103_MUDKIP ===
 Name: BRICE
@@ -9552,7 +9987,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Slugma
@@ -9573,7 +10008,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Slugma
@@ -9612,7 +10047,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Wingull
@@ -9633,7 +10068,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Pelipper
@@ -9672,7 +10107,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Lombre
@@ -9693,7 +10128,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Lombre
@@ -9732,7 +10167,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Wingull
@@ -9753,7 +10188,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Slugma
@@ -9792,7 +10227,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Wingull
@@ -9813,7 +10248,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Pelipper
@@ -9852,7 +10287,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Lombre
@@ -9873,7 +10308,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Lombre
@@ -9894,7 +10329,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Whismur
@@ -9927,7 +10362,7 @@ Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pinsir
@@ -9940,7 +10375,7 @@ Class: Cooltrainer
 Pic: Cooltrainer M
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Lunatone
@@ -9965,7 +10400,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Loudred
@@ -9998,7 +10433,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Loudred
@@ -10031,7 +10466,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Loudred
@@ -10064,7 +10499,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Loudred
@@ -10097,7 +10532,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -10131,7 +10566,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Sableye
@@ -10148,7 +10583,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandslash
@@ -10161,7 +10596,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -10194,7 +10629,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -10227,7 +10662,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -10260,7 +10695,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -10294,7 +10729,7 @@ Pic: Pokemon Ranger M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -10308,7 +10743,7 @@ Pic: Pokemon Ranger M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Seedot
@@ -10330,7 +10765,7 @@ Pic: Pokemon Ranger M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Cacturne
@@ -10344,7 +10779,7 @@ Pic: Pokemon Ranger M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -10358,7 +10793,7 @@ Pic: Pokemon Ranger M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -10372,7 +10807,7 @@ Pic: Pokemon Ranger M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Breloom
@@ -10386,7 +10821,7 @@ Pic: Pokemon Ranger M
 Gender: Male
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kecleon
@@ -10404,7 +10839,7 @@ Pic: Pokemon Ranger F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gloom
@@ -10422,7 +10857,7 @@ Pic: Pokemon Ranger F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lotad
@@ -10444,7 +10879,7 @@ Pic: Pokemon Ranger F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swablu
@@ -10462,7 +10897,7 @@ Pic: Pokemon Ranger F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gloom
@@ -10480,7 +10915,7 @@ Pic: Pokemon Ranger F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gloom
@@ -10498,7 +10933,7 @@ Pic: Pokemon Ranger F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gloom
@@ -10516,7 +10951,7 @@ Pic: Pokemon Ranger F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Bellossom
@@ -10533,7 +10968,7 @@ Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -10546,7 +10981,7 @@ Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Mightyena
@@ -10563,7 +10998,7 @@ Class: Team Magma
 Pic: Aqua Grunt F
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -10580,7 +11015,7 @@ Class: Team Aqua
 Pic: Aqua Grunt F
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -10597,7 +11032,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -10614,7 +11049,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -10631,7 +11066,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -10644,7 +11079,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -10657,7 +11092,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Makuhita
@@ -10670,7 +11105,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -10683,7 +11118,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -10697,7 +11132,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -10719,7 +11154,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacruel
@@ -10732,7 +11167,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -10745,7 +11180,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sharpedo
@@ -10758,7 +11193,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Girafarig
@@ -10771,7 +11206,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spoink
@@ -10784,7 +11219,7 @@ Class: Hex Maniac
 Pic: Hex Maniac
 Gender: Female
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -10797,7 +11232,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Girafarig
@@ -10810,7 +11245,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wobbuffet
@@ -10823,7 +11258,7 @@ Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -10840,7 +11275,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Baltoy
@@ -10853,7 +11288,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -10866,7 +11301,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Mightyena
@@ -10879,7 +11314,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Baltoy
@@ -10892,7 +11327,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Natu
@@ -10905,7 +11340,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Lotad
@@ -10922,7 +11357,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Wingull
@@ -10939,7 +11374,7 @@ Class: Expert
 Pic: Expert M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -10956,7 +11391,7 @@ Class: Triathlete
 Pic: Swimming Triathlete F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -10969,7 +11404,7 @@ Class: Team Aqua
 Pic: Aqua Grunt F
 Gender: Female
 Music: Aqua
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -10986,7 +11421,7 @@ Class: Magma Admin
 Pic: Magma Admin
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Numel
@@ -11012,7 +11447,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kecleon
@@ -11029,7 +11464,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Slugma
@@ -11046,7 +11481,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Wingull
@@ -11064,7 +11499,7 @@ Pic: Magma Leader Maxie
 Gender: Male
 Music: Magma
 Items: Super Potion / Super Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Mightyena
@@ -11086,7 +11521,7 @@ Pic: Magma Leader Maxie
 Gender: Male
 Music: Magma
 Items: Super Potion / Super Potion
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Mightyena
@@ -11156,7 +11591,7 @@ Class: Lass
 Pic: Lass
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -11169,7 +11604,7 @@ Class: Winstrate
 Pic: Lass
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -11190,7 +11625,7 @@ Class: Lass
 Pic: Lass
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lombre
@@ -11207,7 +11642,7 @@ Class: Lass
 Pic: Lass
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lombre
@@ -11224,7 +11659,7 @@ Class: Lass
 Pic: Lass
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lombre
@@ -11241,7 +11676,7 @@ Class: Lass
 Pic: Lass
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -11262,7 +11697,7 @@ Class: Lass
 Pic: Lass
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Oddish
@@ -11275,7 +11710,7 @@ Class: Lass
 Pic: Lass
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skitty
@@ -11296,7 +11731,7 @@ Class: Lass
 Pic: Lass
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Luvdisc
@@ -11309,7 +11744,7 @@ Class: Lass
 Pic: Lass
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Goldeen
@@ -11360,7 +11795,7 @@ Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wurmple
@@ -11377,7 +11812,7 @@ Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Nincada
@@ -11394,7 +11829,7 @@ Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Volbeat
@@ -11411,7 +11846,7 @@ Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ninjask
@@ -11441,7 +11876,7 @@ Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ninjask
@@ -11454,7 +11889,7 @@ Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Dustox
@@ -11471,7 +11906,7 @@ Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Surskit
@@ -11492,7 +11927,7 @@ Class: Bug Catcher
 Pic: Bug Catcher
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Surskit
@@ -11517,7 +11952,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -11534,7 +11969,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -11555,7 +11990,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -11572,7 +12007,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -11589,7 +12024,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -11610,7 +12045,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -11623,7 +12058,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -11640,7 +12075,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -11655,7 +12090,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -11676,7 +12111,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -11697,7 +12132,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -11722,7 +12157,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -11747,7 +12182,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -11772,7 +12207,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Graveler
@@ -11916,7 +12351,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Goldeen
@@ -11930,7 +12365,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kecleon
@@ -11947,7 +12382,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -11972,7 +12407,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -11989,7 +12424,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Koffing
@@ -12014,7 +12449,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Koffing
@@ -12039,7 +12474,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Nincada
@@ -12064,7 +12499,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -12081,7 +12516,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swablu
@@ -12102,12 +12537,65 @@ Class: Rival
 Pic: Wally
 Gender: Male
 Music: Male
-Double Battle: No
-AI: Smart Trainer
+Double Battle: Yes
+AI: Check Bad Move
 
-Ralts
+SPECIES_FLOETTE_ETERNAL (M) @ ITEM_ORAN_BERRY
+Ability: ABILITY_FLOWER_VEIL
+Level: 17
+Nature: Modest
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- MOVE_FAIRY_WIND
+- MOVE_MAGICAL_LEAF
+- MOVE_WISH
+- MOVE_PROTECT
+
+SPECIES_ROCKRUFF
+Ability: ABILITY_KEEN_EYE
 Level: 16
-IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
+Nature: Jolly
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- MOVE_ROCK_THROW
+- MOVE_BITE
+- MOVE_HOWL
+- MOVE_TACKLE
+
+SPECIES_WISHIWASHI_SOLO
+Ability: ABILITY_SCHOOLING
+Level: 16
+Nature: Quiet
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- MOVE_WATER_GUN
+- MOVE_GROWL
+- MOVE_HELPING_HAND
+- MOVE_PROTECT
+
+SPECIES_KUBFU
+Ability: ABILITY_INNER_FOCUS
+Level: 15
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- MOVE_ROCK_SMASH
+- MOVE_LEER
+- MOVE_FOCUS_ENERGY
+- MOVE_ENDURE
+
+SPECIES_MUNNA
+Ability: ABILITY_SYNCHRONIZE
+Level: 15
+Nature: Modest
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- MOVE_PSYBEAM
+- MOVE_HYPNOSIS
+- MOVE_DEFENSE_CURL
+- MOVE_PROTECT
+
+SPECIES_METAPOD
+Ability: ABILITY_SHED_SKIN
+Level: 15
+Nature: Hardy
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- MOVE_HARDEN
 
 === TRAINER_WALLY_VR_2 ===
 Name: TIMMY
@@ -12116,48 +12604,77 @@ Pic: Wally
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore
-Double Battle: No
-AI: Smart Trainer
+Double Battle: Yes
+AI: Smart Trainer / Prediction
 
-Altaria
-Level: 47
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Aerial Ace
-- Safeguard
-- Dragon Breath
-- Dragon Dance
+SPECIES_FLOETTE_ETERNAL (M) @ ITEM_FLOETTITE
+Ability: ABILITY_FLOWER_VEIL
+Level: 50
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- MOVE_LIGHT_OF_RUIN
+- MOVE_DAZZLING_GLEAM
+- MOVE_CALM_MIND
+- MOVE_PROTECT
 
-Delcatty
-Level: 46
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Sing
-- Assist
-- Charm
-- Feint Attack
+SPECIES_URSHIFU_SINGLE_STRIKE @ ITEM_FOCUS_SASH
+Ability: ABILITY_UNSEEN_FIST
+Level: 49
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+Dynamax Level: 10
+Gigantamax: Yes
+- MOVE_WICKED_BLOW
+- MOVE_CLOSE_COMBAT
+- MOVE_SUCKER_PUNCH
+- MOVE_PROTECT
 
-Roselia
-Level: 47
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Magical Leaf
-- Leech Seed
-- Giga Drain
-- Toxic
+SPECIES_OGERPON_HEARTHFLAME @ ITEM_HEARTHFLAME_MASK
+Ability: ABILITY_MOLD_BREAKER
+Level: 49
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+Tera Type: TYPE_FIRE
+- MOVE_IVY_CUDGEL
+- MOVE_FOLLOW_ME
+- MOVE_HORN_LEECH
+- MOVE_SPIKY_SHIELD
 
-Magneton
-Level: 44
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Supersonic
-- Thunderbolt
-- Tri Attack
-- Screech
-
-Gardevoir
+SPECIES_LYCANROC_DUSK @ ITEM_LYCANIUM_Z
+Ability: ABILITY_TOUGH_CLAWS
 Level: 48
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
-- Calm Mind
-- Psychic
-- Future Sight
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- MOVE_STONE_EDGE
+- MOVE_ACCELEROCK
+- MOVE_CLOSE_COMBAT
+- MOVE_PROTECT
+
+SPECIES_WISHIWASHI_SOLO @ ITEM_SITRUS_BERRY
+Ability: ABILITY_SCHOOLING
+Level: 48
+Nature: Quiet
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 Def
+- MOVE_MUDDY_WATER
+- MOVE_HELPING_HAND
+- MOVE_ICE_BEAM
+- MOVE_PROTECT
+
+SPECIES_PECHARUNT @ ITEM_LEFTOVERS
+Ability: ABILITY_POISON_PUPPETEER
+Level: 48
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+- MOVE_MALIGNANT_CHAIN
+- MOVE_PARTING_SHOT
+- MOVE_SHADOW_BALL
+- MOVE_PROTECT
 
 === TRAINER_WALLY_VR_3 ===
 Name: TIMMY
@@ -12166,48 +12683,77 @@ Pic: Wally
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
-Altaria
-Level: 50
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Aerial Ace
-- Safeguard
-- Dragon Breath
-- Dragon Dance
+SPECIES_FLOETTE_ETERNAL (M) @ ITEM_FLOETTITE
+Ability: ABILITY_FLOWER_VEIL
+Level: 53
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- MOVE_LIGHT_OF_RUIN
+- MOVE_DAZZLING_GLEAM
+- MOVE_CALM_MIND
+- MOVE_PROTECT
 
-Delcatty
-Level: 49
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Sing
-- Assist
-- Charm
-- Feint Attack
+SPECIES_URSHIFU_SINGLE_STRIKE @ ITEM_FOCUS_SASH
+Ability: ABILITY_UNSEEN_FIST
+Level: 52
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+Dynamax Level: 10
+Gigantamax: Yes
+- MOVE_WICKED_BLOW
+- MOVE_CLOSE_COMBAT
+- MOVE_SUCKER_PUNCH
+- MOVE_PROTECT
 
-Roselia
-Level: 50
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Magical Leaf
-- Leech Seed
-- Giga Drain
-- Toxic
+SPECIES_OGERPON_HEARTHFLAME @ ITEM_HEARTHFLAME_MASK
+Ability: ABILITY_MOLD_BREAKER
+Level: 52
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+Tera Type: TYPE_FIRE
+- MOVE_IVY_CUDGEL
+- MOVE_FOLLOW_ME
+- MOVE_HORN_LEECH
+- MOVE_SPIKY_SHIELD
 
-Magneton
-Level: 47
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Supersonic
-- Thunderbolt
-- Tri Attack
-- Screech
-
-Gardevoir
+SPECIES_LYCANROC_DUSK @ ITEM_LYCANIUM_Z
+Ability: ABILITY_TOUGH_CLAWS
 Level: 51
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
-- Calm Mind
-- Psychic
-- Future Sight
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- MOVE_STONE_EDGE
+- MOVE_ACCELEROCK
+- MOVE_CLOSE_COMBAT
+- MOVE_PROTECT
+
+SPECIES_WISHIWASHI_SOLO @ ITEM_SITRUS_BERRY
+Ability: ABILITY_SCHOOLING
+Level: 51
+Nature: Quiet
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 Def
+- MOVE_MUDDY_WATER
+- MOVE_HELPING_HAND
+- MOVE_ICE_BEAM
+- MOVE_PROTECT
+
+SPECIES_PECHARUNT @ ITEM_LEFTOVERS
+Ability: ABILITY_POISON_PUPPETEER
+Level: 51
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+- MOVE_MALIGNANT_CHAIN
+- MOVE_PARTING_SHOT
+- MOVE_SHADOW_BALL
+- MOVE_PROTECT
 
 === TRAINER_WALLY_VR_4 ===
 Name: TIMMY
@@ -12216,48 +12762,77 @@ Pic: Wally
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
-Altaria
-Level: 53
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Aerial Ace
-- Safeguard
-- Dragon Breath
-- Dragon Dance
+SPECIES_FLOETTE_ETERNAL (M) @ ITEM_FLOETTITE
+Ability: ABILITY_FLOWER_VEIL
+Level: 56
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- MOVE_LIGHT_OF_RUIN
+- MOVE_DAZZLING_GLEAM
+- MOVE_CALM_MIND
+- MOVE_PROTECT
 
-Delcatty
-Level: 52
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Sing
-- Assist
-- Charm
-- Feint Attack
+SPECIES_URSHIFU_SINGLE_STRIKE @ ITEM_FOCUS_SASH
+Ability: ABILITY_UNSEEN_FIST
+Level: 55
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+Dynamax Level: 10
+Gigantamax: Yes
+- MOVE_WICKED_BLOW
+- MOVE_CLOSE_COMBAT
+- MOVE_SUCKER_PUNCH
+- MOVE_PROTECT
 
-Roselia
-Level: 53
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Magical Leaf
-- Leech Seed
-- Giga Drain
-- Toxic
+SPECIES_OGERPON_HEARTHFLAME @ ITEM_HEARTHFLAME_MASK
+Ability: ABILITY_MOLD_BREAKER
+Level: 55
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+Tera Type: TYPE_FIRE
+- MOVE_IVY_CUDGEL
+- MOVE_FOLLOW_ME
+- MOVE_HORN_LEECH
+- MOVE_SPIKY_SHIELD
 
-Magneton
-Level: 50
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Supersonic
-- Thunderbolt
-- Tri Attack
-- Screech
-
-Gardevoir
+SPECIES_LYCANROC_DUSK @ ITEM_LYCANIUM_Z
+Ability: ABILITY_TOUGH_CLAWS
 Level: 54
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
-- Calm Mind
-- Psychic
-- Future Sight
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- MOVE_STONE_EDGE
+- MOVE_ACCELEROCK
+- MOVE_CLOSE_COMBAT
+- MOVE_PROTECT
+
+SPECIES_WISHIWASHI_SOLO @ ITEM_SITRUS_BERRY
+Ability: ABILITY_SCHOOLING
+Level: 54
+Nature: Quiet
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 Def
+- MOVE_MUDDY_WATER
+- MOVE_HELPING_HAND
+- MOVE_ICE_BEAM
+- MOVE_PROTECT
+
+SPECIES_PECHARUNT @ ITEM_LEFTOVERS
+Ability: ABILITY_POISON_PUPPETEER
+Level: 54
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+- MOVE_MALIGNANT_CHAIN
+- MOVE_PARTING_SHOT
+- MOVE_SHADOW_BALL
+- MOVE_PROTECT
 
 === TRAINER_WALLY_VR_5 ===
 Name: TIMMY
@@ -12266,48 +12841,77 @@ Pic: Wally
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
-Altaria
-Level: 56
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Aerial Ace
-- Safeguard
-- Dragon Breath
-- Dragon Dance
+SPECIES_FLOETTE_ETERNAL (M) @ ITEM_FLOETTITE
+Ability: ABILITY_FLOWER_VEIL
+Level: 60
+Nature: Timid
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 252 Spe / 4 HP
+- MOVE_LIGHT_OF_RUIN
+- MOVE_DAZZLING_GLEAM
+- MOVE_CALM_MIND
+- MOVE_PROTECT
 
-Delcatty
-Level: 55
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Sing
-- Assist
-- Charm
-- Feint Attack
+SPECIES_URSHIFU_SINGLE_STRIKE @ ITEM_FOCUS_SASH
+Ability: ABILITY_UNSEEN_FIST
+Level: 59
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+Dynamax Level: 10
+Gigantamax: Yes
+- MOVE_WICKED_BLOW
+- MOVE_CLOSE_COMBAT
+- MOVE_SUCKER_PUNCH
+- MOVE_PROTECT
 
-Roselia
-Level: 56
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Magical Leaf
-- Leech Seed
-- Giga Drain
-- Toxic
+SPECIES_OGERPON_HEARTHFLAME @ ITEM_HEARTHFLAME_MASK
+Ability: ABILITY_MOLD_BREAKER
+Level: 59
+Nature: Adamant
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+Tera Type: TYPE_FIRE
+- MOVE_IVY_CUDGEL
+- MOVE_FOLLOW_ME
+- MOVE_HORN_LEECH
+- MOVE_SPIKY_SHIELD
 
-Magneton
-Level: 53
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
-- Supersonic
-- Thunderbolt
-- Tri Attack
-- Screech
+SPECIES_LYCANROC_DUSK @ ITEM_LYCANIUM_Z
+Ability: ABILITY_TOUGH_CLAWS
+Level: 58
+Nature: Jolly
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 Atk / 252 Spe / 4 HP
+- MOVE_STONE_EDGE
+- MOVE_ACCELEROCK
+- MOVE_CLOSE_COMBAT
+- MOVE_PROTECT
 
-Gardevoir
-Level: 57
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Double Team
-- Calm Mind
-- Psychic
-- Future Sight
+SPECIES_WISHIWASHI_SOLO @ ITEM_SITRUS_BERRY
+Ability: ABILITY_SCHOOLING
+Level: 58
+Nature: Quiet
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 Def
+- MOVE_MUDDY_WATER
+- MOVE_HELPING_HAND
+- MOVE_ICE_BEAM
+- MOVE_PROTECT
+
+SPECIES_PECHARUNT @ ITEM_LEFTOVERS
+Ability: ABILITY_POISON_PUPPETEER
+Level: 58
+Nature: Bold
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+- MOVE_MALIGNANT_CHAIN
+- MOVE_PARTING_SHOT
+- MOVE_SHADOW_BALL
+- MOVE_PROTECT
 
 === TRAINER_BRENDAN_LILYCOVE_MUDKIP ===
 Name: BRICE
@@ -12315,7 +12919,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Tropius
@@ -12340,7 +12944,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Tropius
@@ -12365,7 +12969,7 @@ Class: Rival
 Pic: Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Tropius
@@ -12390,7 +12994,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Tropius
@@ -12415,7 +13019,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Tropius
@@ -12440,7 +13044,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Tropius
@@ -12465,7 +13069,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -12486,7 +13090,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Carvanha
@@ -12503,7 +13107,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magikarp
@@ -12525,7 +13129,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Gloom
@@ -12543,7 +13147,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shiftry
@@ -12560,7 +13164,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machoke
@@ -12573,7 +13177,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -12594,7 +13198,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Swellow
@@ -12611,7 +13215,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spheal
@@ -12628,7 +13232,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Chinchou
@@ -12977,7 +13581,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magikarp
@@ -13002,7 +13606,7 @@ Class: Rich Boy
 Pic: Rich Boy
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zigzagoon @ Nugget
@@ -13020,7 +13624,7 @@ Pic: Lady
 Gender: Female
 Music: Female
 Items: Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lotad
@@ -13054,7 +13658,7 @@ Class: Tuber F
 Pic: Tuber F
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -13067,7 +13671,7 @@ Class: Tuber M
 Pic: Tuber M
 Gender: Male
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -13084,7 +13688,7 @@ Class: Pokefan
 Pic: Pokefan M
 Gender: Male
 Music: Twins
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Minun @ Oran Berry
@@ -13101,7 +13705,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Electrike
@@ -13118,7 +13722,7 @@ Class: Triathlete
 Pic: Cycling Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Magnemite
@@ -13131,7 +13735,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Voltorb
@@ -13144,7 +13748,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Makuhita
@@ -13157,7 +13761,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -13170,7 +13774,7 @@ Class: Aroma Lady
 Pic: Aroma Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Roselia
@@ -13183,7 +13787,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -13196,7 +13800,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -13209,7 +13813,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -13226,7 +13830,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skarmory
@@ -13243,7 +13847,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Baltoy
@@ -13260,7 +13864,7 @@ Class: Pokemaniac
 Pic: Pokemaniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Aron
@@ -13277,7 +13881,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Lombre
@@ -13294,7 +13898,7 @@ Class: Fisherman
 Pic: Fisherman
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Barboach
@@ -13307,7 +13911,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Nuzleaf
@@ -13320,7 +13924,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zigzagoon
@@ -13341,7 +13945,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -13354,7 +13958,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -13367,7 +13971,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -13380,7 +13984,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Baltoy
@@ -13397,7 +14001,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Baltoy
@@ -13414,7 +14018,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Mightyena
@@ -13427,7 +14031,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -13440,7 +14044,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -13453,7 +14057,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -13466,7 +14070,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Mightyena
@@ -13479,7 +14083,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Baltoy
@@ -13492,7 +14096,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -13505,7 +14109,7 @@ Class: Team Magma
 Pic: Magma Grunt M
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Zubat
@@ -13518,7 +14122,7 @@ Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Mightyena
@@ -13531,7 +14135,7 @@ Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -13544,7 +14148,7 @@ Class: Team Magma
 Pic: Magma Grunt F
 Gender: Female
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Baltoy
@@ -13557,7 +14161,7 @@ Class: Magma Admin
 Pic: Magma Admin
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Numel
@@ -13583,7 +14187,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -13600,7 +14204,7 @@ Class: Magma Leader
 Pic: Magma Leader Maxie
 Gender: Male
 Music: Magma
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 Multi Party: Half
 
@@ -13622,7 +14226,7 @@ Class: Swimmer M
 Pic: Swimmer M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tentacool
@@ -13635,7 +14239,7 @@ Class: Swimmer F
 Pic: Swimmer F
 Gender: Female
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -13648,7 +14252,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -13665,7 +14269,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Taillow
@@ -13682,7 +14286,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -13695,7 +14299,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -13717,7 +14321,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -13738,7 +14342,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skarmory
@@ -13755,7 +14359,7 @@ Class: Picnicker
 Pic: Picnicker
 Gender: Female
 Music: Girl
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Marill
@@ -13772,7 +14376,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -13789,7 +14393,7 @@ Class: Camper
 Pic: Camper
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Taillow
@@ -13806,7 +14410,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Numel
@@ -13823,7 +14427,7 @@ Class: Aroma Lady
 Pic: Aroma Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -13840,7 +14444,7 @@ Class: Triathlete
 Pic: Running Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Doduo
@@ -13857,7 +14461,7 @@ Class: Ninja Boy
 Pic: Ninja Boy
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ninjask
@@ -13874,7 +14478,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kadabra
@@ -13891,7 +14495,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -13908,7 +14512,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -13925,7 +14529,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -13942,7 +14546,7 @@ Class: Youngster
 Pic: Youngster
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Shroomish
@@ -13959,7 +14563,7 @@ Class: Triathlete
 Pic: Running Triathlete F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Doduo
@@ -13972,7 +14576,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Ralts
@@ -13985,7 +14589,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -13999,7 +14603,7 @@ Pic: Expert F
 Gender: Female
 Music: Intense
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Roselia
@@ -14016,7 +14620,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -14029,7 +14633,7 @@ Class: Kindler
 Pic: Kindler
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Slugma
@@ -14046,7 +14650,7 @@ Class: Parasol Lady
 Pic: Parasol Lady
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Goldeen
@@ -14060,7 +14664,7 @@ Pic: Cooltrainer M
 Gender: Male
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -14076,7 +14680,7 @@ Class: Battle Girl
 Pic: Battle Girl
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Meditite
@@ -14093,7 +14697,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Dustox
@@ -14110,7 +14714,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder M
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Makuhita
@@ -14143,7 +14747,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Poochyena
@@ -14177,7 +14781,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Loudred
@@ -14194,7 +14798,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Lotad
@@ -14211,7 +14815,7 @@ Class: Rival
 Pic: May
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer
 
 Torkoal
@@ -15892,7 +16496,7 @@ Class: Bug Maniac
 Pic: Bug Maniac
 Gender: Male
 Music: Suspicious
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Illumise
@@ -15915,7 +16519,7 @@ Class: Bird Keeper
 Pic: Bird Keeper
 Gender: Male
 Music: Cool
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Tropius
@@ -15929,7 +16533,7 @@ Pic: Steven
 Gender: Male
 Music: Male
 Items: Full Restore / Full Restore / Full Restore / Full Restore
-Double Battle: No
+Double Battle: Yes
 AI: Smart Trainer / Prediction
 
 Skarmory
@@ -15986,7 +16590,7 @@ Class: Salon Maiden
 Pic: Salon Maiden Anabel
 Gender: Female
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Beldum
@@ -15999,7 +16603,7 @@ Class: Dome Ace
 Pic: Dome Ace Tucker
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Beldum
@@ -16012,7 +16616,7 @@ Class: Palace Maven
 Pic: Palace Maven Spenser
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Beldum
@@ -16025,7 +16629,7 @@ Class: Arena Tycoon
 Pic: Arena Tycoon Greta
 Gender: Female
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Beldum
@@ -16038,7 +16642,7 @@ Class: Factory Head
 Pic: Factory Head Noland
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Beldum
@@ -16051,7 +16655,7 @@ Class: Pike Queen
 Pic: Pike Queen Lucy
 Gender: Female
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Beldum
@@ -16064,7 +16668,7 @@ Class: Pyramid King
 Pic: Pyramid King Brandon
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Beldum
@@ -16077,7 +16681,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Sandshrew
@@ -16094,7 +16698,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Nosepass
@@ -16115,7 +16719,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Nosepass
@@ -16136,7 +16740,7 @@ Class: Ruin Maniac
 Pic: Ruin Maniac
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Nosepass
@@ -16157,7 +16761,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -16178,7 +16782,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -16199,7 +16803,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -16220,7 +16824,7 @@ Class: Sailor
 Pic: Sailor
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -16241,7 +16845,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Staryu
@@ -16258,7 +16862,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wingull
@@ -16279,7 +16883,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -16300,7 +16904,7 @@ Class: Triathlete
 Pic: Swimming Triathlete M
 Gender: Male
 Music: Swimmer
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Pelipper
@@ -16321,7 +16925,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machoke
@@ -16338,7 +16942,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Makuhita
@@ -16359,7 +16963,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Hariyama
@@ -16380,7 +16984,7 @@ Class: Black Belt
 Pic: Black Belt
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Hariyama
@@ -16402,7 +17006,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Loudred
@@ -16420,7 +17024,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spinda
@@ -16442,7 +17046,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spinda
@@ -16464,7 +17068,7 @@ Pic: Cooltrainer F
 Gender: Female
 Music: Cool
 Items: Hyper Potion
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Spinda
@@ -16485,7 +17089,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Electrike
@@ -16506,7 +17110,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Electrike
@@ -16527,7 +17131,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -16548,7 +17152,7 @@ Class: Guitarist
 Pic: Guitarist
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Manectric
@@ -16569,7 +17173,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Geodude
@@ -16586,7 +17190,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -16607,7 +17211,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machop
@@ -16628,7 +17232,7 @@ Class: Hiker
 Pic: Hiker
 Gender: Male
 Music: Hiker
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Machoke
@@ -16649,7 +17253,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skitty
@@ -16682,7 +17286,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Skitty
@@ -16715,7 +17319,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Delcatty
@@ -16748,7 +17352,7 @@ Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Delcatty
@@ -16781,7 +17385,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wailmer
@@ -16798,7 +17402,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Luvdisc
@@ -16819,7 +17423,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Luvdisc
@@ -16840,7 +17444,7 @@ Class: Beauty
 Pic: Beauty
 Gender: Female
 Music: Female
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Luvdisc
@@ -16861,7 +17465,7 @@ Class: Psychic
 Pic: Psychic F
 Gender: Female
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Chimecho
@@ -16874,7 +17478,7 @@ Class: Psychic
 Pic: Psychic M
 Gender: Male
 Music: Intense
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Banette
@@ -16891,7 +17495,7 @@ Class: Gentleman
 Pic: Gentleman
 Gender: Male
 Music: Rich
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Wobbuffet
@@ -16904,7 +17508,7 @@ Class: Rival
 Pic: Red
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Charmander
@@ -16917,7 +17521,7 @@ Class: Rival
 Pic: Leaf
 Gender: Female
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Bulbasaur
@@ -16930,7 +17534,7 @@ Class: RS Protag
 Pic: RS Brendan
 Gender: Male
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Groudon
@@ -16943,7 +17547,7 @@ Class: RS Protag
 Pic: RS May
 Gender: Female
 Music: Male
-Double Battle: No
+Double Battle: Yes
 AI: Basic Trainer
 
 Kyogre

@@ -2656,8 +2656,8 @@ MatchCall_Text_Wally4::
 
 MatchCall_Text_Wally5::
 	.string "TIMMY: {PLAYER}? Tu sais quoi?\n"
-	.string "Le TARSAL qu'on a capturé\l"
-	.string "ensemble a évolué!\p"
+	.string "La FLOETTE qu'on a capturée\l"
+	.string "ensemble est devenue si forte!\p"
 	.string "Peut-être que je suis doué,\n"
 	.string "après tout…\p"
 	.string "En tout cas, il ne faut pas que\n"

@@ -2028,6 +2028,13 @@ static const u16 sMimikyuFormSpeciesIdTable[] = {
 };
 #endif //P_FAMILY_MIMIKYU
 
+static const u16 sSanscorpsFormSpeciesIdTable[] = {
+    SPECIES_SANSCORPS,
+    SPECIES_SANSCORPS_MEGA,
+    SPECIES_SANSCORPS_GMAX,
+    FORM_SPECIES_END,
+};
+
 #if P_FAMILY_DRAMPA
 static const u16 sDrampaFormSpeciesIdTable[] = {
     SPECIES_DRAMPA,

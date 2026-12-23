@@ -41,6 +41,7 @@ VictoryRoad_1F_EventScript_WallyEntranceBattle::
 	msgbox VictoryRoad_1F_Text_WallyNotGoingToLoseAnymore, MSGBOX_DEFAULT
 	trainerbattle_no_intro TRAINER_WALLY_VR_1, VictoryRoad_1F_Text_WallyEntranceDefeat
 	msgbox VictoryRoad_1F_Text_WallyPostEntranceBattle, MSGBOX_DEFAULT
+	call VictoryRoad_1F_EventScript_WallyGiveFloette
 	clearflag FLAG_HIDE_VICTORY_ROAD_ENTRANCE_WALLY
 	copyobjectxytoperm LOCALID_VICTORY_ROAD_ENTRANCE_WALLY
 	setflag FLAG_DEFEATED_WALLY_VICTORY_ROAD
@@ -77,7 +78,11 @@ VictoryRoad_1F_Movement_WallyApproachPlayer2:
 
 @ This Wally appears near the entrance once his battle is triggered and remains there until the Hall of Fame is entered
 VictoryRoad_1F_EventScript_EntranceWally::
-	msgbox VictoryRoad_1F_Text_WallyPostEntranceBattle, MSGBOX_NPC
+	lock
+	faceplayer
+	msgbox VictoryRoad_1F_Text_WallyPostEntranceBattle, MSGBOX_DEFAULT
+	call VictoryRoad_1F_EventScript_WallyGiveFloette
+	release
 	end
 
 @ This Wally appears and remains at the exit after the Hall of Fame is entered
@@ -217,3 +222,35 @@ VictoryRoad_1F_Text_KatelynnDefeat:
 VictoryRoad_1F_Text_KatelynnPostBattle:
 	.string "Humpf, continue tout droit.\n"
 	.string "Si tu en as le courage…$"
+
+VictoryRoad_1F_EventScript_WallyGiveFloette::
+	goto_if_set FLAG_RECEIVED_WALLY_FLOETTE, Common_EventScript_NopReturn
+	msgbox VictoryRoad_1F_Text_WallyTakeFloette, MSGBOX_DEFAULT
+	givemon SPECIES_FLOETTE_ETERNAL, 45, gender=MON_FEMALE
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, VictoryRoad_1F_EventScript_WallyNoRoom
+	setflag FLAG_RECEIVED_WALLY_FLOETTE
+	playfanfare MUS_OBTAIN_ITEM
+	message VictoryRoad_1F_Text_ReceivedFloette
+	waitmessage
+	waitfanfare
+	msgbox VictoryRoad_1F_Text_WallyTakeCare, MSGBOX_DEFAULT
+	return
+
+VictoryRoad_1F_EventScript_WallyNoRoom::
+	msgbox VictoryRoad_1F_Text_WallyNoRoom, MSGBOX_DEFAULT
+	return
+
+VictoryRoad_1F_Text_WallyTakeFloette:
+	.string "TIMMY: {PLAYER}, attends!\p"
+	.string "Ma FLOETTE a une compagne.\n"
+	.string "Je veux qu'elle parte avec toi.$"
+
+VictoryRoad_1F_Text_ReceivedFloette:
+	.string "{PLAYER} reçoit FLOETTE!$"
+
+VictoryRoad_1F_Text_WallyTakeCare:
+	.string "TIMMY: Prends bien soin d'elle!$"
+
+VictoryRoad_1F_Text_WallyNoRoom:
+	.string "TIMMY: Tu n'as plus de place!\p"
+	.string "Reviens me voir quand tu en auras.$"

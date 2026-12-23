@@ -86,7 +86,7 @@ VerdanturfTown_WandasHouse_Text_StrongerSpeech:
 	.string "TIMMY: J'ai perdu contre toi, {PLAYER},\n"
 	.string "mais je ne me sens plus déprimé.\p"
 	.string "Maintenant, j'ai un nouveau but dans\n"
-	.string "la vie. Avec mon TARSAL, je vais\p"
+	.string "la vie. Avec ma FLOETTE, je vais\p"
 	.string "parcourir les ARENES et devenir un\n"
 	.string "grand DRESSEUR.\p"
 	.string "Regarde-moi bien, {PLAYER}.\n"

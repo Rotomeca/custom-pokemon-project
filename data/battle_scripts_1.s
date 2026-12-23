@@ -420,6 +420,11 @@ BattleScript_MoveEffectSaltCure::
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_MoveEffectCurse::
+	printstring STRINGID_PKMNCURSEDTARGET
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_SaltCureExtraDamage::
 	playanimation BS_ATTACKER, B_ANIM_SALT_CURE_DAMAGE, NULL
 	waitanimation

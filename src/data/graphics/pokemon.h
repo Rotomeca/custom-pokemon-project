@@ -27716,6 +27716,27 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u8 gMonFootprint_Sourifier5[] = INCGFX_U8("graphics/pokemon/sourifier_5/footprint.png", ".1bpp");
 #endif //P_FOOTPRINTS
 
+    const u32 gMonFrontPic_Sanscorps[] = INCGFX_U32("graphics/pokemon/sanscorps/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_Sanscorps[] = INCGFX_U16("graphics/pokemon/sanscorps/normal.pal", ".gbapal");
+    const u32 gMonBackPic_Sanscorps[] = INCGFX_U32("graphics/pokemon/sanscorps/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_Sanscorps[] = INCGFX_U16("graphics/pokemon/sanscorps/shiny.pal", ".gbapal");
+    const u8 gMonIcon_Sanscorps[] = INCGFX_U8("graphics/pokemon/sanscorps/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+    const u8 gMonFootprint_Sanscorps[] = INCGFX_U8("graphics/pokemon/sanscorps/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+
+    const u32 gMonFrontPic_SanscorpsMega[] = INCGFX_U32("graphics/pokemon/sanscorps_mega/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_SanscorpsMega[] = INCGFX_U16("graphics/pokemon/sanscorps_mega/normal.pal", ".gbapal");
+    const u32 gMonBackPic_SanscorpsMega[] = INCGFX_U32("graphics/pokemon/sanscorps_mega/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_SanscorpsMega[] = INCGFX_U16("graphics/pokemon/sanscorps_mega/shiny.pal", ".gbapal");
+    const u8 gMonIcon_SanscorpsMega[] = INCGFX_U8("graphics/pokemon/sanscorps_mega/icon.png", ".4bpp");
+
+    const u32 gMonFrontPic_SanscorpsGmax[] = INCGFX_U32("graphics/pokemon/sanscorps_gmax/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_SanscorpsGmax[] = INCGFX_U16("graphics/pokemon/sanscorps_gmax/normal.pal", ".gbapal");
+    const u32 gMonBackPic_SanscorpsGmax[] = INCGFX_U32("graphics/pokemon/sanscorps_gmax/back.png", ".4bpp.smol");
+    const u16 gMonShinyPalette_SanscorpsGmax[] = INCGFX_U16("graphics/pokemon/sanscorps_gmax/shiny.pal", ".gbapal");
+    const u8 gMonIcon_SanscorpsGmax[] = INCGFX_U8("graphics/pokemon/sanscorps_gmax/icon.png", ".4bpp");
+
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp");

@@ -5961,6 +5961,15 @@ static bool32 IsCraftyShieldProtected(u32 battlerAtk, u32 battlerDef, u32 move)
 
 bool32 IsBattlerProtected(struct BattleCalcValues *cv)
 {
+    // Aucun abri n'arrête un lanceur qui « fixe » sa cible
+    if (cv->abilities[cv->battlerAtk] == ABILITY_IL_TE_FIXE && cv->battlerAtk != cv->battlerDef)
+    {
+        if (gProtectStructs[cv->battlerDef].protected != PROTECT_NONE
+         || gProtectStructs[GetPartnerBattler(cv->battlerDef)].protected != PROTECT_NONE)
+            gSpecialStatuses[cv->battlerAtk].breaksThroughProtectFully = TRUE; // pas de riposte d'abri
+        return FALSE;
+    }
+
     if (gProtectStructs[cv->battlerDef].protected == PROTECT_NONE
      && gProtectStructs[GetPartnerBattler(cv->battlerDef)].protected == PROTECT_NONE)
         return FALSE;
@@ -7618,7 +7627,8 @@ static inline uq4_12_t GetScreensModifier(struct DamageContext *ctx)
     {
         return UQ_4_12(1.0);
     }
-    if (ctx->abilities[ctx->battlerAtk] == ABILITY_INFILTRATOR && !IsBattlerAlly(ctx->battlerAtk, ctx->battlerDef))
+    if ((ctx->abilities[ctx->battlerAtk] == ABILITY_INFILTRATOR || ctx->abilities[ctx->battlerAtk] == ABILITY_IL_TE_FIXE)
+     && !IsBattlerAlly(ctx->battlerAtk, ctx->battlerDef))
     {
         if (ctx->updateFlags)
             RecordAbilityBattle(ctx->battlerAtk, ctx->abilities[ctx->battlerAtk]);
@@ -8326,6 +8336,10 @@ static inline void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *m
             RecordAbilityBattle(ctx->battlerAtk, ctx->abilities[ctx->battlerAtk]);
     }
 
+    if (ctx->move == MOVE_G_MAX_TERROR_SANS && defType == TYPE_GHOST)
+        mod = UQ_4_12(2.0);
+    if (ctx->move == MOVE_PUPILLE && defType == TYPE_NORMAL && mod == UQ_4_12(0.0))
+        mod = UQ_4_12(1.0);
     if (ctx->moveType == TYPE_POISON && defType == TYPE_STEEL
         && ctx->abilities[ctx->battlerAtk] == ABILITY_TOXIC_NECTAR
         && !IsBattleMoveStatus(ctx->move))

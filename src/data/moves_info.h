@@ -17054,6 +17054,48 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_GrassyGlide,
     },
 
+    [MOVE_PUPILLE] =
+    {
+        .name = COMPOUND_STRING("Pupille"),
+        .description = COMPOUND_STRING(
+            "Touche même les Normal, mais la\n"
+            "précision du lanceur baisse alors."),
+        .effect = EFFECT_HIT,
+        .power = 111,
+        .type = TYPE_GHOST,
+        .accuracy = 99,
+        .pp = 2,
+        .target = TARGET_SELECTED,
+        .priority = 1,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_STAT_MINUS,
+            .accuracy = 1,
+            .self = TRUE,
+        }),
+        .battleAnimScript = gBattleAnimMove_ShadowBall,
+    },
+
+    [MOVE_PLUIE_ROUGE] =
+    {
+        .name = COMPOUND_STRING("Pluie rouge"),
+        .description = COMPOUND_STRING(
+            "Une averse écarlate s'abat et\n"
+            "fait tomber la pluie."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_WATER,
+        .accuracy = 100,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_RAIN,
+        }),
+        .battleAnimScript = gBattleAnimMove_RainDance,
+    },
+
     [MOVE_FLYING_PRESS] =
     {
         .name = COMPOUND_STRING(
@@ -26129,6 +26171,27 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_SoulStealing7StarStrike,
     },
 
+    [MOVE_SCREAMEUR] =
+    {
+        .name = COMPOUND_STRING("Screameur"),
+        .description = COMPOUND_STRING(
+            "Un hurlement d'outre-tombe qui\n"
+            "maudit la cible, sans coûter\n"
+            "le moindre PV au lanceur."),
+        .effect = EFFECT_HIT,
+        .power = 200,
+        .type = TYPE_GHOST,
+        .accuracy = 0,
+        .pp = 1,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_CURSE,
+        }),
+        .battleAnimScript = gBattleAnimMove_NeverEndingNightmare,
+    },
+
     [MOVE_MAX_GUARD] =
     {
         .name = COMPOUND_STRING("Gardomax"),
@@ -27421,5 +27484,23 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .category = DAMAGE_CATEGORY_PHYSICAL,
         .ignoresProtect = TRUE,
         .battleAnimScript = gBattleAnimMove_GMaxRapidFlow,
+    },
+
+    [MOVE_G_MAX_TERROR_SANS] =
+    {
+        .name = COMPOUND_STRING("Terror G-Max"),
+        .description = COMPOUND_STRING(
+            "Attaque Normal de Sanscorps\n"
+            "Gigamax. Super efficace contre\n"
+            "les Pokémon Spectre."),
+        .effect = EFFECT_MAX_MOVE,
+        .power = 10,
+        .type = TYPE_NORMAL,
+        .accuracy = 0,
+        .pp = 10,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .battleAnimScript = gBattleAnimMove_GMaxTerror,
     },
 };

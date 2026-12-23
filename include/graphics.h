@@ -994,6 +994,8 @@ extern const u32 gItemIcon_Zygardite[];
 extern const u16 gItemIconPalette_Zygardite[];
 extern const u32 gItemIcon_Drampanite[];
 extern const u16 gItemIconPalette_Drampanite[];
+extern const u16 gItemIconPalette_Sanscorpsite[];
+extern const u16 gItemIconPalette_SanscorpsiumZ[];
 extern const u32 gItemIcon_Falinksite[];
 extern const u16 gItemIconPalette_Falinksite[];
 extern const u32 gItemIcon_Heatranite[];

@@ -599,6 +599,7 @@ enum __attribute__((packed)) MoveEffect
     MOVE_EFFECT_TORMENT_SIDE,
     MOVE_EFFECT_FIRE_SPIN_SIDE,
     MOVE_EFFECT_FIXED_POWER,
+    MOVE_EFFECT_CURSE,
     // Max move effects end. They can be used for (custom) normal moves.
 
     // For status stat change moves

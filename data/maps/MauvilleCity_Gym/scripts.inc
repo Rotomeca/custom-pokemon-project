@@ -92,6 +92,7 @@ MauvilleCity_Gym_EventScript_WattsonDefeated::
 	clearflag FLAG_HIDE_VERDANTURF_TOWN_SCOTT
 	setflag FLAG_DEFEATED_MAUVILLE_GYM
 	setflag FLAG_BADGE03_GET
+	call MauvilleCity_Gym_EventScript_GiveGimmick
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	call_if_eq VAR_PETALBURG_GYM_STATE, 6, Common_EventScript_ReadyPetalburgGymForBattle
 	setvar VAR_0x8008, 3
@@ -418,3 +419,44 @@ MauvilleCity_Gym_Text_WattsonRematchNeedTwoMons:
 	.string "Reviens me voir avec au moins\n"
 	.string "deux POKéMON, d'accord?$"
 
+MauvilleCity_Gym_EventScript_GiveGimmick::
+	msgbox MauvilleCity_Gym_Text_MegaPower, MSGBOX_DEFAULT
+	giveitem ITEM_MEGA_RING
+	checkplayergender
+	goto_if_eq VAR_RESULT, FEMALE, MauvilleCity_Gym_EventScript_StoneFemale
+	switch VAR_STARTER_MON
+	case 0, MauvilleCity_Gym_EventScript_Victreebel
+	case 1, MauvilleCity_Gym_EventScript_Charizard
+	case 2, MauvilleCity_Gym_EventScript_Feraligatr
+	return
+MauvilleCity_Gym_EventScript_StoneFemale::
+	switch VAR_STARTER_MON
+	case 0, MauvilleCity_Gym_EventScript_Meganium
+	case 1, MauvilleCity_Gym_EventScript_Delphox
+	case 2, MauvilleCity_Gym_EventScript_Swampert
+	return
+MauvilleCity_Gym_EventScript_Victreebel::
+	giveitem ITEM_VICTREEBELITE
+	return
+MauvilleCity_Gym_EventScript_Charizard::
+	giveitem ITEM_CHARIZARDITE_X
+	giveitem ITEM_CHARIZARDITE_Y
+	return
+MauvilleCity_Gym_EventScript_Feraligatr::
+	giveitem ITEM_FERALIGITE
+	return
+MauvilleCity_Gym_EventScript_Meganium::
+	giveitem ITEM_MEGANIUMITE
+	return
+MauvilleCity_Gym_EventScript_Delphox::
+	giveitem ITEM_DELPHOXITE
+	return
+MauvilleCity_Gym_EventScript_Swampert::
+	giveitem ITEM_SWAMPERTITE
+	return
+
+MauvilleCity_Gym_Text_MegaPower:
+	.string "VOLTERE: Wahaha! La MéGA-EVOLUTION,\n"
+	.string "ça décoiffe, hein?\p"
+	.string "Voilà de quoi en profiter, toi et\n"
+	.string "ton premier compagnon!$"

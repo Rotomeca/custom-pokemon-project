@@ -3351,6 +3351,8 @@ const struct FormChange *GetSpeciesFormChanges(enum Species species)
 u8 CalculatePPWithBonus(enum Move move, u8 ppBonuses, u8 moveIndex)
 {
     u8 basePP = GetMovePP(move);
+    if (move == MOVE_PUPILLE)
+        return basePP + ((gPPUpGetMask[moveIndex] & ppBonuses) >> (2 * moveIndex));
     return basePP + ((basePP * 20 * ((gPPUpGetMask[moveIndex] & ppBonuses) >> (2 * moveIndex))) / 100);
 }
 
