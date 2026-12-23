@@ -17,6 +17,7 @@ RustboroCity_Gym_EventScript_RoxanneDefeated::
 	msgbox RustboroCity_Gym_Text_StoneBadgeInfoTakeThis, MSGBOX_DEFAULT
 	setflag FLAG_DEFEATED_RUSTBORO_GYM
 	setflag FLAG_BADGE01_GET
+	call RustboroCity_Gym_EventScript_GiveExpShare
 	setvar VAR_RUSTBORO_CITY_STATE, 1
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	setvar VAR_0x8008, 1
@@ -282,3 +283,20 @@ RustboroCity_Gym_Text_RoxanneRematchNeedTwoMons:
 	.string "Tu n'as qu'un POKéMON avec toi?\p"
 	.string "Reviens me voir avec au moins\n"
 	.string "deux POKéMON, s'il te plaît.$"
+
+RustboroCity_Gym_EventScript_GiveExpShare::
+	msgbox RustboroCity_Gym_Text_TakeExpShare, MSGBOX_DEFAULT
+	giveitem ITEM_EXP_SHARE
+	setflag FLAG_EXP_SHARE
+	msgbox RustboroCity_Gym_Text_ExplainExpShare, MSGBOX_DEFAULT
+	return
+
+RustboroCity_Gym_Text_TakeExpShare:
+	.string "ROXANNE: Prends aussi ceci, ton\n"
+	.string "équipe progressera ensemble.$"
+
+RustboroCity_Gym_Text_ExplainExpShare:
+	.string "ROXANNE: Le MULTI EXP est activé:\n"
+	.string "toute l'équipe gagne des points EXP.\p"
+	.string "Tu peux le couper depuis la poche\n"
+	.string "des objets rares.$"

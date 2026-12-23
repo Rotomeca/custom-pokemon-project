@@ -160,15 +160,31 @@ RustboroCity_DevonCorp_3F_EventScript_MrStone::
 
 RustboroCity_DevonCorp_3F_EventScript_GiveExpShare::
 	msgbox RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter, MSGBOX_DEFAULT
-	giveitem ITEM_EXP_SHARE
+	switch VAR_STARTER_MON
+	case 0, RustboroCity_DevonCorp_3F_EventScript_GiveGrassiumZ
+	case 1, RustboroCity_DevonCorp_3F_EventScript_GiveFiriumZ
+	case 2, RustboroCity_DevonCorp_3F_EventScript_GiveWateriumZ
+RustboroCity_DevonCorp_3F_EventScript_ZCrystalGiven::
 	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
 	setflag FLAG_RECEIVED_EXP_SHARE
-	msgbox RustboroCity_DevonCorp_3F_Text_ExplainExpShare, MSGBOX_DEFAULT
+	msgbox RustboroCity_DevonCorp_3F_Text_ZCrystalTeaser, MSGBOX_DEFAULT
 	closemessage
 	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
 	waitmovement 0
 	release
 	end
+
+RustboroCity_DevonCorp_3F_EventScript_GiveGrassiumZ::
+	giveitem ITEM_GRASSIUM_Z
+	goto RustboroCity_DevonCorp_3F_EventScript_ZCrystalGiven
+
+RustboroCity_DevonCorp_3F_EventScript_GiveFiriumZ::
+	giveitem ITEM_FIRIUM_Z
+	goto RustboroCity_DevonCorp_3F_EventScript_ZCrystalGiven
+
+RustboroCity_DevonCorp_3F_EventScript_GiveWateriumZ::
+	giveitem ITEM_WATERIUM_Z
+	goto RustboroCity_DevonCorp_3F_EventScript_ZCrystalGiven
 
 RustboroCity_DevonCorp_3F_EventScript_MrStoneAfterFavor::
 	msgbox RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends, MSGBOX_DEFAULT
@@ -250,14 +266,11 @@ RustboroCity_DevonCorp_3F_Text_ThankYouForDeliveringLetter:
 	.string "C'est ma façon de te remercier. Ça\n"
 	.string "devrait t'aider, en tant que DRESSEUR.$"
 
-RustboroCity_DevonCorp_3F_Text_ExplainExpShare:
-	.string "M. ROCHARD: Un POKéMON qui porte\n"
-	.string "MULTI EXP se verra attribuer certains\l"
-	.string "des points EXP obtenus au combat.\p"
-	.string "Il obtiendra des points EXP, même s'il\n"
-	.string "n'a pas vraiment combattu.\p"
-	.string "Je trouve le MULTI EXP très utile pour\n"
-	.string "faire progresser les POKéMON faibles.$"
+RustboroCity_DevonCorp_3F_Text_ZCrystalTeaser:
+	.string "M. ROCHARD: Ce CRISTAL Z réagit au\n"
+	.string "lien avec ton premier POKéMON.\p"
+	.string "On raconte que BASTIEN, à MYOKARA,\n"
+	.string "sait réveiller son pouvoir…$"
 
 RustboroCity_DevonCorp_3F_Text_NotFamiliarWithTrends:
 	.string "M. ROCHARD: Toute ma jeunesse, je me\n"

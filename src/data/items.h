@@ -10759,10 +10759,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = 0,
         .importance = 1,
         .description = COMPOUND_STRING(
-            "Objet à tenir. Le porteur\n"
-            "reçoit une partie des points\n"
-            "Exp. du combat sans avoir à\n"
-            "combattre."
+            "Activé, toute\n"
+            "l'équipe gagne\n"
+            "des points Exp."
         ),
         .pocket = POCKET_KEY_ITEMS,
     #else
