@@ -6413,3 +6413,72 @@ BattleScript_SilphScopeUnveiled::
 	printstring STRINGID_GHOSTWASMAROWAK
 	waitmessage B_WAIT_TIME_LONG
 	end2
+
+BattleScript_EffectShadowShed::
+	attackcanceler
+	callnative BS_ShadowShed
+	.4byte BattleScript_ButItFailed
+	attackanimation
+	waitanimation
+	printstring STRINGID_SHADOWSHED
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+BattleScript_EffectShadowHalf::
+	attackcanceler
+	attackanimation
+	waitanimation
+	callnative BS_ShadowHalfStart
+BattleScript_ShadowHalfLoop:
+	callnative BS_ShadowHalfNext
+	.4byte BattleScript_ShadowHalfDone
+	healthbarupdate BS_TARGET, PASSIVE_HP_UPDATE
+	datahpupdate BS_TARGET, PASSIVE_HP_UPDATE
+	goto BattleScript_ShadowHalfLoop
+BattleScript_ShadowHalfDone:
+	printstring STRINGID_SHADOWHALF
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+BattleScript_ReverseModeDisobey::
+	printstring STRINGID_REVERSEMODEDISOBEY
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_MoveEnd
+
+BattleScript_ShadowDetected::
+	playanimation BS_SCRIPTING, B_ANIM_SHADOW_AURA
+	waitanimation
+	printstring STRINGID_SHADOWDETECTED
+	waitmessage B_WAIT_TIME_LONG
+	return
+
+BattleScript_ShadowAura::
+	playanimation BS_SCRIPTING, B_ANIM_SHADOW_AURA
+	waitanimation
+	return
+
+BattleScript_ReverseModeStart::
+	playanimation BS_ATTACKER, B_ANIM_REVERSE_MODE
+	waitanimation
+	printstring STRINGID_REVERSEMODE
+	waitmessage B_WAIT_TIME_LONG
+	end2
+
+BattleScript_ReverseModeDamage::
+	printstring STRINGID_REVERSEMODEHURT
+	waitmessage B_WAIT_TIME_LONG
+	effectivenesssound
+	hitanimation BS_ATTACKER
+	goto BattleScript_DoTurnDmg
+
+BattleScript_CallShadowMon::
+	printstring STRINGID_CALLSHADOW
+	waitmessage B_WAIT_TIME_LONG
+	callnative BS_CalmShadowMon
+	printstring STRINGID_CALMEDDOWN
+	waitmessage B_WAIT_TIME_LONG
+	finishaction
+
+BattleScript_SelectingLockedShadowMove::
+	printselectionstring STRINGID_SHADOWMOVELOCKED
+	endselectionscript

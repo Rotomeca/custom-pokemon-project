@@ -7608,6 +7608,23 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Sanscorpsite,
     },
 
+    [ITEM_SNAG_MACHINE] =
+    {
+        .name = ITEM_NAME("Snatcheur"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Permet de capturer les\n"
+            "Pokémon obscurs des\n"
+            "Dresseurs."
+        ),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
+    },
+
     [ITEM_SANSCORPSIUM_Z] =
     {
         .name = ITEM_NAME("Sanscorpsozélite"),

@@ -181,6 +181,9 @@ gSpecials::
 	def_special StartWallyTutorialBattle, waitstate=TRUE
 	def_special ChangePokemonNickname, waitstate=TRUE
 	def_special ChoosePartyMon, waitstate=TRUE
+	def_special CanPurifyChosenMon
+	def_special IsSelectedMonShadow
+	def_special PurifyChosenMon
 	def_special GetFirstFreePokeblockSlot
 	def_special DoBerryBlending, waitstate=TRUE
 	def_special PlayRoulette, waitstate=TRUE

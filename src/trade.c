@@ -40,6 +40,7 @@
 #include "text_window.h"
 #include "trainer_card.h"
 #include "trade.h"
+#include "shadow.h"
 #include "union_room.h"
 #include "util.h"
 #include "window.h"
@@ -2394,6 +2395,9 @@ static u32 CanTradeSelectedMon(struct Pokemon *playerParty, int partyCount, int 
         species[i] = GetMonData(&playerParty[i], MON_DATA_SPECIES);
     }
 
+    if (IsMonShadow(&playerParty[monIdx]))
+        return CANT_TRADE_INVALID_MON;
+
     // Cant trade Eggs or non-Hoenn mons if player doesn't have National Dex
     if (!IsNationalPokedexEnabled())
     {
@@ -4630,7 +4634,7 @@ static void GetInGameTradeMail(struct Mail *mail, const struct InGameTrade *trad
 enum Species GetTradeSpecies(void)
 {
     struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
-    if (GetBoxMonData(boxmon, MON_DATA_IS_EGG))
+    if (GetBoxMonData(boxmon, MON_DATA_IS_EGG) || IsBoxMonShadow(boxmon))
         return SPECIES_NONE;
     enum Species species = GetBoxMonData(boxmon, MON_DATA_SPECIES);
     return species;

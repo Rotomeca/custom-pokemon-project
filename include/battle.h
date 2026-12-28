@@ -54,6 +54,7 @@
 #define B_ACTION_NOTHING_FAINTED        13 // when choosing an action
 #define B_ACTION_UNK_14                 14
 #define B_ACTION_UNK_15                 15
+#define B_ACTION_CALL                   16 // Appeler un Pokémon en mode Retour
 #define B_ACTION_DEBUG                  20
 #define B_ACTION_THROW_BALL             21 // R to throw last used ball
 #define B_ACTION_NONE                   0xFF
@@ -548,7 +549,9 @@ struct PartyState
     u32 changedSpecies:11; // For forms when multiple mons can change into the same Pokémon.
     u32 sentOut:1;
     u32 isKnockedOff:1;
-    u32 padding:5;
+    u32 shadowChecked:1;
+    u32 isShadow:1;
+    u32 padding:3;
     u16 usedHeldItem;
 };
 

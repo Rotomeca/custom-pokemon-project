@@ -396,6 +396,14 @@ static void HandleInputChooseAction(enum BattlerId battler)
     {
         SwapHpBarsWithHpText();
     }
+    // L (ou SELECT si L fait office de A) : appeler un Pokémon en mode Retour
+    else if ((JOY_NEW(L_BUTTON) || JOY_NEW(SELECT_BUTTON)) && IsBattlerInReverseMode(battler))
+    {
+        PlaySE(SE_SELECT);
+        TryHideLastUsedBall();
+        BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_CALL, 0);
+        BtlController_Complete(battler);
+    }
     else if (DEBUG_BATTLE_MENU == TRUE && JOY_NEW(SELECT_BUTTON))
     {
         BtlController_EmitTwoReturnValues(battler, B_COMM_TO_ENGINE, B_ACTION_DEBUG, 0);
@@ -1689,6 +1697,8 @@ static void MoveSelectionDisplayMoveNames(enum BattlerId battler)
             StringCopy(gDisplayedStringBattle, GetMoveName(GetMaxMove(battler, moveInfo->moves[i])));
         else
             StringCopy(gDisplayedStringBattle, GetMoveName(moveInfo->moves[i]));
+        if (IsBattlerMoveLocked(battler, i))
+            StringCopy(gDisplayedStringBattle, COMPOUND_STRING("???"));
         // Prints on windows B_WIN_MOVE_NAME_1, B_WIN_MOVE_NAME_2, B_WIN_MOVE_NAME_3, B_WIN_MOVE_NAME_4
         BattlePutTextOnWindow(gDisplayedStringBattle, i + B_WIN_MOVE_NAME_1);
         if (moveInfo->moves[i] != MOVE_NONE)

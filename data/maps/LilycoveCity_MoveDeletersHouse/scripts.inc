@@ -19,6 +19,8 @@ LilycoveCity_MoveDeletersHouse_EventScript_ChooseMonAndMoveToForget::
 	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, LilycoveCity_MoveDeletersHouse_EventScript_ComeAgain
 	special IsSelectedMonEgg
 	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_MoveDeletersHouse_EventScript_EggCantForgetMoves
+	special IsSelectedMonShadow
+	goto_if_eq VAR_RESULT, TRUE, LilycoveCity_MoveDeletersHouse_EventScript_ShadowCantForget
 	special GetNumMovesSelectedMonHas
 	goto_if_eq VAR_RESULT, 1, LilycoveCity_MoveDeletersHouse_EventScript_MonOnlyKnowsOneMove
 	msgbox LilycoveCity_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten, MSGBOX_DEFAULT
@@ -105,3 +107,12 @@ LilycoveCity_MoveDeletersHouse_Text_CantForgetSurf:
 	.string "On dirait que ton {STR_VAR_1} ne veut\n"
 	.string "pas oublier SURF.$"
 
+
+LilycoveCity_MoveDeletersHouse_EventScript_ShadowCantForget::
+	msgbox LilycoveCity_MoveDeletersHouse_Text_ShadowCantForget, MSGBOX_DEFAULT
+	release
+	end
+
+LilycoveCity_MoveDeletersHouse_Text_ShadowCantForget:
+	.string "Ce POKéMON a le cœur fermé…\n"
+	.string "Je ne peux rien lui faire oublier.$"

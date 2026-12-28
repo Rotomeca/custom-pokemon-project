@@ -30,6 +30,22 @@ gBattleAnimGeneral_MonScared::
 	waitforvisualfinish
 	end
 
+gBattleAnimGeneral_ReverseMode::
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 3, 0, 20, 1
+	goto gBattleAnimGeneral_ShadowAura
+
+gBattleAnimGeneral_ShadowAura::
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 10, RGB_BLACK
+	playsewithpan SE_M_NIGHTMARE, SOUND_PAN_ATTACKER
+	blend_color_cycle selector=F_PAL_ATTACKER, delay=2, num_blends=4, initial_blend_y=0, target_blend_y=12, color=RGB(12, 2, 20)
+	createsprite gNightDazeVioletRingsTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0, 31, 8
+	delay 12
+	createsprite gNightDazeVioletRingsTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0, 31, 8
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 10, 0, RGB_BLACK
+	waitforvisualfinish
+	end
+
 gBattleAnimGeneral_GhostGetOut::
 	createvisualtask AnimTask_SetAttackerTargetLeftPos, 2, 1
 	waitforvisualfinish

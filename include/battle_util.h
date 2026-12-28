@@ -428,4 +428,12 @@ bool32 IsBattlersFirstTurn(enum BattlerId battler);
 struct PartyState *GetBattlerPartyState(enum BattlerId battler);
 void SetValuesOnFaint(enum BattlerId battler);
 
+bool32 IsBattlerShadow(enum BattlerId battler);
+bool32 IsBattlerShadowRevealed(enum BattlerId battler);
+enum BattlerId GetSnagTargetBattler(void);
+bool32 IsBattlerInReverseMode(enum BattlerId battler);
+bool32 IsBattlerMoveLocked(enum BattlerId battler, u32 moveSlot);
+void SetBattlerReverseMode(enum BattlerId battler, bool32 active);
+void HandleAction_CallShadow(void);
+
 #endif // GUARD_BATTLE_UTIL_H

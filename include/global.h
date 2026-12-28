@@ -251,6 +251,7 @@ struct NPCFollower
 };
 
 #include "constants/items.h"
+#include "config/shadow.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
 struct SaveBlock3
@@ -271,6 +272,9 @@ struct SaveBlock3
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
+    u8 snaggedShadows[MAX_SHADOW_ID / 8]; // Pokémon obscurs déjà capturés
+    u8 shadowSteps;                       // Pas avant la prochaine baisse de jauge
+    u8 detectedShadows[MAX_SHADOW_ID / 8]; // Pokémon obscurs déjà détectés
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

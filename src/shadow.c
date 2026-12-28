@@ -1,0 +1,282 @@
+#include "global.h"
+#include "move.h"
+#include "pokemon.h"
+#include "shadow.h"
+#include "script_pokemon_util.h"
+#include "pokemon_storage_system.h"
+#include "event_data.h"
+#include "constants/moves.h"
+#include "constants/party_menu.h"
+
+STATIC_ASSERT(SHADOW_STEPS == 256, shadowStepsMatchesCounter);
+
+bool32 IsMonShadow(struct Pokemon *mon)
+{
+    return GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
+        && GetMonData(mon, MON_DATA_IS_SHADOW);
+}
+
+void MakeMonShadow(struct Pokemon *mon, u32 shadowId)
+{
+    u32 isShadow = TRUE;
+    u32 gauge = SHADOW_HEART_GAUGE_MAX;
+    u32 none = 0;
+
+    // Le bit doit être posé en premier : les autres champs en dépendent.
+    SetMonData(mon, MON_DATA_IS_SHADOW, &isShadow);
+    SetMonData(mon, MON_DATA_HEART_GAUGE, &gauge);
+    SetMonData(mon, MON_DATA_REVERSE_MODE, &none);
+    SetMonData(mon, MON_DATA_SHADOW_EXP, &none);
+    SetMonData(mon, MON_DATA_SHADOW_ID, &shadowId);
+}
+
+u32 GetMonHeartGauge(struct Pokemon *mon)
+{
+    return GetMonData(mon, MON_DATA_HEART_GAUGE);
+}
+
+u32 GetMonHeartGaugePercent(struct Pokemon *mon)
+{
+    return (GetMonHeartGauge(mon) * 100 + SHADOW_HEART_GAUGE_MAX - 1) / SHADOW_HEART_GAUGE_MAX;
+}
+
+void ReduceMonHeartGauge(struct Pokemon *mon, u32 amount)
+{
+    u32 gauge;
+
+    if (!IsMonShadow(mon) || GetMonData(mon, MON_DATA_IS_EGG))
+        return;
+
+    gauge = GetMonHeartGauge(mon);
+    gauge = (gauge > amount) ? gauge - amount : 0;
+    SetMonData(mon, MON_DATA_HEART_GAUGE, &gauge);
+}
+
+bool32 IsShadowMove(enum Move move)
+{
+    return move != MOVE_NONE && GetMoveType(move) == TYPE_SHADOW;
+}
+
+// Les attaques normales d'un Pokémon obscur se débloquent une par une.
+bool32 IsMonMoveSlotLocked(struct Pokemon *mon, u32 moveSlot)
+{
+    static const u8 sUnlockPercents[] =
+    {
+        SHADOW_UNLOCK_MOVE_1_PERCENT,
+        SHADOW_UNLOCK_MOVE_2_PERCENT,
+        SHADOW_UNLOCK_MOVE_3_PERCENT,
+    };
+    enum Move move;
+    u32 rank = 0;
+
+    if (!IsMonShadow(mon))
+        return FALSE;
+
+    move = GetMonData(mon, MON_DATA_MOVE1 + moveSlot);
+    if (move == MOVE_NONE || IsShadowMove(move))
+        return FALSE;
+
+    for (u32 i = 0; i < moveSlot; i++)
+    {
+        move = GetMonData(mon, MON_DATA_MOVE1 + i);
+        if (move != MOVE_NONE && !IsShadowMove(move))
+            rank++;
+    }
+
+    if (rank >= ARRAY_COUNT(sUnlockPercents))
+        rank = ARRAY_COUNT(sUnlockPercents) - 1;
+
+    return GetMonHeartGaugePercent(mon) > sUnlockPercents[rank];
+}
+
+bool32 IsShadowSnagged(u32 shadowId)
+{
+    if (shadowId == 0 || shadowId > MAX_SHADOW_ID)
+        return FALSE;
+    shadowId--;
+    return (gSaveBlock3Ptr->snaggedShadows[shadowId / 8] >> (shadowId % 8)) & 1;
+}
+
+void SetShadowSnagged(u32 shadowId)
+{
+    if (shadowId == 0 || shadowId > MAX_SHADOW_ID)
+        return;
+    shadowId--;
+    gSaveBlock3Ptr->snaggedShadows[shadowId / 8] |= 1 << (shadowId % 8);
+}
+
+// Seuls les yeux dorés de la lignée dorée de Kraknoix voient l'aura obscure.
+static bool32 PlayerHasGoldenEyes(void)
+{
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        u32 species = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
+
+        if (species == SPECIES_TRAPINCH_GOLD
+         || species == SPECIES_VIBRAVA_GOLD
+         || species == SPECIES_FLYGON_GOLD)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Détecte le Pokémon obscur si possible. Une détection est définitive.
+bool32 TryDetectShadowMon(struct Pokemon *mon)
+{
+    u32 id = GetMonData(mon, MON_DATA_SHADOW_ID);
+    bool32 hasId = (id != 0 && id <= MAX_SHADOW_ID);
+
+    if (hasId && (gSaveBlock3Ptr->detectedShadows[(id - 1) / 8] & (1 << ((id - 1) % 8))))
+        return TRUE;
+    if (!PlayerHasGoldenEyes())
+        return FALSE;
+    if (hasId)
+        gSaveBlock3Ptr->detectedShadows[(id - 1) / 8] |= 1 << ((id - 1) % 8);
+    return TRUE;
+}
+
+void UpdateShadowHeartStepCounter(void)
+{
+    // shadowSteps est un u8 : il revient à zéro tous les 256 pas.
+    if (++gSaveBlock3Ptr->shadowSteps != 0)
+        return;
+
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+        ReduceMonHeartGauge(&gParties[B_TRAINER_PLAYER][i], SHADOW_GAUGE_LOSS_STEPS);
+}
+
+bool32 CanPurifyMon(struct Pokemon *mon)
+{
+    return IsMonShadow(mon)
+        && !GetMonData(mon, MON_DATA_IS_EGG)
+        && GetMonHeartGauge(mon) == 0;
+}
+
+static bool32 MonKnowsMoveInSlots(struct Pokemon *mon, enum Move move)
+{
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (GetMonData(mon, MON_DATA_MOVE1 + i) == move)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+// Dernière attaque apprise par niveau que le Pokémon ne connaît pas encore.
+static enum Move GetPurificationMove(struct Pokemon *mon)
+{
+    const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(GetMonData(mon, MON_DATA_SPECIES));
+    u32 level = GetMonData(mon, MON_DATA_LEVEL);
+    enum Move found = MOVE_NONE;
+
+    for (u32 i = 0; learnset[i].move != LEVEL_UP_MOVE_END; i++)
+    {
+        if (learnset[i].level <= level && !MonKnowsMoveInSlots(mon, learnset[i].move))
+            found = learnset[i].move;
+    }
+    return found;
+}
+
+static void ReplaceShadowMoves(struct Pokemon *mon)
+{
+    u32 ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
+    u32 slot = 0;
+
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (!IsShadowMove(GetMonData(mon, MON_DATA_MOVE1 + i)))
+            continue;
+
+        SetMonMoveSlot(mon, GetPurificationMove(mon), i);
+        ppBonuses &= ~(3 << (i * 2));
+    }
+    SetMonData(mon, MON_DATA_PP_BONUSES, &ppBonuses);
+
+    // Retire les trous laissés si le Pokémon n'avait plus rien à apprendre.
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = GetMonData(mon, MON_DATA_MOVE1 + i);
+        u32 pp = GetMonData(mon, MON_DATA_PP1 + i);
+
+        if (move == MOVE_NONE)
+            continue;
+        if (slot != i)
+        {
+            u32 none = MOVE_NONE;
+            u32 bonus = (ppBonuses >> (i * 2)) & 3;
+
+            SetMonData(mon, MON_DATA_MOVE1 + slot, &move);
+            SetMonData(mon, MON_DATA_PP1 + slot, &pp);
+            SetMonData(mon, MON_DATA_MOVE1 + i, &none);
+            SetMonData(mon, MON_DATA_PP1 + i, &none);
+            ppBonuses &= ~((3 << (i * 2)) | (3 << (slot * 2)));
+            ppBonuses |= bonus << (slot * 2);
+            SetMonData(mon, MON_DATA_PP_BONUSES, &ppBonuses);
+        }
+        slot++;
+    }
+}
+
+void PurifyMon(struct Pokemon *mon)
+{
+    u32 species = GetMonData(mon, MON_DATA_SPECIES);
+    u32 exp = GetMonData(mon, MON_DATA_EXP);
+    u32 stored = GetMonData(mon, MON_DATA_SHADOW_EXP);
+    u32 maxExp = gExperienceTables[gSpeciesInfo[species].growthRate][MAX_LEVEL];
+    u32 zero = 0;
+    u32 ribbon = TRUE;
+
+    exp = min(exp + stored * SHADOW_PURIFY_EXP_PERCENT / 100, maxExp);
+
+    // Les champs obscurs doivent être vidés tant que le bit est encore posé.
+    SetMonData(mon, MON_DATA_HEART_GAUGE, &zero);
+    SetMonData(mon, MON_DATA_REVERSE_MODE, &zero);
+    SetMonData(mon, MON_DATA_SHADOW_EXP, &zero);
+    SetMonData(mon, MON_DATA_SHADOW_ID, &zero);
+    SetMonData(mon, MON_DATA_IS_SHADOW, &zero);
+
+    SetMonData(mon, MON_DATA_EXP, &exp);
+    CalculateMonStats(mon); // Met à jour le niveau et rend les EV
+    ReplaceShadowMoves(mon);
+    SetMonData(mon, MON_DATA_NATIONAL_RIBBON, &ribbon);
+}
+
+// gSpecialVar_0x8004 : emplacement choisi avec ChoosePartyMon.
+void CanPurifyChosenMon(void)
+{
+    gSpecialVar_Result = gSpecialVar_0x8004 < PARTY_SIZE
+                      && CanPurifyMon(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004]);
+}
+
+void PurifyChosenMon(void)
+{
+    struct Pokemon *mon;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return;
+
+    mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+    if (CanPurifyMon(mon))
+        PurifyMon(mon);
+}
+
+void AddMonShadowExp(struct Pokemon *mon, u32 exp)
+{
+    u32 stored = GetMonData(mon, MON_DATA_SHADOW_EXP) + exp;
+
+    if (stored > MAX_SHADOW_STORED_EXP)
+        stored = MAX_SHADOW_STORED_EXP;
+    SetMonData(mon, MON_DATA_SHADOW_EXP, &stored);
+}
+
+bool32 IsBoxMonShadow(struct BoxPokemon *boxMon)
+{
+    return GetBoxMonData(boxMon, MON_DATA_SPECIES) != SPECIES_NONE
+        && GetBoxMonData(boxMon, MON_DATA_IS_SHADOW);
+}
+
+// Special : le Pokémon choisi (équipe ou PC) est-il obscur ?
+void IsSelectedMonShadow(void)
+{
+    gSpecialVar_Result = IsBoxMonShadow(GetSelectedBoxMonFromPcOrParty());
+}

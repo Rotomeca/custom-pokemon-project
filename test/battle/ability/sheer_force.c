@@ -402,6 +402,9 @@ static inline bool32 IgnoreMoveForSheerForceBoost(enum Move move)
 static inline bool32 IsMoveSheerForceBoosted(enum Move move)
 {
     switch (move) {
+        case MOVE_ARDEUR_NOIRE:
+        case MOVE_ECLAIR_NOIR:
+        case MOVE_FROID_NOIR:
         case MOVE_ATK_DANLDO:
         case MOVE_MAGMACHO:
         case MOVE_DEFERLANTE:

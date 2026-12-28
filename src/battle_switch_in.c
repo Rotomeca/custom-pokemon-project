@@ -39,6 +39,25 @@ bool32 DoSwitchInEvents(void)
         gBattleStruct->eventState.battlerSwitchIn = 0;
         gBattleStruct->eventState.switchIn++;
         // fallthrough
+    case SWITCH_IN_EVENTS_SHADOW_AURA:
+        while (gBattleStruct->switchInBattlerCounter < gBattlersCount)
+        {
+            battler = gBattlersByRawSpeed[gBattleStruct->switchInBattlerCounter++];
+            if (gBattleStruct->battlerState[battler].switchIn
+             && IsBattlerAlive(battler)
+             && IsBattlerShadowRevealed(battler))
+            {
+                gBattleScripting.battler = battler;
+                if (GetBattlerTrainer(battler) == B_TRAINER_PLAYER)
+                    BattleScriptCall(BattleScript_ShadowAura);
+                else
+                    BattleScriptCall(BattleScript_ShadowDetected);
+                return TRUE;
+            }
+        }
+        gBattleStruct->switchInBattlerCounter = 0;
+        gBattleStruct->eventState.switchIn++;
+        // fallthrough
     case SWITCH_IN_EVENTS_TERA_SHIFT:
         while (gBattleStruct->switchInBattlerCounter < gBattlersCount)
         {

@@ -261,6 +261,10 @@ static void WhenSingles(enum Move move, struct BattlePokemon *attacker, struct B
     { // Has to be hailing
         TURN { MOVE(attacker, MOVE_HAIL); }
     }
+    else if (effect == EFFECT_SHADOW_SHED)
+    { // Needs a barrier to remove
+        TURN { MOVE(defender, MOVE_REFLECT); }
+    }
     else if (effect == EFFECT_STEEL_ROLLER)
     { // Needs a terrain
         TURN { MOVE(attacker, MOVE_ELECTRIC_TERRAIN); }
@@ -476,6 +480,10 @@ static void DoublesWhen(enum Move move, struct BattlePokemon *attacker, struct B
     else if (effect == EFFECT_AURORA_VEIL)
     { // Has to be hailing
         TURN { MOVE(attacker, MOVE_HAIL); }
+    }
+    else if (effect == EFFECT_SHADOW_SHED)
+    { // Needs a barrier to remove
+        TURN { MOVE(target, MOVE_REFLECT); }
     }
     else if (effect == EFFECT_STEEL_ROLLER)
     { // Needs a terrain

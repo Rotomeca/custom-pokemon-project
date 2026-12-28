@@ -32,6 +32,7 @@
 #include "decoration.h"
 #include "secret_base.h"
 #include "tv.h"
+#include "shadow.h"
 #include "pokeball.h"
 #include "data.h"
 #include "constants/battle_frontier.h"
@@ -3280,7 +3281,8 @@ void BufferMonNickname(void)
 void IsMonOTIDNotPlayers(void)
 {
     struct BoxPokemon *boxmon = GetSelectedBoxMonFromPcOrParty();
-    if (GetPlayerIDAsU32() == GetBoxMonData(boxmon, MON_DATA_OT_ID))
+    // Le juge des surnoms refuse aussi les Pokémon obscurs
+    if (GetPlayerIDAsU32() == GetBoxMonData(boxmon, MON_DATA_OT_ID) && !IsBoxMonShadow(boxmon))
         gSpecialVar_Result = FALSE;
     else
         gSpecialVar_Result = TRUE;

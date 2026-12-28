@@ -125,6 +125,11 @@ enum MonData {
     MON_DATA_GIGANTAMAX_FACTOR,
     MON_DATA_TERA_TYPE,
     MON_DATA_EVOLUTION_TRACKER,
+    // Pokémon obscurs : stockés à la place des conditions de concours
+    MON_DATA_HEART_GAUGE,
+    MON_DATA_REVERSE_MODE,
+    MON_DATA_SHADOW_EXP,
+    MON_DATA_SHADOW_ID,
 };
 
 struct PokemonSubstruct0

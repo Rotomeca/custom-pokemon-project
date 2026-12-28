@@ -50,6 +50,7 @@
 #include "safari_zone.h"
 #include "scanline_effect.h"
 #include "script.h"
+#include "shadow.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -437,6 +438,7 @@ static void (*const sTurnActionsFuncsTable[])(void) =
     [B_ACTION_FINISHED]               = HandleAction_ActionFinished,
     [B_ACTION_NOTHING_FAINTED]        = HandleAction_NothingIsFainted,
     [B_ACTION_THROW_BALL]             = HandleAction_ThrowBall,
+    [B_ACTION_CALL]                   = HandleAction_CallShadow,
 };
 
 static void (*const sEndTurnFuncsTable[])(void) =
@@ -1926,7 +1928,7 @@ void AddLateGameGimmicks(struct Pokemon *party, u32 count, bool32 victoryRoad, b
 
     for (s32 i = count - 1; i >= 0 && zSlot < 0; i--)
     {
-        enum Item crystal = GetZCrystalForMon(&party[i]);
+        enum Item crystal = IsMonShadow(&party[i]) ? ITEM_NONE : GetZCrystalForMon(&party[i]);
         if (crystal != ITEM_NONE && !HoldsGimmickItem(&party[i], HOLD_EFFECT_MEGA_STONE))
         {
             SetMonData(&party[i], MON_DATA_HELD_ITEM, &crystal);
@@ -1940,7 +1942,7 @@ void AddLateGameGimmicks(struct Pokemon *party, u32 count, bool32 victoryRoad, b
     for (s32 i = count - 1; preferMega && i >= 0; i--)
     {
         enum Item stone = GetMegaStoneForMon(&party[i]);
-        if (i != zSlot && stone != ITEM_NONE)
+        if (i != zSlot && stone != ITEM_NONE && !IsMonShadow(&party[i]))
         {
             SetMonData(&party[i], MON_DATA_HELD_ITEM, &stone);
             CalculateMonStats(&party[i]);
@@ -1950,7 +1952,7 @@ void AddLateGameGimmicks(struct Pokemon *party, u32 count, bool32 victoryRoad, b
 
     for (s32 i = count - 1; i >= 0; i--)
     {
-        if (i != zSlot)
+        if (i != zSlot && !IsMonShadow(&party[i]))
         {
             enum Type type = GetSpeciesType(GetMonData(&party[i], MON_DATA_SPECIES), 0);
             SetMonData(&party[i], MON_DATA_TERA_TYPE, &type);
@@ -1984,6 +1986,17 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
 
         u32 monIndices[monsCount];
         DoTrainerPartyPool(trainer, monIndices, monsCount, battleTypeFlags);
+
+        // Un Obscur déjà capturé est retiré, sauf s'il ne reste personne
+        // (il revient alors en Pokémon normal).
+        u32 keptCount = 0;
+        for (s32 i = 0; i < monsCount; i++)
+        {
+            if (!IsShadowSnagged(trainer->party[monIndices[i]].shadowId))
+                monIndices[keptCount++] = monIndices[i];
+        }
+        if (keptCount != 0)
+            monsCount = keptCount;
 
         for (s32 i = 0; i < monsCount; i++)
         {
@@ -2081,6 +2094,12 @@ u8 CreateNPCTrainerPartyFromTrainer(struct Pokemon *party, const struct Trainer 
                 gBattleStruct->opponentMonCanTera |= 1 << i;
                 enum Type data = partyData[monIndex].teraType;
                 SetMonData(&party[i], MON_DATA_TERA_TYPE, &data);
+            }
+            if (partyData[monIndex].shadowId != 0 && !IsShadowSnagged(partyData[monIndex].shadowId))
+            {
+                MakeMonShadow(&party[i], partyData[monIndex].shadowId);
+                gBattleStruct->opponentMonCanDynamax &= ~(1 << i);
+                gBattleStruct->opponentMonCanTera &= ~(1 << i);
             }
             CalculateMonStats(&party[i]);
 
@@ -4584,6 +4603,9 @@ static void HandleTurnActionSelectionState(void)
                 case B_ACTION_SAFARI_BALL:
                     gBattleCommunication[battler]++;
                     break;
+                case B_ACTION_CALL:
+                    gBattleCommunication[battler]++;
+                    break;
                 case B_ACTION_THROW_BALL:
                     gBattleStruct->throwingPokeBall = TRUE;
                     gBattleCommunication[battler]++;
@@ -4806,6 +4828,9 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
         speed = (GetParadoxBoostedStatId(battler) == STAT_SPEED) ? (speed * 150) / 100 : speed;
     else if (ability == ABILITY_UNBURDEN && gBattleMons[battler].volatiles.unburdenActive)
         speed *= 2;
+
+    if (IsBattlerShadow(battler))
+        speed = (speed * SHADOW_SPEED_BOOST_PERCENT) / 100;
 
     // player's badge boost
     if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER))
@@ -5088,7 +5113,8 @@ static void SetActionsAndBattlersTurnOrder(void)
             {
                 if (gChosenActionByBattler[battler] == B_ACTION_USE_ITEM
                   || gChosenActionByBattler[battler] == B_ACTION_SWITCH
-                  || gChosenActionByBattler[battler] == B_ACTION_THROW_BALL)
+                  || gChosenActionByBattler[battler] == B_ACTION_THROW_BALL
+                  || gChosenActionByBattler[battler] == B_ACTION_CALL)
                 {
                     gActionsByTurnOrder[turnOrderId] = gChosenActionByBattler[battler];
                     gBattlerByTurnOrder[turnOrderId] = battler;
@@ -5099,7 +5125,8 @@ static void SetActionsAndBattlersTurnOrder(void)
             {
                 if (gChosenActionByBattler[battler] != B_ACTION_USE_ITEM
                   && gChosenActionByBattler[battler] != B_ACTION_SWITCH
-                  && gChosenActionByBattler[battler] != B_ACTION_THROW_BALL)
+                  && gChosenActionByBattler[battler] != B_ACTION_THROW_BALL
+                  && gChosenActionByBattler[battler] != B_ACTION_CALL)
                 {
                     gActionsByTurnOrder[turnOrderId] = gChosenActionByBattler[battler];
                     gBattlerByTurnOrder[turnOrderId] = battler;
@@ -5126,7 +5153,9 @@ static void SetActionsAndBattlersTurnOrder(void)
                         && gActionsByTurnOrder[battler] != B_ACTION_SWITCH
                         && gActionsByTurnOrder[battler2] != B_ACTION_SWITCH
                         && gActionsByTurnOrder[battler] != B_ACTION_THROW_BALL
-                        && gActionsByTurnOrder[battler2] != B_ACTION_THROW_BALL)
+                        && gActionsByTurnOrder[battler2] != B_ACTION_THROW_BALL
+                        && gActionsByTurnOrder[battler] != B_ACTION_CALL
+                        && gActionsByTurnOrder[battler2] != B_ACTION_CALL)
                     {
                         if (GetWhichBattlerFaster(&calcValues, FALSE) == -1)
                             SwapTurnOrder(battler, battler2);
@@ -5614,6 +5643,15 @@ static void HandleEndTurn_FinishBattle(void)
         if (gIsFishingEncounter && IsMonShiny(&gParties[B_TRAINER_OPPONENT_A][0]))
             gChainFishingDexNavStreak = 0;
 
+        if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK | BATTLE_TYPE_FRONTIER)))
+        {
+            for (u32 partySlot = 0; partySlot < PARTY_SIZE; partySlot++)
+            {
+                if (gBattleStruct->partyState[B_TRAINER_PLAYER][partySlot].sentOut)
+                    ReduceMonHeartGauge(&gParties[B_TRAINER_PLAYER][partySlot], SHADOW_GAUGE_LOSS_BATTLE);
+            }
+        }
+
         if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK
                                   | BATTLE_TYPE_EREADER_TRAINER
                                   | BATTLE_TYPE_RECORDED_LINK
@@ -5894,6 +5932,10 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
     enum Ability ability;
     enum HoldEffect holdEffect;
     enum Gimmick gimmick = GIMMICK_NONE;
+
+    // Aucun talent ni objet ne change le type d'une attaque Obscure
+    if (IsShadowMove(move))
+        return TYPE_NONE;
 
     if (state == MON_IN_BATTLE)
     {

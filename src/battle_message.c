@@ -6,6 +6,7 @@
 #include "battle_controllers.h"
 #include "battle_message.h"
 #include "battle_setup.h"
+#include "battle_util.h"
 #include "battle_special.h"
 #include "battle_z_move.h"
 #include "data.h"
@@ -18,6 +19,7 @@
 #include "menu.h"
 #include "palette.h"
 #include "recorded_battle.h"
+#include "shadow.h"
 #include "string_util.h"
 #include "strings.h"
 #include "test_runner.h"
@@ -139,6 +141,7 @@ static const u8 sText_AllyPkmnPrefix2[] = _("ami");
 static const u8 sText_FoePkmnPrefix4[] = _("ennemi");
 static const u8 sText_AllyPkmnPrefix3[] = _("ami");
 static const u8 sText_AttackerUsedX[] = _("{B_ATK_NAME_WITH_PREFIX} utilise\n{B_BUFF3}!");
+static const u8 sText_AttackerUsedStrangeMove[] = _("{B_ATK_NAME_WITH_PREFIX} utilise\nune étrange attaque!");
 static const u8 sText_ExclamationMark[] = _("!");
 static const u8 sText_ExclamationMark2[] = _("!");
 static const u8 sText_ExclamationMark3[] = _("!");
@@ -890,6 +893,20 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_STICKYWEBDISAPPEAREDFROMYOU]          = COMPOUND_STRING("La toile gluante du côté de votre équipe a disparu!"),
     [STRINGID_PKMNCURSEDTARGET]                     = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lance une malédiction sur {B_DEF_NAME_WITH_PREFIX2}!"),
     [STRINGID_TYPECHARTINVERTED]                    = COMPOUND_STRING("La table des types est inversée!"),
+    [STRINGID_SHADOWSKYSTARTED] = COMPOUND_STRING("Le ciel s'assombrit!"),
+    [STRINGID_SHADOWSKYCONTINUES] = COMPOUND_STRING("Les ténèbres persistent."),
+    [STRINGID_SHADOWSKYENDED] = COMPOUND_STRING("Le ciel redevient normal."),
+    [STRINGID_BUFFETEDBYSHADOWSKY] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} est blessé par les ténèbres!"),
+    [STRINGID_SHADOWDETECTED] = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} est\nun Pokémon Obscur!"),
+    [STRINGID_SHADOWSHED] = COMPOUND_STRING("Les écrans et protections\nadverses sont brisés!"),
+    [STRINGID_SHADOWHALF] = COMPOUND_STRING("Les PV de tous les Pokémon\nsont divisés par deux!"),
+    [STRINGID_REVERSEMODE] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} entre en\nmode Retour!\pAppuie sur L pour l'appeler.\p"),
+    [STRINGID_REVERSEMODEHURT] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} souffre\ndu mode Retour!"),
+    [STRINGID_CALLSHADOW] = COMPOUND_STRING("{B_PLAYER_NAME}: {B_ATK_NAME_WITH_PREFIX}!\nReviens à toi!"),
+    [STRINGID_REVERSEMODEDISOBEY] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} n'obéit pas!"),
+    [STRINGID_SHADOWMOVELOCKED] = COMPOUND_STRING("Son cœur est fermé!\nCette capacité est bloquée.\p"),
+    [STRINGID_SNAGGED] = COMPOUND_STRING("Et hop!\n{B_DEF_NAME} est attrapé!\p"),
+    [STRINGID_CALMEDDOWN] = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} se calme."),
 };
 
 const u16 gTrainerUsedItemStringIds[] =
@@ -1013,6 +1030,7 @@ const u16 gMoveWeatherChangeStringIds[] =
     [B_MSG_STARTED_HAIL]      = STRINGID_STARTEDHAIL,
     [B_MSG_STARTED_SNOW]      = STRINGID_STARTEDSNOW,
     [B_MSG_STARTED_FOG]       = STRINGID_FOGCREPTUP, // Unused, can use for custom moves that set fog
+    [B_MSG_STARTED_SHADOW_SKY] = STRINGID_SHADOWSKYSTARTED,
 };
 
 const u16 gAbilityWeatherChangeStringId[] =
@@ -1038,6 +1056,7 @@ const u16 gWeatherEndsStringIds[B_MSG_WEATHER_END_COUNT] =
     [B_MSG_WEATHER_END_EXTREMELY_HARSH_SUNLIGHT]   = STRINGID_EXTREMESUNLIGHTFADED,
     [B_MSG_WEATHER_END_HEAVY_RAIN]                 = STRINGID_HEAVYRAINLIFTED,
     [B_MSG_WEATHER_END_STRONG_WINDS]               = STRINGID_STRONGWINDSDISSIPATED,
+    [B_MSG_WEATHER_END_SHADOW_SKY]                 = STRINGID_SHADOWSKYENDED,
 };
 
 const u16 gWeatherTurnStringIds[] =
@@ -1050,12 +1069,14 @@ const u16 gWeatherTurnStringIds[] =
     [B_MSG_WEATHER_TURN_SNOW]         = STRINGID_SNOWCONTINUES,
     [B_MSG_WEATHER_TURN_FOG]          = STRINGID_FOGISDEEP,
     [B_MSG_WEATHER_TURN_STRONG_WINDS] = STRINGID_MYSTERIOUSAIRCURRENTBLOWSON,
+    [B_MSG_WEATHER_TURN_SHADOW_SKY]   = STRINGID_SHADOWSKYCONTINUES,
 };
 
 const u16 gSandStormHailDmgStringIds[] =
 {
     [B_MSG_SANDSTORM] = STRINGID_PKMNBUFFETEDBYSANDSTORM,
-    [B_MSG_HAIL]      = STRINGID_PKMNPELTEDBYHAIL
+    [B_MSG_HAIL]      = STRINGID_PKMNPELTEDBYHAIL,
+    [B_MSG_SHADOW_SKY] = STRINGID_BUFFETEDBYSHADOWSKY,
 };
 
 const u16 gProtectLikeUsedStringIds[] =
@@ -2806,6 +2827,11 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
         else
             StringCopy(gBattleTextBuff3, GetMoveName(gBattleMsgDataPtr->currentMove));
         stringPtr = sText_AttackerUsedX;
+        // Une attaque obscure reste un mystère tant que son lanceur n'est pas détecté
+        if (IsShadowMove(gBattleMsgDataPtr->currentMove)
+         && IsBattlerShadow(gBattlerAttacker)
+         && !IsBattlerShadowRevealed(gBattlerAttacker))
+            stringPtr = sText_AttackerUsedStrangeMove;
         break;
     case STRINGID_BATTLEEND: // battle end
         if (gBattleTextBuff1[0] & B_OUTCOME_LINK_BATTLE_RAN)

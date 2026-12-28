@@ -29,6 +29,7 @@
 #include "pokemon.h"
 #include "safari_zone.h"
 #include "script.h"
+#include "shadow.h"
 #include "secret_base.h"
 #include "sound.h"
 #include "start_menu.h"
@@ -753,6 +754,7 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
 
     IncrementRematchStepCounter();
     UpdateFriendshipStepCounter();
+    UpdateShadowHeartStepCounter();
     UpdateFarawayIslandStepCounter();
     UpdateFollowerStepCounter();
 

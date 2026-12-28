@@ -20,6 +20,7 @@
 #include "util.h"
 #include "battle_scripts.h"
 #include "random.h"
+#include "shadow.h"
 #include "text.h"
 #include "safari_zone.h"
 #include "sound.h"
@@ -265,6 +266,17 @@ static const struct BattleWeatherInfo sBattleWeatherInfo[BATTLE_WEATHER_COUNT] =
         .endMessage = B_MSG_WEATHER_END_STRONG_WINDS,
         .continuesMessage = B_MSG_WEATHER_TURN_STRONG_WINDS,
         .animation = B_ANIM_STRONG_WINDS,
+    },
+
+    [BATTLE_WEATHER_SHADOW] =
+    {
+        .flag = B_WEATHER_SHADOW,
+        .rock = HOLD_EFFECT_NONE,
+        .abilityStartMessage = B_MSG_STARTED_SAND_STREAM, // Aucun talent ne lance Ciel Noir
+        .moveStartMessage = B_MSG_STARTED_SHADOW_SKY,
+        .endMessage = B_MSG_WEATHER_END_SHADOW_SKY,
+        .continuesMessage = B_MSG_WEATHER_TURN_SHADOW_SKY,
+        .animation = B_ANIM_SANDSTORM_CONTINUES,
     },
 };
 
@@ -1345,6 +1357,12 @@ u32 TrySetCantSelectMoveBattleScript(enum BattlerId battler)
     // Z-Moves bypass the effects of disruption moves like Encore, Taunt, Disable
     bool32 zMoveBypassCheck = (!IsGimmickChosenForAction(battler, GIMMICK_Z_MOVE) && GetActiveGimmick(battler) != GIMMICK_Z_MOVE);
 
+    if (IsBattlerMoveLocked(battler, moveId))
+    {
+        gSelectionBattleScripts[battler] = BattleScript_SelectingLockedShadowMove;
+        return 1;
+    }
+
     if (GetConfig(B_ENCORE_TARGET) >= GEN_5
      && dynamaxBypassCheck && zMoveBypassCheck && gBattleMons[battler].volatiles.encoredMove != move && gBattleMons[battler].volatiles.encoredMove != MOVE_NONE)
     {
@@ -1624,6 +1642,9 @@ u32 CheckMoveLimitations(enum BattlerId battler, u8 unusableMoves, u16 check)
             unusableMoves |= 1u << i;
         // Placeholder
         else if (check & MOVE_LIMITATION_PLACEHOLDER && moveEffect == EFFECT_PLACEHOLDER)
+            unusableMoves |= 1u << i;
+        // Pokémon obscur : attaque verrouillée
+        else if (IsBattlerMoveLocked(battler, i))
             unusableMoves |= 1u << i;
         // Disable
         else if (check & MOVE_LIMITATION_DISABLED && move == gBattleMons[battler].volatiles.disabledMove)
@@ -7550,6 +7571,8 @@ static uq4_12_t GetWeatherDamageModifier(struct DamageContext *ctx)
     u32 attackerWeather = GetAttackerWeather(ctx->holdEffects[ctx->battlerAtk], ctx->abilities[ctx->battlerAtk], ctx->weather);
     if ((attackerWeather | ctx->weather) == B_WEATHER_NONE)
         return UQ_4_12(1.0);// This early exit helps limit AI thinking time
+    if (ctx->moveType == TYPE_SHADOW)
+        return (ctx->weather & B_WEATHER_SHADOW) ? UQ_4_12(1.5) : UQ_4_12(1.0);
     if (GetMoveEffect(ctx->move) == EFFECT_HYDRO_STEAM && (attackerWeather & B_WEATHER_SUN))
         return UQ_4_12(1.5);
     if (ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_UTILITY_UMBRELLA)
@@ -8540,7 +8563,13 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
 {
     uq4_12_t modifier = UQ_4_12(1.0);
 
-    if (ctx->move != MOVE_STRUGGLE && ctx->moveType != TYPE_MYSTERY)
+    // Attaques Obscures : super efficaces sur les Pokémon normaux, peu efficaces sur les Obscurs
+    if (ctx->moveType == TYPE_SHADOW)
+    {
+        if (!IsBattleMoveStatus(ctx->move))
+            modifier = IsBattlerShadow(ctx->battlerDef) ? UQ_4_12(0.5) : UQ_4_12(2.0);
+    }
+    else if (ctx->move != MOVE_STRUGGLE && ctx->moveType != TYPE_MYSTERY)
     {
         modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
         if (GetMoveEffect(ctx->move) == EFFECT_TWO_TYPED_MOVE && !ctx->isAnticipation)
@@ -11427,4 +11456,81 @@ void SetValuesOnFaint(enum BattlerId battler)
         gBattleResults.lastOpponentSpecies = GetMonData(GetBattlerMon(battler), MON_DATA_SPECIES);
         gSideTimers[B_SIDE_OPPONENT].retaliateTimer = 2;
     }
+}
+
+bool32 IsBattlerShadow(enum BattlerId battler)
+{
+    struct PartyState *partyState = GetBattlerPartyState(battler);
+
+    if (!partyState->shadowChecked)
+    {
+        partyState->isShadow = IsMonShadow(GetBattlerMon(battler));
+        partyState->shadowChecked = TRUE;
+    }
+    return partyState->isShadow;
+}
+
+// Le joueur sait-il que ce Pokémon est obscur ? Les siens, toujours.
+bool32 IsBattlerShadowRevealed(enum BattlerId battler)
+{
+    if (!IsBattlerShadow(battler))
+        return FALSE;
+    return GetBattlerTrainer(battler) == B_TRAINER_PLAYER
+        || TryDetectShadowMon(GetBattlerMon(battler));
+}
+
+// Pokémon obscur d'un Dresseur que le Snatcheur permet de capturer, sinon MAX_BATTLERS_COUNT.
+enum BattlerId GetSnagTargetBattler(void)
+{
+    static const u8 sPositions[] = {B_POSITION_OPPONENT_LEFT, B_POSITION_OPPONENT_RIGHT};
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+     || (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER
+                           | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL))
+     || !CheckBagHasItem(ITEM_SNAG_MACHINE, 1))
+        return MAX_BATTLERS_COUNT;
+
+    for (u32 i = 0; i < ARRAY_COUNT(sPositions); i++)
+    {
+        enum BattlerId battler = GetBattlerAtPosition(sPositions[i]);
+
+        if (battler < gBattlersCount && IsBattlerAlive(battler) && IsBattlerShadowRevealed(battler))
+            return battler;
+    }
+    return MAX_BATTLERS_COUNT;
+}
+
+bool32 IsBattlerInReverseMode(enum BattlerId battler)
+{
+    return IsBattlerShadow(battler) && GetMonData(GetBattlerMon(battler), MON_DATA_REVERSE_MODE);
+}
+
+void SetBattlerReverseMode(enum BattlerId battler, bool32 active)
+{
+    u32 value = active;
+    SetMonData(GetBattlerMon(battler), MON_DATA_REVERSE_MODE, &value);
+}
+
+void HandleAction_CallShadow(void)
+{
+    gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
+    gBattle_BG0_X = 0;
+    gBattle_BG0_Y = 0;
+
+    if (!IsBattlerAlive(gBattlerAttacker) || !IsBattlerInReverseMode(gBattlerAttacker))
+    {
+        gCurrentActionFuncId = B_ACTION_FINISHED;
+        return;
+    }
+    gBattlescriptCurrInstr = BattleScript_CallShadowMon;
+    gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
+}
+
+// Attaques normales d'un Pokémon obscur du joueur, pas encore débloquées par sa jauge
+bool32 IsBattlerMoveLocked(enum BattlerId battler, u32 moveSlot)
+{
+    return IsOnPlayerSide(battler)
+        && !gBattleMons[battler].volatiles.transformed
+        && IsBattlerShadow(battler)
+        && IsMonMoveSlotLocked(GetBattlerMon(battler), moveSlot);
 }

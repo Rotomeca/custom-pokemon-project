@@ -12,6 +12,7 @@
 #include "gpu_regs.h"
 #include "item.h"
 #include "move_relearner.h"
+#include "shadow.h"
 #include "list_menu.h"
 #include "malloc.h"
 #include "menu.h"
@@ -976,7 +977,7 @@ void Special_HasMoveToRelearn(void)
 
 bool32 CanBoxMonRelearnAnyMove(struct BoxPokemon *boxMon)
 {
-    if (GetBoxMonData(boxMon, MON_DATA_IS_EGG))
+    if (GetBoxMonData(boxMon, MON_DATA_IS_EGG) || IsBoxMonShadow(boxMon))
         return FALSE;
     for (u32 i = MOVE_RELEARNER_LEVEL_UP_MOVES; i < MOVE_RELEARNER_COUNT; i++)
     {
@@ -992,7 +993,7 @@ bool32 CanBoxMonRelearnMoves(struct BoxPokemon *boxMon, enum MoveRelearnerStates
 {
     if (!sRelearnTypes[state].isActive())
         return FALSE;
-    if (GetBoxMonData(boxMon, MON_DATA_IS_EGG))
+    if (GetBoxMonData(boxMon, MON_DATA_IS_EGG) || IsBoxMonShadow(boxMon))
         return FALSE;
     return sRelearnTypes[state].hasMoveToRelearn(boxMon);
 }

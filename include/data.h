@@ -83,6 +83,7 @@ struct TrainerMon
     u8 padding1:1;
     u8 dynamaxLevel:4;
     u8 padding2:4;
+    u8 shadowId; // 0 : Pokémon normal
     u32 tags;
 };
 

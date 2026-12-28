@@ -1134,7 +1134,9 @@ void ItemUseOutOfBattle_EvolutionStone(u8 taskId)
 
 static u32 GetBallThrowableState(void)
 {
-    if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
+    // Le Snatcheur vise l'Obscur tout seul, même à deux contre deux
+    if (GetSnagTargetBattler() == MAX_BATTLERS_COUNT
+     && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT))
      && IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)))
         return BALL_THROW_UNABLE_TWO_MONS;
     else if (IsPlayerPartyAndPokemonStorageFull() == TRUE)
@@ -1243,6 +1245,8 @@ static bool32 SelectedMonHasVolatile(enum Item itemId)
 }
 
 // Returns whether an item can be used in battle and sets the fail text.
+static const u8 sText_ReverseModeNoItem[] = _("Impossible! Ce Pokémon est\nen mode Retour.\p");
+
 bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
 {
     u16 battleUsage = GetItemBattleUsage(itemId);
@@ -1250,6 +1254,19 @@ bool32 CannotUseItemsInBattle(enum Item itemId, struct Pokemon *mon)
     const u8* failStr = NULL;
     u32 i, battlerTarget;
     u16 hp = GetMonData(mon, MON_DATA_HP);
+
+    // Aucun objet sur un Pokémon en mode Retour. Depuis le sac (mon == NULL),
+    // les boosts visent le Pokémon actif.
+    bool32 boostsActiveMon = battleUsage == EFFECT_ITEM_INCREASE_STAT
+                          || battleUsage == EFFECT_ITEM_SET_FOCUS_ENERGY
+                          || battleUsage == EFFECT_ITEM_INCREASE_ALL_STATS;
+
+    if ((mon != NULL && GetMonData(mon, MON_DATA_REVERSE_MODE))
+     || (mon == NULL && boostsActiveMon && IsBattlerInReverseMode(gBattlerInMenuId)))
+    {
+        StringExpandPlaceholders(gStringVar4, sText_ReverseModeNoItem);
+        return TRUE;
+    }
 
     if (gPartyMenu.slotId == 0)
         battlerTarget = B_POSITION_PLAYER_LEFT;

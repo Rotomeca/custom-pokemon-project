@@ -212,6 +212,25 @@ BattleScript_SuccessBallThrowEnd::
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
 	finishturn
 
+@ Capture d'un Pokémon obscur chez un Dresseur : le combat continue
+BattleScript_SnagSuccess::
+	incrementgamestat GAME_STAT_POKEMON_CAPTURES
+	printstring STRINGID_SNAGGED
+	waitmessage B_WAIT_TIME_LONG
+	trysetcaughtmondexflags BattleScript_SnagGive
+	printstring STRINGID_PKMNDATAADDEDTODEX
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_SnagGive:
+	setbyte gBattleCommunication, 0
+	givecaughtmon BattleScript_SnagRemove
+	printfromtable gCaughtMonStringIds
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_SnagRemove:
+	cleareffectsonfaint BS_TARGET
+	waitstate
+	callnative BS_SnagRemoveTarget
+	finishaction
+
 BattleScript_WallyBallThrow::
 	printstring STRINGID_GOTCHAPKMNCAUGHTWALLY
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT

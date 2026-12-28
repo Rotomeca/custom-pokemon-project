@@ -553,6 +553,15 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
                 score += WEAK_EFFECT;
         }
         break;
+    case BATTLE_WEATHER_SHADOW:
+        // Ne blesse que les Pokémon qui ne sont pas obscurs
+        if (!IsWeatherActive(B_WEATHER_SHADOW | B_WEATHER_PRIMAL_ANY) && !IsBattlerShadow(battlerDef))
+        {
+            score += WEAK_EFFECT;
+            if (IsBattlerShadow(battlerAtk))
+                score += WEAK_EFFECT;
+        }
+        break;
     case BATTLE_WEATHER_SANDSTORM:
         if (ShouldSetWeather(battlerAtk, B_WEATHER_SANDSTORM))
         {

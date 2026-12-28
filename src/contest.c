@@ -5,6 +5,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "contest.h"
+#include "shadow.h"
 #include "contest_link.h"
 #include "data.h"
 #include "decompress.h"
@@ -3014,6 +3015,9 @@ u8 GetContestEntryEligibility(struct Pokemon *pkmn)
         return CANT_ENTER_CONTEST_EGG;
     if (GetMonData(pkmn, MON_DATA_HP) == 0)
         return CANT_ENTER_CONTEST_FAINTED;
+
+    if (IsMonShadow(pkmn))
+        return CANT_ENTER_CONTEST;
 
     ribbon = GetMonData(pkmn, MON_DATA_COOL_RIBBON + gSpecialVar_ContestCategory);
 

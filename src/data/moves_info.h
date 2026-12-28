@@ -17123,6 +17123,468 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_DragonDance,
     },
 
+    [MOVE_CHARGE_NOIRE] =
+    {
+        .name = COMPOUND_STRING("Charge Noire"),
+        .description = COMPOUND_STRING(
+            "Le lanceur charge la cible avec\n"
+            "une aura obscure."),
+        .effect = EFFECT_HIT,
+        .power = 55,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_TakeDown,
+    },
+
+    [MOVE_ASSAUT_NOIR] =
+    {
+        .name = COMPOUND_STRING("Assaut Noir"),
+        .description = COMPOUND_STRING(
+            "Un assaut rapide porté par une\n"
+            "aura obscure."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_QuickAttack,
+    },
+
+    [MOVE_BELIER_NOIR] =
+    {
+        .name = COMPOUND_STRING("Bélier Noir"),
+        .description = COMPOUND_STRING(
+            "Un violent coup de bélier chargé\n"
+            "d'une aura obscure."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_DoubleEdge,
+    },
+
+    [MOVE_RETOUR_NOIR] =
+    {
+        .name = COMPOUND_STRING("Retour Noir"),
+        .description = COMPOUND_STRING(
+            "Une charge extrême. Le lanceur\n"
+            "perd la moitié de ses PV."),
+        .effect = EFFECT_SHADOW_END,
+        .power = 120,
+        .type = TYPE_SHADOW,
+        .accuracy = 60,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .makesContact = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_GigaImpact,
+    },
+
+    [MOVE_AERO_NOIR] =
+    {
+        .name = COMPOUND_STRING("Aéro Noir"),
+        .description = COMPOUND_STRING(
+            "Une bourrasque obscure. Taux de\n"
+            "critique élevé."),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .criticalHitStage = 1,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Aeroblast,
+    },
+
+    [MOVE_ARDEUR_NOIRE] =
+    {
+        .name = COMPOUND_STRING("Ardeur Noire"),
+        .description = COMPOUND_STRING(
+            "Des flammes obscures qui peuvent\n"
+            "brûler la cible."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_BURN,
+            .chance = 10,
+        }),
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Flamethrower,
+    },
+
+    [MOVE_ECLAIR_NOIR] =
+    {
+        .name = COMPOUND_STRING("Éclair Noir"),
+        .description = COMPOUND_STRING(
+            "Un éclair obscur qui peut\n"
+            "paralyser la cible."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PARALYSIS,
+            .chance = 10,
+        }),
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Thunderbolt,
+    },
+
+    [MOVE_FROID_NOIR] =
+    {
+        .name = COMPOUND_STRING("Froid Noir"),
+        .description = COMPOUND_STRING(
+            "Un froid obscur qui peut geler\n"
+            "la cible."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FREEZE_OR_FROSTBITE,
+            .chance = 10,
+        }),
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_IceBeam,
+    },
+
+    [MOVE_ONDE_NOIRE] =
+    {
+        .name = COMPOUND_STRING("Onde Noire"),
+        .description = COMPOUND_STRING(
+            "Une onde obscure frappe les\n"
+            "deux ennemis."),
+        .effect = EFFECT_HIT,
+        .power = 50,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Psywave,
+    },
+
+    [MOVE_RAGE_NOIRE] =
+    {
+        .name = COMPOUND_STRING("Rage Noire"),
+        .description = COMPOUND_STRING(
+            "Une rage obscure frappe les\n"
+            "deux ennemis."),
+        .effect = EFFECT_HIT,
+        .power = 70,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_DarkPulse,
+    },
+
+    [MOVE_TYPHON_NOIR] =
+    {
+        .name = COMPOUND_STRING("Typhon Noir"),
+        .description = COMPOUND_STRING(
+            "Un typhon obscur frappe les\n"
+            "deux ennemis."),
+        .effect = EFFECT_HIT,
+        .power = 95,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Hurricane,
+    },
+
+    [MOVE_BLOCAGE_NOIR] =
+    {
+        .name = COMPOUND_STRING("Blocage Noir"),
+        .description = COMPOUND_STRING(
+            "Une aura qui empêche les ennemis\n"
+            "de fuir ou d'être remplacés."),
+        .effect = EFFECT_MEAN_LOOK,
+        .power = 0,
+        .type = TYPE_SHADOW,
+        .accuracy = 80,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_MeanLook,
+    },
+
+    [MOVE_BRUME_NOIRE] =
+    {
+        .name = COMPOUND_STRING("Brume Noire"),
+        .description = COMPOUND_STRING(
+            "Une brume obscure qui réduit\n"
+            "beaucoup l'Esquive ennemie."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
+            .evasion = 2,
+        }),
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_SweetScent,
+    },
+
+    [MOVE_SOUFFLE_NOIR] =
+    {
+        .name = COMPOUND_STRING("Souffle Noir"),
+        .description = COMPOUND_STRING(
+            "Un souffle obscur qui réduit\n"
+            "beaucoup la Défense ennemie."),
+        .effect = EFFECT_STAT_CHANGE,
+        .power = 0,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_MINUS,
+            .defense = 2,
+        }),
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Screech,
+    },
+
+    [MOVE_FOLIE_NOIRE] =
+    {
+        .name = COMPOUND_STRING("Folie Noire"),
+        .description = COMPOUND_STRING(
+            "Un cri obscur qui rend les\n"
+            "ennemis confus."),
+        .effect = EFFECT_CONFUSE,
+        .power = 0,
+        .type = TYPE_SHADOW,
+        .accuracy = 60,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .soundMove = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Supersonic,
+    },
+
+    [MOVE_PERCEE_NOIRE] =
+    {
+        .name = COMPOUND_STRING("Percée Noire"),
+        .description = COMPOUND_STRING(
+            "Brise les écrans et protections\n"
+            "du camp ennemi."),
+        .effect = EFFECT_SHADOW_SHED,
+        .power = 0,
+        .type = TYPE_SHADOW,
+        .accuracy = 0,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_OPPONENTS_FIELD,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_BrickBreak,
+    },
+
+    [MOVE_CHUTE_NOIRE] =
+    {
+        .name = COMPOUND_STRING("Chute Noire"),
+        .description = COMPOUND_STRING(
+            "Divise par deux les PV de tous.\n"
+            "Le lanceur doit se reposer."),
+        .effect = EFFECT_SHADOW_HALF,
+        .power = 0,
+        .type = TYPE_SHADOW,
+        .accuracy = 0,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_FIELD,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_PainSplit,
+    },
+
+    [MOVE_CIEL_NOIR] =
+    {
+        .name = COMPOUND_STRING("Ciel Noir"),
+        .description = COMPOUND_STRING(
+            "Pendant 5 tours, les ténèbres\n"
+            "blessent les non-Obscurs."),
+        .effect = EFFECT_WEATHER,
+        .power = 0,
+        .type = TYPE_SHADOW,
+        .accuracy = 0,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_FIELD,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .ignoresProtect = TRUE,
+        .argument = { .weatherType = BATTLE_WEATHER_SHADOW },
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Sandstorm,
+    },
+
     [MOVE_FLYING_PRESS] =
     {
         .name = COMPOUND_STRING(

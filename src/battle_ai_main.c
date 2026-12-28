@@ -1987,6 +1987,10 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             if (weather & (B_WEATHER_SANDSTORM | B_WEATHER_PRIMAL_ANY))
                 ADJUST_SCORE(-8);
             break;
+        case BATTLE_WEATHER_SHADOW:
+            if (weather & (B_WEATHER_SHADOW | B_WEATHER_PRIMAL_ANY))
+                ADJUST_SCORE(-8);
+            break;
         case BATTLE_WEATHER_HAIL:
         case BATTLE_WEATHER_SNOW:
             if (weather & (B_WEATHER_ICY_ANY | B_WEATHER_PRIMAL_ANY))
@@ -2413,6 +2417,15 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 break; // Don't use Defog if partner is going to set up hazards
             }
         }
+        break;
+    case EFFECT_SHADOW_SHED:
+        if (!(gSideStatuses[GetBattlerSide(battlerDef)] & (SIDE_STATUS_SCREEN_ANY | SIDE_STATUS_SAFEGUARD)))
+            ADJUST_SCORE(-8);
+        break;
+    case EFFECT_SHADOW_HALF:
+        // Inutile si le lanceur a plus à perdre que la cible
+        if (aiData->hpPercents[battlerAtk] >= aiData->hpPercents[battlerDef])
+            ADJUST_SCORE(-20);
         break;
     case EFFECT_DEFOG:
         if (gSideStatuses[GetBattlerSide(battlerDef)] & (SIDE_STATUS_SCREEN_ANY | SIDE_STATUS_SAFEGUARD | SIDE_STATUS_MIST)

@@ -69,6 +69,7 @@
 #include "constants/trainers.h"
 #include "test/battle.h"
 #include "battle_util.h"
+#include "shadow.h"
 #include "constants/pokemon.h"
 #include "config/battle.h"
 #include "data/battle_move_effects.h"
@@ -4071,6 +4072,15 @@ static void Cmd_getexp(void)
                             gBattleStruct->battlerExpReward = gExperienceTables[growthRate][levelCap] - currentExp;
                     }
 
+                    if (IsMonShadow(&gParties[B_TRAINER_PLAYER][*expMonId]))
+                    {
+                        AddMonShadowExp(&gParties[B_TRAINER_PLAYER][*expMonId], gBattleStruct->battlerExpReward);
+                        MonGainEVs(&gParties[B_TRAINER_PLAYER][*expMonId], faintedSpecies);
+                        gBattleStruct->battlerExpReward = 0;
+                        gBattleScripting.getexpState = 5;
+                        break;
+                    }
+
                     if (IsTradedMon(&gParties[B_TRAINER_PLAYER][*expMonId]))
                     {
                         i = STRINGID_ABOOSTED;
@@ -6676,6 +6686,8 @@ static void RemoveAllWeather(void)
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WEATHER_END_SNOW;
     else if (gBattleWeather & B_WEATHER_FOG)
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WEATHER_END_FOG;
+    else if (gBattleWeather & B_WEATHER_SHADOW)
+        gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WEATHER_END_SHADOW_SKY;
     else
         gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_WEATHER_END_COUNT;  // failsafe
 
@@ -9653,6 +9665,11 @@ static void Cmd_snatchsetbattlers(void)
 
 u8 GetCatchingBattler(void)
 {
+    enum BattlerId snagTarget = GetSnagTargetBattler();
+
+    if (snagTarget != MAX_BATTLERS_COUNT)
+        return snagTarget;
+
     if (IsBattlerAlive(GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)))
         return GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
     else
@@ -9672,7 +9689,7 @@ static void FinalizeCapture(void)
     BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_3_SHAKES_SUCCESS);
     MarkBattlerForControllerExec(gBattlerAttacker);
     TryBattleFormChange(gBattlerTarget, FORM_CHANGE_END_BATTLE, GetBattlerAbility(gBattlerTarget));
-    gBattlescriptCurrInstr = BattleScript_SuccessBallThrow;
+    gBattlescriptCurrInstr = (gBattleTypeFlags & BATTLE_TYPE_TRAINER) ? BattleScript_SnagSuccess : BattleScript_SuccessBallThrow;
     struct Pokemon *caughtMon = GetBattlerMon(gBattlerTarget);
     SetMonData(caughtMon, MON_DATA_POKEBALL, &ballId);
 
@@ -10038,7 +10055,7 @@ static void Cmd_handleballthrow(void)
         MarkBattlerForControllerExec(gBattlerAttacker);
         gBattlescriptCurrInstr = BattleScript_GhostBallDodge;
     }
-    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+    else if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && GetSnagTargetBattler() == MAX_BATTLERS_COUNT)
     {
         BtlController_EmitBallThrowAnim(gBattlerAttacker, B_COMM_TO_CONTROLLER, BALL_TRAINER_BLOCK);
         MarkBattlerForControllerExec(gBattlerAttacker);
@@ -10127,7 +10144,8 @@ static void Cmd_givecaughtmon(void)
     switch (state)
     {
     case GIVECAUGHTMON_CHECK_PARTY_SIZE:
-        if (CalculatePlayerPartyCount() == PARTY_SIZE && B_CATCH_SWAP_INTO_PARTY >= GEN_7)
+        if (CalculatePlayerPartyCount() == PARTY_SIZE && B_CATCH_SWAP_INTO_PARTY >= GEN_7
+         && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
         {
             PrepareStringBattle(STRINGID_SENDCAUGHTMONPARTYORBOX, gBattlerAttacker);
             gBattleCommunication[MSG_DISPLAY] = 1;
@@ -13995,5 +14013,92 @@ void BS_RestoreStatChangeQueue(void)
     );
     gSpecialStatuses[gBattlerAttacker].statStageAmount = gSpecialStatuses[gBattlerAttacker].statStageAmount2;
     ClearOtherStatChangeValues(gBattlerAttacker);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Percée Noire : brise les écrans et protections du camp adverse
+void BS_ShadowShed(void)
+{
+    NATIVE_ARGS(const u8 *failInstr);
+    enum BattlerId foe = GetBattlerLeftFoe(gBattlerAttacker);
+    u32 side = GetBattlerSide(foe);
+    bool32 removed = (gSideStatuses[side] & (SIDE_STATUS_SCREEN_ANY | SIDE_STATUS_SAFEGUARD)) != 0;
+
+    gSideStatuses[side] &= ~(SIDE_STATUS_SCREEN_ANY | SIDE_STATUS_SAFEGUARD);
+    gSideTimers[side].reflectTimer = 0;
+    gSideTimers[side].lightscreenTimer = 0;
+    gSideTimers[side].auroraVeilTimer = 0;
+    gSideTimers[side].safeguardTimer = 0;
+
+    for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+    {
+        if (GetBattlerSide(battler) == side && gProtectStructs[battler].protected != PROTECT_NONE)
+        {
+            gProtectStructs[battler].protected = PROTECT_NONE;
+            removed = TRUE;
+        }
+    }
+
+    gBattlescriptCurrInstr = removed ? cmd->nextInstr : cmd->failInstr;
+}
+
+// Chute Noire : divise par deux les PV actuels de tous, puis le lanceur se repose
+void BS_ShadowHalfStart(void)
+{
+    NATIVE_ARGS();
+
+    gBattleCommunication[0] = 0;
+    gBattleMons[gBattlerAttacker].volatiles.rechargeTimer = 2;
+    gLockedMoves[gBattlerAttacker] = gCurrentMove;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+void BS_ShadowHalfNext(void)
+{
+    NATIVE_ARGS(const u8 *doneInstr);
+
+    while (gBattleCommunication[0] < gBattlersCount)
+    {
+        enum BattlerId battler = gBattleCommunication[0]++;
+        u32 hp = gBattleMons[battler].hp;
+
+        if (!IsBattlerAlive(battler) || hp <= 1)
+            continue;
+
+        gBattlerTarget = battler;
+        SetPassiveDamageAmount(battler, hp - hp / 2);
+        gBattlescriptCurrInstr = cmd->nextInstr;
+        return;
+    }
+    gBattlescriptCurrInstr = cmd->doneInstr;
+}
+
+// Le Pokémon vient d'être capturé chez un Dresseur : il quitte le combat comme un K.O.,
+// sans donner d'EXP.
+void BS_SnagRemoveTarget(void)
+{
+    NATIVE_ARGS();
+    enum BattlerId battler = gBattlerTarget;
+    struct Pokemon *mon = GetBattlerMon(battler);
+
+    SetShadowSnagged(GetMonData(mon, MON_DATA_SHADOW_ID));
+    gBattleStruct->givenExpMons[GetBattlerTrainer(battler) & BIT_FLANK] |= 1u << gBattlerPartyIndexes[battler];
+    ZeroMonData(mon);
+    gBattleMons[battler].hp = 0;
+    gHitMarker |= HITMARKER_FAINTED(battler);
+    gBattlerFainted = battler;
+    // Le sprite du Pokémon a déjà disparu dans la Ball
+    HideBattlerShadowSprite(battler);
+    SetHealthboxSpriteInvisible(gHealthboxSpriteIds[battler]);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Appel : le Pokémon sort du mode Retour et sa jauge de conscience baisse
+void BS_CalmShadowMon(void)
+{
+    NATIVE_ARGS();
+
+    SetBattlerReverseMode(gBattlerAttacker, FALSE);
+    ReduceMonHeartGauge(GetBattlerMon(gBattlerAttacker), SHADOW_GAUGE_LOSS_CALL);
     gBattlescriptCurrInstr = cmd->nextInstr;
 }

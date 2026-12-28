@@ -667,6 +667,13 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
         CpuCopy32(&gPlttBufferFaded[paletteOffset], &gPlttBufferUnfaded[paletteOffset], PLTT_SIZEOF(16));
     }
 
+    // teinte des Pokémon obscurs
+    if (IsBattlerShadowRevealed(battler))
+    {
+        BlendPalette(paletteOffset, 16, SHADOW_TINT_COEFF, SHADOW_TINT_COLOR);
+        CpuCopy32(gPlttBufferFaded + paletteOffset, gPlttBufferUnfaded + paletteOffset, PLTT_SIZEOF(16));
+    }
+
     // dynamax tint
     if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
     {

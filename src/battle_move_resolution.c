@@ -4,6 +4,7 @@
 #include "battle_hold_effects.h"
 #include "battle_ai_record.h"
 #include "battle_util.h"
+#include "shadow.h"
 #include "battle_move_resolution.h"
 #include "battle_script_commands.h"
 #include "battle_stat_change.h"
@@ -188,6 +189,22 @@ static enum CancelerResult CancelerAsleepOrFrozen(struct BattleCalcValues *cv)
     return result;
 }
 
+// Mode Retour : les attaques normales peuvent être refusées
+static enum CancelerResult CancelerReverseMode(struct BattleCalcValues *cv)
+{
+    if (!gBattleMons[cv->battlerAtk].volatiles.multipleTurns
+     && !IsShadowMove(cv->move)
+     && cv->move != MOVE_STRUGGLE
+     && IsBattlerInReverseMode(cv->battlerAtk)
+     && RandomPercentage(RNG_SHADOW_DISOBEY, SHADOW_REVERSE_DISOBEY_CHANCE))
+    {
+        gBattlescriptCurrInstr = BattleScript_ReverseModeDisobey;
+        gBattleStruct->moveResultFlags[cv->battlerDef] |= MOVE_RESULT_MISSED;
+        return CANCELER_RESULT_FAILURE;
+    }
+    return CANCELER_RESULT_SUCCESS;
+}
+
 static enum CancelerResult CancelerObedience(struct BattleCalcValues *cv)
 {
     if (!gBattleMons[cv->battlerAtk].volatiles.multipleTurns)
@@ -245,6 +262,7 @@ static enum CancelerResult CancelerPowerPoints(struct BattleCalcValues *cv)
 {
     if (gBattleMons[cv->battlerAtk].pp[gCurrMovePos] == 0
      && cv->move != MOVE_STRUGGLE
+     && !IsShadowMove(cv->move)
      && !gSpecialStatuses[cv->battlerAtk].dancerUsedMove
      && !gBattleMons[cv->battlerAtk].volatiles.multipleTurns)
     {
@@ -982,6 +1000,13 @@ static enum CancelerResult CancelerPPDeduction(struct BattleCalcValues *cv)
      || gBattleMons[cv->battlerAtk].volatiles.bideTurns
      || cv->move == MOVE_STRUGGLE)
         return CANCELER_RESULT_SUCCESS;
+
+    // Pas de PP à retirer, mais l'attaque peut déclencher le mode Retour en fin de tour
+    if (IsShadowMove(cv->move))
+    {
+        gBattleMons[cv->battlerAtk].volatiles.usedShadowMove = TRUE;
+        return CANCELER_RESULT_SUCCESS;
+    }
 
     s32 ppToDeduct = 1;
     enum MoveTarget moveTarget = GetBattlerMoveTargetType(cv->battlerAtk, cv->move);
@@ -2444,6 +2469,7 @@ static enum CancelerResult (*const sMoveSuccessOrderCancelers[])(struct BattleCa
     [CANCELER_ASLEEP_OR_FROZEN] = CancelerAsleepOrFrozen,
     [CANCELER_OBEDIENCE] = CancelerObedience,
     [CANCELER_POWER_POINTS] = CancelerPowerPoints,
+    [CANCELER_REVERSE_MODE] = CancelerReverseMode,
     [CANCELER_TRUANT] = CancelerTruant,
     [CANCELER_FOCUS_GEN5] = CancelerFocusGen5,
     [CANCELER_FLINCH] = CancelerFlinch,
@@ -3449,6 +3475,16 @@ static enum MoveEndResult MoveEndMoveBlockRecoil(struct BattleCalcValues *cv)
             }
             SetPassiveDamageAmount(cv->battlerAtk, recoil);
             BattleScriptCall(BattleScript_RecoilIfMiss);
+            result = MOVEEND_RESULT_RUN_SCRIPT;
+        }
+        break;
+    // Retour Noir : Tête de Roc n'empêche pas le recul
+    case EFFECT_SHADOW_END:
+        if (IsBattlerTurnDamaged(cv->battlerDef, INCLUDING_SUBSTITUTES) && IsBattlerAlive(cv->battlerAtk)
+         && !IsAbilityAndRecord(cv->battlerAtk, cv->abilities[cv->battlerAtk], ABILITY_MAGIC_GUARD))
+        {
+            SetPassiveDamageAmount(cv->battlerAtk, max(1, gBattleMons[cv->battlerAtk].hp / 2));
+            BattleScriptCall(BattleScript_MoveEffectRecoil);
             result = MOVEEND_RESULT_RUN_SCRIPT;
         }
         break;

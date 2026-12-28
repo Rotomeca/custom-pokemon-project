@@ -2657,6 +2657,18 @@ void Shadow_(u32 sourceLine, bool32 isShadow)
     SetMonData(DATA.currentMon, MON_DATA_IS_SHADOW, &isShadow);
 }
 
+void ReverseMode_(u32 sourceLine, bool32 active)
+{
+    INVALID_IF(!DATA.currentMon, "ReverseMode outside of PLAYER/OPPONENT");
+    SetMonData(DATA.currentMon, MON_DATA_REVERSE_MODE, &active);
+}
+
+void HeartGauge_(u32 sourceLine, u32 gauge)
+{
+    INVALID_IF(!DATA.currentMon, "HeartGauge outside of PLAYER/OPPONENT");
+    SetMonData(DATA.currentMon, MON_DATA_HEART_GAUGE, &gauge);
+}
+
 void Shiny_(u32 sourceLine, bool32 isShiny)
 {
     INVALID_IF(!DATA.currentMon, "Shiny outside of PLAYER/OPPONENT");

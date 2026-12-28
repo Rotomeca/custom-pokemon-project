@@ -37,6 +37,7 @@
 #include "pokedex.h"
 #include "pokeblock.h"
 #include "pokemon.h"
+#include "shadow.h"
 #include "pokemon_animation.h"
 #include "pokemon_icon.h"
 #include "pokemon_summary_screen.h"
@@ -1390,7 +1391,7 @@ void CalculateMonStats(struct Pokemon *mon)
     {
         hyperTrained[i] = GetMonData(mon, MON_DATA_HYPER_TRAINED_HP + i);
         iv[i] = GetMonData(mon, MON_DATA_HP_IV + i);
-        ev[i] = GetMonData(mon, MON_DATA_HP_EV + i);
+        ev[i] = GetMonData(mon, MON_DATA_IS_SHADOW) ? 0 : GetMonData(mon, MON_DATA_HP_EV + i);
 
         if (hyperTrained[i])
         {
@@ -2191,22 +2192,22 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
             retVal = GetSubstruct2(boxMon)->spDefenseEV;
             break;
         case MON_DATA_COOL:
-            retVal = GetSubstruct2(boxMon)->cool;
+            retVal = GetSubstruct3(boxMon)->isShadow ? 0 : GetSubstruct2(boxMon)->cool;
             break;
         case MON_DATA_BEAUTY:
-            retVal = GetSubstruct2(boxMon)->beauty;
+            retVal = GetSubstruct3(boxMon)->isShadow ? 0 : GetSubstruct2(boxMon)->beauty;
             break;
         case MON_DATA_CUTE:
-            retVal = GetSubstruct2(boxMon)->cute;
+            retVal = GetSubstruct3(boxMon)->isShadow ? 0 : GetSubstruct2(boxMon)->cute;
             break;
         case MON_DATA_SMART:
-            retVal = GetSubstruct2(boxMon)->smart;
+            retVal = GetSubstruct3(boxMon)->isShadow ? 0 : GetSubstruct2(boxMon)->smart;
             break;
         case MON_DATA_TOUGH:
-            retVal = GetSubstruct2(boxMon)->tough;
+            retVal = GetSubstruct3(boxMon)->isShadow ? 0 : GetSubstruct2(boxMon)->tough;
             break;
         case MON_DATA_SHEEN:
-            retVal = GetSubstruct2(boxMon)->sheen;
+            retVal = GetSubstruct3(boxMon)->isShadow ? MAX_SHEEN : GetSubstruct2(boxMon)->sheen;
             break;
         case MON_DATA_POKERUS:
             retVal = GetSubstruct3(boxMon)->pokerus;
@@ -2412,6 +2413,24 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
             break;
         case MON_DATA_IS_SHADOW:
             retVal = GetSubstruct3(boxMon)->isShadow;
+            break;
+        // Octets cool/beauty : jauge (15 bits) et mode Retour (bit 15)
+        case MON_DATA_HEART_GAUGE:
+            if (GetSubstruct3(boxMon)->isShadow)
+                retVal = (GetSubstruct2(boxMon)->cool | (GetSubstruct2(boxMon)->beauty << 8)) & 0x7FFF;
+            break;
+        case MON_DATA_REVERSE_MODE:
+            if (GetSubstruct3(boxMon)->isShadow)
+                retVal = GetSubstruct2(boxMon)->beauty >> 7;
+            break;
+        // Octets cute/smart/tough : EXP en réserve
+        case MON_DATA_SHADOW_EXP:
+            if (GetSubstruct3(boxMon)->isShadow)
+                retVal = GetSubstruct2(boxMon)->cute | (GetSubstruct2(boxMon)->smart << 8) | (GetSubstruct2(boxMon)->tough << 16);
+            break;
+        case MON_DATA_SHADOW_ID:
+            if (GetSubstruct3(boxMon)->isShadow)
+                retVal = GetSubstruct2(boxMon)->sheen;
             break;
         case MON_DATA_DYNAMAX_LEVEL:
             retVal = GetSubstruct3(boxMon)->dynamaxLevel;
@@ -2706,22 +2725,28 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             SET8(GetSubstruct2(boxMon)->spDefenseEV);
             break;
         case MON_DATA_COOL:
-            SET8(GetSubstruct2(boxMon)->cool);
+            if (!GetSubstruct3(boxMon)->isShadow)
+                SET8(GetSubstruct2(boxMon)->cool);
             break;
         case MON_DATA_BEAUTY:
-            SET8(GetSubstruct2(boxMon)->beauty);
+            if (!GetSubstruct3(boxMon)->isShadow)
+                SET8(GetSubstruct2(boxMon)->beauty);
             break;
         case MON_DATA_CUTE:
-            SET8(GetSubstruct2(boxMon)->cute);
+            if (!GetSubstruct3(boxMon)->isShadow)
+                SET8(GetSubstruct2(boxMon)->cute);
             break;
         case MON_DATA_SMART:
-            SET8(GetSubstruct2(boxMon)->smart);
+            if (!GetSubstruct3(boxMon)->isShadow)
+                SET8(GetSubstruct2(boxMon)->smart);
             break;
         case MON_DATA_TOUGH:
-            SET8(GetSubstruct2(boxMon)->tough);
+            if (!GetSubstruct3(boxMon)->isShadow)
+                SET8(GetSubstruct2(boxMon)->tough);
             break;
         case MON_DATA_SHEEN:
-            SET8(GetSubstruct2(boxMon)->sheen);
+            if (!GetSubstruct3(boxMon)->isShadow)
+                SET8(GetSubstruct2(boxMon)->sheen);
             break;
         case MON_DATA_POKERUS:
             SET8(GetSubstruct3(boxMon)->pokerus);
@@ -2859,6 +2884,30 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
             break;
         case MON_DATA_IS_SHADOW:
             SET8(GetSubstruct3(boxMon)->isShadow);
+            break;
+        case MON_DATA_HEART_GAUGE:
+            if (GetSubstruct3(boxMon)->isShadow)
+            {
+                u32 value = data[0] | (data[1] << 8);
+                GetSubstruct2(boxMon)->cool = value;
+                GetSubstruct2(boxMon)->beauty = (GetSubstruct2(boxMon)->beauty & 0x80) | ((value >> 8) & 0x7F);
+            }
+            break;
+        case MON_DATA_REVERSE_MODE:
+            if (GetSubstruct3(boxMon)->isShadow)
+                GetSubstruct2(boxMon)->beauty = (GetSubstruct2(boxMon)->beauty & 0x7F) | (data[0] ? 0x80 : 0);
+            break;
+        case MON_DATA_SHADOW_EXP:
+            if (GetSubstruct3(boxMon)->isShadow)
+            {
+                GetSubstruct2(boxMon)->cute = data[0];
+                GetSubstruct2(boxMon)->smart = data[1];
+                GetSubstruct2(boxMon)->tough = data[2];
+            }
+            break;
+        case MON_DATA_SHADOW_ID:
+            if (GetSubstruct3(boxMon)->isShadow)
+                SET8(GetSubstruct2(boxMon)->sheen);
             break;
         case MON_DATA_DYNAMAX_LEVEL:
             SET8(GetSubstruct3(boxMon)->dynamaxLevel);
@@ -3506,6 +3555,13 @@ bool8 PokemonUseItemEffects(struct Pokemon *mon, enum Item item, u8 partyIndex, 
     // Get item effect
     itemEffect = GetItemEffect(item);
     isLevelUpItem = (itemEffect[3] & ITEM3_LEVEL_UP) != 0;
+
+    // Un Pokémon obscur refuse les bonbons et tout ce qui touche aux EV
+    if (IsMonShadow(mon)
+     && (isLevelUpItem
+      || (itemEffect[4] & (ITEM4_EV_HP | ITEM4_EV_ATK))
+      || (itemEffect[5] & (ITEM5_EV_DEF | ITEM5_EV_SPEED | ITEM5_EV_SPDEF | ITEM5_EV_SPATK))))
+        return TRUE;
     levelBefore = GetMonData(mon, MON_DATA_LEVEL, NULL);
 
     // Do item effect
@@ -4446,7 +4502,7 @@ enum Species GetEvolutionTargetSpecies(struct Pokemon *mon, enum EvolutionMode m
     enum HoldEffect holdEffect;
     const struct Evolution *evolutions = GetSpeciesEvolutions(species);
 
-    if (evolutions == NULL)
+    if (evolutions == NULL || IsMonShadow(mon))
         return SPECIES_NONE;
 
     if (heldItem == ITEM_ENIGMA_BERRY_E_READER)
@@ -6560,6 +6616,9 @@ void HealPokemon(struct Pokemon *mon)
 
     data = STATUS1_NONE;
     SetMonData(mon, MON_DATA_STATUS, &data);
+
+    data = FALSE;
+    SetMonData(mon, MON_DATA_REVERSE_MODE, &data); // Sans effet hors Pokémon obscur
 
     MonRestorePP(mon);
 }

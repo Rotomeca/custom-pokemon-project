@@ -289,6 +289,9 @@ enum  BattleMoveEffects
     EFFECT_SCALE_SHOT,
     EFFECT_EXIFEU,
     EFFECT_ESPRIT_DRAGON,
+    EFFECT_SHADOW_END,  // Retour Noir : recul de la moitié des PV actuels
+    EFFECT_SHADOW_SHED, // Percée Noire
+    EFFECT_SHADOW_HALF, // Chute Noire
     NUM_BATTLE_MOVE_EFFECTS,
 };
 

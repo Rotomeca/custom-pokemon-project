@@ -33,6 +33,8 @@
 #include "pokemon_sprite_visualizer.h"
 #include "pokemon_storage_system.h"
 #include "pokemon_summary_screen.h"
+#include "shadow.h"
+#include "util.h"
 #include "pokerus.h"
 #include "region_map.h"
 #include "scanline_effect.h"
@@ -945,23 +947,23 @@ static const union AnimCmd sSpriteAnim_TypeStellar[] = {
     ANIMCMD_END
 };
 static const union AnimCmd sSpriteAnim_CategoryCool[] = {
-    ANIMCMD_FRAME((CONTEST_CATEGORY_COOL + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
+    ANIMCMD_FRAME((CONTEST_CATEGORY_COOL + TYPE_SHADOW) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
 static const union AnimCmd sSpriteAnim_CategoryBeauty[] = {
-    ANIMCMD_FRAME((CONTEST_CATEGORY_BEAUTY + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
+    ANIMCMD_FRAME((CONTEST_CATEGORY_BEAUTY + TYPE_SHADOW) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
 static const union AnimCmd sSpriteAnim_CategoryCute[] = {
-    ANIMCMD_FRAME((CONTEST_CATEGORY_CUTE + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
+    ANIMCMD_FRAME((CONTEST_CATEGORY_CUTE + TYPE_SHADOW) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
 static const union AnimCmd sSpriteAnim_CategorySmart[] = {
-    ANIMCMD_FRAME((CONTEST_CATEGORY_SMART + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
+    ANIMCMD_FRAME((CONTEST_CATEGORY_SMART + TYPE_SHADOW) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
 static const union AnimCmd sSpriteAnim_CategoryTough[] = {
-    ANIMCMD_FRAME((CONTEST_CATEGORY_TOUGH + NUMBER_OF_MON_TYPES) * 8, 0, FALSE, FALSE),
+    ANIMCMD_FRAME((CONTEST_CATEGORY_TOUGH + TYPE_SHADOW) * 8, 0, FALSE, FALSE),
     ANIMCMD_END
 };
 static const union AnimCmd *const sSpriteAnimTable_MoveTypes[NUMBER_OF_MON_TYPES + CONTEST_CATEGORIES_COUNT] = {
@@ -986,6 +988,7 @@ static const union AnimCmd *const sSpriteAnimTable_MoveTypes[NUMBER_OF_MON_TYPES
     [TYPE_DARK] = sSpriteAnim_TypeDark,
     [TYPE_FAIRY] = sSpriteAnim_TypeFairy,
     [TYPE_STELLAR] = sSpriteAnim_TypeStellar,
+    [TYPE_SHADOW] = sSpriteAnim_TypeMystery,
     [NUMBER_OF_MON_TYPES + CONTEST_CATEGORY_COOL] = sSpriteAnim_CategoryCool,
     [NUMBER_OF_MON_TYPES + CONTEST_CATEGORY_BEAUTY] = sSpriteAnim_CategoryBeauty,
     [NUMBER_OF_MON_TYPES + CONTEST_CATEGORY_CUTE] = sSpriteAnim_CategoryCute,
@@ -996,7 +999,7 @@ static const union AnimCmd *const sSpriteAnimTable_MoveTypes[NUMBER_OF_MON_TYPES
 const struct CompressedSpriteSheet gSpriteSheet_MoveTypes =
 {
     .data = gMoveTypes_Gfx,
-    .size = (NUMBER_OF_MON_TYPES + CONTEST_CATEGORIES_COUNT) * 0x100,
+    .size = (TYPE_SHADOW + CONTEST_CATEGORIES_COUNT) * 0x100,
     .tag = TAG_MOVE_TYPES
 };
 const struct SpriteTemplate gSpriteTemplate_MoveTypes =
@@ -3564,6 +3567,34 @@ static void PrintMonAbilityDescription(void)
     PrintLongTextOnWindow(AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ABILITY), gAbilitiesInfo[ability].description, 0, 15, 0, 0);
 }
 
+static bool32 IsSummaryShadowInfoHidden(u32 showPercent)
+{
+    return IsMonShadow(&sMonSummaryScreen->currentMon)
+        && GetMonHeartGaugePercent(&sMonSummaryScreen->currentMon) > showPercent;
+}
+
+// Mémo d'un Pokémon obscur : nature et état de son cœur (5 crans)
+static void BufferShadowTrainerMemo(void)
+{
+    struct PokeSummary *sum = &sMonSummaryScreen->summary;
+    u32 percent = GetMonHeartGaugePercent(&sMonSummaryScreen->currentMon);
+    u8 *ptr;
+
+    ptr = StringCopy(gStringVar4, COMPOUND_STRING("Nature: "));
+    ptr = StringCopy(ptr, IsSummaryShadowInfoHidden(SHADOW_SHOW_NATURE_PERCENT) ? COMPOUND_STRING("???") : gNaturesInfo[sum->nature].name);
+    ptr = StringCopy(ptr, COMPOUND_STRING("\nPokémon OBSCUR\n"));
+    if (percent == 0)
+    {
+        StringCopy(ptr, COMPOUND_STRING("Prêt à être purifié!"));
+    }
+    else
+    {
+        ptr = StringCopy(ptr, COMPOUND_STRING("Cœur fermé: "));
+        ptr = ConvertIntToDecimalStringN(ptr, (percent + 19) / 20, STR_CONV_MODE_LEFT_ALIGN, 1);
+        StringCopy(ptr, COMPOUND_STRING("/5"));
+    }
+}
+
 static void BufferMonTrainerMemo(void)
 {
     struct PokeSummary *sum = &sMonSummaryScreen->summary;
@@ -3573,6 +3604,12 @@ static void BufferMonTrainerMemo(void)
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, sMemoNatureTextColor);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(1, sMemoMiscTextColor);
     BufferNatureString();
+
+    if (IsMonShadow(&sMonSummaryScreen->currentMon))
+    {
+        BufferShadowTrainerMemo();
+        return;
+    }
 
     if (InBattleFactory() == TRUE || InSlateportBattleTent() == TRUE || IsInGamePartnerMon() == TRUE)
     {
@@ -3916,6 +3953,12 @@ static void BufferLeftColumnStats(void)
     BufferStat(attackString, STAT_ATK, sMonSummaryScreen->summary.atk, 2, 7);
     BufferStat(defenseString, STAT_DEF, sMonSummaryScreen->summary.def, 3, 7);
 
+    if (IsSummaryShadowInfoHidden(SHADOW_SHOW_NATURE_PERCENT))
+    {
+        StringCopy(attackString, COMPOUND_STRING("???"));
+        StringCopy(defenseString, COMPOUND_STRING("???"));
+    }
+
     DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, sStatsLeftColumnLayout);
 
     Free(currentHPString);
@@ -3963,6 +4006,13 @@ static void BufferRightColumnStats(void)
     BufferStat(gStringVar2, STAT_SPDEF, sMonSummaryScreen->summary.spdef, 1, 3);
     BufferStat(gStringVar3, STAT_SPEED, sMonSummaryScreen->summary.speed, 2, 3);
 
+    if (IsSummaryShadowInfoHidden(SHADOW_SHOW_NATURE_PERCENT))
+    {
+        StringCopy(gStringVar1, COMPOUND_STRING("???"));
+        StringCopy(gStringVar2, COMPOUND_STRING("???"));
+        StringCopy(gStringVar3, COMPOUND_STRING("???"));
+    }
+
     DynamicPlaceholderTextUtil_ExpandPlaceholders(gStringVar4, sStatsRightColumnLayout);
 }
 
@@ -3984,6 +4034,14 @@ static void PrintExpPointsNextLevel(void)
     u8 windowId = AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_EXP);
     int x;
     u32 expToNextLevel;
+
+    if (IsSummaryShadowInfoHidden(SHADOW_SHOW_EXP_PERCENT))
+    {
+        x = GetStringRightAlignXOffset(FONT_NORMAL, COMPOUND_STRING("???"), 42) + 2;
+        PrintTextOnWindow(windowId, COMPOUND_STRING("???"), x, 1, 0, 0);
+        PrintTextOnWindow(windowId, COMPOUND_STRING("???"), x, 17, 0, 0);
+        return;
+    }
 
     ConvertIntToDecimalStringN(gStringVar1, sum->exp, STR_CONV_MODE_RIGHT_ALIGN, 7);
     x = GetStringRightAlignXOffset(FONT_NORMAL, gStringVar1, 42) + 2;
@@ -4078,7 +4136,9 @@ static void PrintMoveNameAndPP(u8 moveIndex)
     if (move != 0)
     {
         pp = CalculatePPWithBonus(move, summary->ppBonuses, moveIndex);
-        PrintTextOnWindowToFit(moveNameWindowId, GetMoveName(move), 0, moveIndex * 16 + 1, 0, 1);
+        PrintTextOnWindowToFit(moveNameWindowId,
+                               IsMonMoveSlotLocked(&sMonSummaryScreen->currentMon, moveIndex) ? COMPOUND_STRING("???") : GetMoveName(move),
+                               0, moveIndex * 16 + 1, 0, 1);
         ConvertIntToDecimalStringN(gStringVar1, summary->pp[moveIndex], STR_CONV_MODE_RIGHT_ALIGN, 2);
         ConvertIntToDecimalStringN(gStringVar2, pp, STR_CONV_MODE_RIGHT_ALIGN, 2);
         DynamicPlaceholderTextUtil_Reset();
@@ -4205,6 +4265,12 @@ static void PrintMoveDetails(enum Move move)
 {
     u8 windowId = AddWindowFromTemplateList(sPageMovesTemplate, PSS_DATA_WINDOW_MOVE_DESCRIPTION);
     FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
+    // Pas de détails pour une attaque encore verrouillée
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+    {
+        if (move == sMonSummaryScreen->summary.moves[i] && IsMonMoveSlotLocked(&sMonSummaryScreen->currentMon, i))
+            move = MOVE_NONE;
+    }
     if (move != MOVE_NONE)
     {
         if (sMonSummaryScreen->currPageIndex == PSS_PAGE_BATTLE_MOVES)
@@ -4538,6 +4604,12 @@ static u8 LoadMonGfxAndSprite(struct Pokemon *mon, s16 *state)
     case 1:
         LoadSpritePaletteWithTag(GetMonSpritePalFromSpeciesAndPersonalityIsEgg(summary->species, summary->isShiny, summary->pid, summary->isEgg), summary->species2);
         SetMultiuseSpriteTemplateToPokemon(summary->species2, B_POSITION_OPPONENT_LEFT);
+        if (IsMonShadow(mon))
+        {
+            u32 paletteOffset = OBJ_PLTT_ID(IndexOfSpritePaletteTag(summary->species2));
+            BlendPalette(paletteOffset, 16, SHADOW_TINT_COEFF, SHADOW_TINT_COLOR);
+            CpuCopy32(&gPlttBufferFaded[paletteOffset], &gPlttBufferUnfaded[paletteOffset], PLTT_SIZEOF(16));
+        }
         (*state)++;
         return 0xFF;
     }
@@ -4780,6 +4852,7 @@ static inline bool32 ShouldShowRename(void)
     return (P_SUMMARY_SCREEN_RENAME
          && !sMonSummaryScreen->lockMovesFlag
          && !sMonSummaryScreen->summary.isEgg
+         && !IsMonShadow(&sMonSummaryScreen->currentMon)
          && sMonSummaryScreen->mode != SUMMARY_MODE_BOX_CURSOR
          && !InBattleFactory()
          && !InSlateportBattleTent()
@@ -4788,6 +4861,9 @@ static inline bool32 ShouldShowRename(void)
 
 static inline bool32 ShouldShowIvEvPrompt(void)
 {
+    if (IsMonShadow(&sMonSummaryScreen->currentMon))
+        return FALSE;
+
     if (P_SUMMARY_SCREEN_IV_EV_BOX_ONLY)
     {
         return (P_SUMMARY_SCREEN_IV_EV_INFO || FlagGet(P_FLAG_SUMMARY_SCREEN_IV_EV_INFO))

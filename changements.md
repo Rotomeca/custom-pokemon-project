@@ -18,6 +18,7 @@ Base : pokeemerald-expansion (commit `1b077e5cb4`, version 1.16.4). Ce document 
 - [Annexe B : Fakedex](#annexe-b--fakedex)
 - [Annexe C : champions, Ligue et Timmy](#annexe-c--champions-ligue-et-timmy)
 - [Annexe D : tous les dresseurs modifiés](#annexe-d--tous-les-dresseurs-modifiés)
+- [Annexe E : Pokémon Obscurs](#annexe-e--pokémon-obscurs)
 
 ## 1. Aventure et scénario
 
@@ -737,3 +738,63 @@ Dresseurs dont l'équipe (espèces ou niveaux) diffère de la base, commits et m
 | `WALLY_VR_5` | TIMMY | Florges (60), Shifours (59), Ogerpon Hearthflame (59), Lougaroc (58), Froussardine (58), Pêchaminus (58) |
 | `DARIAN` | REMY | Magicarpe (9), Mustébouée (7) |
 | `FACTEUR` | FACTEUR | Souriverte (20), Souriverte (20), Escarchaud (20), Meltan (20), Type:0 (20), Draïeul (20) |
+
+## Annexe E : Pokémon Obscurs
+
+Inspirés de Pokémon XD. Tous les réglages sont dans `include/config/shadow.h`.
+
+### Parcours
+
+1. Le Sbire du Bois Clémenti a un Carvanha obscur.
+2. Un PNJ **provisoire** au Bois Clémenti (case 12, 34) donne le **Snatcheur**, puis purifie.
+3. Avec le Snatcheur, une Ball lancée contre un Dresseur capture son Pokémon Obscur. En duo, elle vise l'Obscur toute seule. Il n'y a ni page de Pokédex ni surnom.
+4. La jauge du cœur baisse au combat, avec l'Appel et en marchant.
+5. Jauge vide : le Pokémon peut être purifié. Il récupère 80 % de l'EXP en réserve, ses EV, de nouvelles attaques et le Ruban National.
+
+### Détection : les yeux dorés
+
+Un Pokémon Obscur de Dresseur n'est reconnu que si un membre de la lignée dorée (Kraknoix, Vibraninf ou Libégon dorés) est **dans l'équipe**, même K.O.
+
+| | Non détecté | Détecté |
+|---|---|---|
+| Aura à l'entrée au combat | Non | Oui, avec le message « … est un Pokémon Obscur ! » |
+| Teinte violette | Non | Oui |
+| Attaque Obscure | « … utilise une étrange attaque ! » | Son nom |
+| Ball avec le Snatcheur | Refusée | Capture possible |
+
+- Une détection est définitive, même si la lignée dorée quitte ensuite l'équipe.
+- Tes propres Pokémon Obscurs sont toujours connus : teinte et aura, sans message.
+- Le passage en mode Retour joue l'aura avec une secousse.
+
+### Règles
+
+| Sujet | Valeur |
+|---|---|
+| Jauge du cœur | 3000 points, affichée en 5 crans |
+| Envoyé au combat (une fois par combat) | -100 |
+| Appel en mode Retour | -300 |
+| Tous les 256 pas (équipe) | -100 |
+| Attaques normales débloquées | à 80 %, 60 % et 40 % de jauge restante |
+| Nature et stats visibles / EXP visible | à 60 % / 20 % |
+| Entrée en mode Retour après une attaque Obscure | 20 % |
+| Dégâts en mode Retour | 1/16 des PV max par tour |
+| Refus d'une attaque normale en mode Retour | 30 % |
+| Vitesse en combat | x1,5 |
+
+- **Appel** : bouton L dans le menu de combat (ou SELECT). Il prend le tour.
+- **Mode Retour** : persiste après le combat, empêche d'utiliser un objet sur le Pokémon. Le Centre Pokémon l'enlève.
+- **Interdits** : montée de niveau, évolution, bonbons, vitamines, CT, réapprentissage, oubli, surnom, échange, pension, concours, Pokéblocs.
+
+### 18 attaques Obscures (type Obscur)
+
+PP illimités. x2 contre les Pokémon normaux, x0,5 contre les Obscurs.
+
+Charge Noire, Assaut Noir, Bélier Noir, Retour Noir, Aéro Noir, Ardeur Noire, Éclair Noir, Froid Noir, Onde Noire, Rage Noire, Typhon Noir, Blocage Noir, Brume Noire, Souffle Noir, Folie Noire, Percée Noire, Chute Noire, Ciel Noir.
+
+### Ajouter un Pokémon Obscur à un Dresseur
+
+Dans `src/data/trainers.party`, sous le Pokémon, ajouter `Shadow: N`, avec `N` unique de 1 à 128, et lister ses attaques.
+
+### À faire
+
+- Dessiner le lieu de purification dans Porymap et y attacher `Purification_EventScript_Gardien` (PNJ) et `Purification_EventScript_Pierre` (purification), puis retirer le PNJ provisoire.

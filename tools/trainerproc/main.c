@@ -84,6 +84,9 @@ struct Pokemon
     bool shiny;
     int shiny_line;
 
+    int shadow;
+    int shadow_line;
+
     int dynamax_level;
     int dynamax_level_line;
 
@@ -1488,6 +1491,16 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
                 if (!token_bool(p, &value, &pokemon->shiny))
                     any_error = !show_parse_error(p);
             }
+            else if (is_literal_token(&key, "Shadow"))
+            {
+                if (pokemon->shadow_line)
+                    any_error = !set_show_parse_error(p, key.location, "duplicate 'Shadow'");
+                pokemon->shadow_line = value.location.line;
+                if (!token_int(p, &value, &pokemon->shadow))
+                    any_error = !show_parse_error(p);
+                else if (pokemon->shadow < 1 || pokemon->shadow > 128)
+                    any_error = !set_show_parse_error(p, value.location, "'Shadow' must be between 1 and 128");
+            }
             else if (is_literal_token(&key, "Dynamax Level"))
             {
                 if (pokemon->dynamax_level_line)
@@ -1521,7 +1534,7 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
             }
             else
             {
-                any_error = !set_show_parse_error(p, key.location, "expected one of 'EVs', 'IVs', 'Ability', 'Level', 'Ball', 'Happiness', 'Nature', 'Shiny', 'Dynamax Level', 'Gigantamax', or 'Tera Type'");
+                any_error = !set_show_parse_error(p, key.location, "expected one of 'EVs', 'IVs', 'Ability', 'Level', 'Ball', 'Happiness', 'Nature', 'Shiny', 'Shadow', 'Dynamax Level', 'Gigantamax', or 'Tera Type'");
             }
         }
 
@@ -2102,6 +2115,12 @@ static void fprint_trainers(const char *output_path, FILE *f, struct Parsed *par
                 fprintf(f, "            .isShiny = ");
                 fprint_bool(f, pokemon->shiny);
                 fprintf(f, ",\n");
+            }
+
+            if (pokemon->shadow_line)
+            {
+                fprintf(f, "#line %d\n", pokemon->shadow_line);
+                fprintf(f, "            .shadowId = %d,\n", pokemon->shadow);
             }
 
             if (pokemon->dynamax_level_line)

@@ -3,6 +3,8 @@
 #include "battle_hold_effects.h"
 #include "battle_setup.h"
 #include "battle_util.h"
+#include "random.h"
+#include "shadow.h"
 #include "battle_controllers.h"
 #include "battle_ai_record.h"
 #include "battle_stat_change.h"
@@ -97,6 +99,39 @@ static bool32 HandleEndTurnWeather(enum BattlerId battler)
     return EndOrContinueWeather();
 }
 
+static bool32 HandleEndTurnShadowReverseMode(enum BattlerId battler)
+{
+    bool32 effect = FALSE;
+    bool32 usedShadowMove;
+
+    gBattleStruct->eventState.endTurnBattler++;
+
+    usedShadowMove = gBattleMons[battler].volatiles.usedShadowMove;
+    gBattleMons[battler].volatiles.usedShadowMove = FALSE;
+
+    // Seuls les Pokémon du joueur connaissent le mode Retour
+    if (!IsBattlerAlive(battler) || !IsOnPlayerSide(battler) || !IsBattlerShadow(battler))
+        return effect;
+
+    if (IsBattlerInReverseMode(battler))
+    {
+        if (!IsAbilityAndRecord(battler, GetBattlerAbility(battler), ABILITY_MAGIC_GUARD))
+        {
+            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / SHADOW_REVERSE_MODE_HP_FRACTION);
+            BattleScriptCall(BattleScript_ReverseModeDamage);
+            effect = TRUE;
+        }
+    }
+    else if (usedShadowMove && RandomPercentage(RNG_SHADOW_REVERSE_MODE, SHADOW_REVERSE_MODE_CHANCE))
+    {
+        SetBattlerReverseMode(battler, TRUE);
+        BattleScriptCall(BattleScript_ReverseModeStart);
+        effect = TRUE;
+    }
+
+    return effect;
+}
+
 static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -154,6 +189,16 @@ static bool32 HandleEndTurnWeatherDamage(enum BattlerId battler)
         {
             SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SANDSTORM;
+            BattleScriptCall(BattleScript_DamagingWeather);
+            effect = TRUE;
+        }
+        break;
+    case BATTLE_WEATHER_SHADOW:
+        if (!IsBattlerShadow(battler)
+         && !IsAbilityAndRecord(battler, ability, ABILITY_MAGIC_GUARD))
+        {
+            SetPassiveDamageAmount(battler, GetNonDynamaxMaxHP(battler) / 16);
+            gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SHADOW_SKY;
             BattleScriptCall(BattleScript_DamagingWeather);
             effect = TRUE;
         }
@@ -1554,6 +1599,7 @@ static bool32 (*const sEndTurnEffectHandlers[])(enum BattlerId battler) =
     [ENDTURN_VARIOUS] = HandleEndTurnVarious,
     [ENDTURN_WEATHER] = HandleEndTurnWeather,
     [ENDTURN_WEATHER_DAMAGE] = HandleEndTurnWeatherDamage,
+    [ENDTURN_SHADOW_REVERSE_MODE] = HandleEndTurnShadowReverseMode,
     [ENDTURN_SEND_OUT_REPLACEMENTS_1] = HandleEndTurnSendOutReplacements,
     [ENDTURN_AFFECTION] = HandleEndTurnAffection,
     [ENDTURN_FUTURE_SIGHT] = HandleEndTurnFutureSight,
