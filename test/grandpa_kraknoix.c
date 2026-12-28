@@ -21,7 +21,7 @@ TEST("Grandpa's Trapinch is shiny only for Dodo or Dori")
     GiveGrandpaKraknoix();
 
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
-    EXPECT_EQ(GetMonData(mon, MON_DATA_SPECIES), SPECIES_TRAPINCH);
+    EXPECT_EQ(GetMonData(mon, MON_DATA_SPECIES), SPECIES_TRAPINCH_GOLD);
     EXPECT_EQ(GetMonData(mon, MON_DATA_IS_SHINY), shiny[i]);
     EXPECT_EQ(GetMonData(mon, MON_DATA_OT_ID), GRANDPA_OT_ID);
     EXPECT_EQ(GetMonData(mon, MON_DATA_POKEBALL), BALL_CHERISH);

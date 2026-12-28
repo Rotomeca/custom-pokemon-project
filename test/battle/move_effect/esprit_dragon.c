@@ -1,40 +1,47 @@
 #include "global.h"
 #include "test/battle.h"
 
-SINGLE_BATTLE_TEST("Esprit Dragon gives Mystique to Ground types and removes their Ground type")
+SINGLE_BATTLE_TEST("Esprit Dragon raises stats and turns the user into a pure Dragon with Mystique")
 {
     u32 species;
     PARAMETRIZE { species = SPECIES_TRAPINCH; }
     PARAMETRIZE { species = SPECIES_FLYGON; }
+    PARAMETRIZE { species = SPECIES_WOBBUFFET; }
 
     GIVEN {
         PLAYER(species);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_ESPRIT_DRAGON); }
+        TURN { MOVE(player, MOVE_ESPRIT_DRAGON); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_ESPRIT_DRAGON, player);
     } THEN {
         EXPECT_EQ(player->ability, ABILITY_MYSTIQUE);
-        EXPECT(player->types[0] != TYPE_GROUND && player->types[1] != TYPE_GROUND);
-        EXPECT(player->types[0] == TYPE_DRAGON || player->types[1] == TYPE_DRAGON);
+        EXPECT_EQ(player->types[0], TYPE_DRAGON);
+        EXPECT_EQ(player->types[1], TYPE_DRAGON);
+        EXPECT_EQ(player->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + 2);
+        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 2);
     }
 }
 
-SINGLE_BATTLE_TEST("Esprit Dragon raises Sp. Atk and Speed of non-Ground types")
+SINGLE_BATTLE_TEST("Esprit Dragon's transformation ends when the user switches out")
 {
     GIVEN {
+        PLAYER(SPECIES_TRAPINCH) { Ability(ABILITY_HYPER_CUTTER); }
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_ESPRIT_DRAGON); }
+        TURN { SWITCH(player, 1); }
+        TURN { SWITCH(player, 0); }
     } THEN {
-        EXPECT_EQ(player->statStages[STAT_SPATK], DEFAULT_STAT_STAGE + 1);
-        EXPECT_EQ(player->statStages[STAT_SPEED], DEFAULT_STAT_STAGE + 1);
+        EXPECT_EQ(player->ability, ABILITY_HYPER_CUTTER);
+        EXPECT_EQ(player->types[0], TYPE_GROUND);
     }
 }
 
-SINGLE_BATTLE_TEST("Mystique makes physical moves special with 1.2x power", s16 damage)
+SINGLE_BATTLE_TEST("Mystique makes physical moves special with 1.25x power", s16 damage)
 {
     u32 ability;
     u32 move;
@@ -49,7 +56,7 @@ SINGLE_BATTLE_TEST("Mystique makes physical moves special with 1.2x power", s16 
     } SCENE {
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
-        EXPECT_MUL_EQ(results[1].damage, Q_4_12(1.2), results[0].damage);
+        EXPECT_MUL_EQ(results[1].damage, Q_4_12(1.25), results[0].damage);
     }
 }
 

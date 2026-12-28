@@ -2605,3 +2605,21 @@ static const u16 sSourifierFormSpeciesIdTable[] = {
     SPECIES_SOURIFIER_5,
     FORM_SPECIES_END,
 };
+
+#if P_FAMILY_TRAPINCH
+static const u16 sTrapinchFormSpeciesIdTable[] = {
+    SPECIES_TRAPINCH,
+    SPECIES_TRAPINCH_GOLD,
+    FORM_SPECIES_END,
+};
+static const u16 sVibravaFormSpeciesIdTable[] = {
+    SPECIES_VIBRAVA,
+    SPECIES_VIBRAVA_GOLD,
+    FORM_SPECIES_END,
+};
+static const u16 sFlygonFormSpeciesIdTable[] = {
+    SPECIES_FLYGON,
+    SPECIES_FLYGON_GOLD,
+    FORM_SPECIES_END,
+};
+#endif //P_FAMILY_TRAPINCH

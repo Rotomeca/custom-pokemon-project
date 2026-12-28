@@ -13080,25 +13080,43 @@ void BS_TryElectrify(void)
     }
 }
 
-// Esprit Dragon sur un Pokémon Sol : le type Sol s'en va, le talent devient Mystique
+// Esprit Dragon, première fois depuis l'entrée : Dragon pur et talent Mystique
 void BS_TryEspritDragon(void)
 {
-    NATIVE_ARGS(const u8 *failInstr);
-    enum Ability ability = gBattleMons[gBattlerAttacker].ability;
-    enum Type types[3];
+    NATIVE_ARGS(const u8 *doneInstr);
+    enum BattlerId battler = gBattlerAttacker;
 
-    if (gAbilitiesInfo[ability].cantBeSuppressed)
+    if (gBattleMons[battler].volatiles.espritDragonUsed
+     || gAbilitiesInfo[gBattleMons[battler].ability].cantBeSuppressed)
     {
-        gBattlescriptCurrInstr = cmd->failInstr;
+        gBattlescriptCurrInstr = cmd->doneInstr;
         return;
     }
 
-    RemoveBattlerType(gBattlerAttacker, TYPE_GROUND);
-    GetBattlerTypes(gBattlerAttacker, FALSE, types);
-    if (types[0] == TYPE_MYSTERY && types[1] == TYPE_MYSTERY && types[2] == TYPE_MYSTERY)
-        SET_BATTLER_TYPE(gBattlerAttacker, TYPE_DRAGON); // un Sol pur devient Dragon
-    gBattleMons[gBattlerAttacker].ability = gBattleMons[gBattlerAttacker].volatiles.overwrittenAbility = ABILITY_MYSTIQUE;
+    gBattleMons[battler].volatiles.espritDragonUsed = TRUE;
+    SET_BATTLER_TYPE(battler, TYPE_DRAGON);
+    RemoveAbilityFlags(battler);
+    gBattleMons[battler].ability = gBattleMons[battler].volatiles.overwrittenAbility = ABILITY_MYSTIQUE;
     gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
+// Téraformation 0 a servi : le talent devient Teratype
+void BS_BecomeTeratype(void)
+{
+    NATIVE_ARGS(const u8 *doneInstr);
+
+    for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
+    {
+        if (IsBattlerAlive(battler) && gBattleMons[battler].ability == ABILITY_TERAFORM_ZERO)
+        {
+            gBattleMons[battler].ability = gBattleMons[battler].volatiles.overwrittenAbility = ABILITY_TERATYPE;
+            gBattleScripting.battler = gBattlerAbility = battler;
+            gLastUsedAbility = ABILITY_TERATYPE;
+            gBattlescriptCurrInstr = cmd->nextInstr;
+            return;
+        }
+    }
+    gBattlescriptCurrInstr = cmd->doneInstr;
 }
 
 void BS_TrySoak(void)

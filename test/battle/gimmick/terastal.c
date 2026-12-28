@@ -687,7 +687,7 @@ SINGLE_BATTLE_TEST("(TERA) Terapagos retains the Stellar type boost at all times
     GIVEN {
         ASSUME(GetMoveType(MOVE_SCRATCH) == TYPE_NORMAL);
         ASSUME(GetMoveType(MOVE_MACH_PUNCH) != TYPE_NORMAL);
-        PLAYER(SPECIES_TERAPAGOS);
+        PLAYER(SPECIES_TERAPAGOS) { Ability(ABILITY_TERA_SHIFT); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, move, gimmick: GIMMICK_TERA); }
@@ -703,12 +703,13 @@ SINGLE_BATTLE_TEST("(TERA) Terapagos retains the Stellar type boost at all times
 SINGLE_BATTLE_TEST("(TERA) Terapagos retains its base defensive profile when Terastalizing")
 {
     GIVEN {
-        PLAYER(SPECIES_TERAPAGOS);
+        PLAYER(SPECIES_TERAPAGOS) { Ability(ABILITY_TERA_SHIFT); }
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, MOVE_CELEBRATE, gimmick: GIMMICK_TERA); MOVE(opponent, MOVE_BRICK_BREAK); }
     } SCENE {
-        MESSAGE("C'est super efficace!");
+        // Téraformation 0 laisse place à Teratype : la faiblesse au Combat est inversée
+        MESSAGE("Ce n'est pas très efficace…");
     }
 }
 

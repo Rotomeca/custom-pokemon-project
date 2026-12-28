@@ -79,15 +79,11 @@ BattleScript_EffectStatChange::
 
 BattleScript_EffectEspritDragon::
 	attackcanceler
-	jumpiftype BS_ATTACKER, TYPE_GROUND, BattleScript_EspritDragonSol
 	trymovestatchanges
-	goto BattleScript_MoveEnd
-BattleScript_EspritDragonSol::
-	tryespritdragon BattleScript_ButItFailed
-	attackanimation
-	waitanimation
+	tryespritdragon BattleScript_EspritDragonFin
 	printstring STRINGID_ATTACKERACQUIREDABILITY
 	waitmessage B_WAIT_TIME_LONG
+BattleScript_EspritDragonFin:
 	goto BattleScript_MoveEnd
 
 BattleScript_EffectStatChangeHalfHp::
@@ -5673,12 +5669,13 @@ BattleScript_AnnounceAirLockCloudNine::
 	return
 
 BattleScript_ActivateTeraformZero::
+	jumpifhalfword CMP_COMMON_BITS, gBattleWeather, B_WEATHER_ANY, BattleScript_ActivateTeraformZero_Show
+	jumpifhalfword CMP_COMMON_BITS, gFieldStatuses, STATUS_FIELD_TERRAIN_ANY, BattleScript_ActivateTeraformZero_Show
+	goto BattleScript_ActivateTeraformZero_Ret
+BattleScript_ActivateTeraformZero_Show:
 	call BattleScript_AbilityPopUp
 	waitmessage B_WAIT_TIME_LONG
-	jumpifhalfword CMP_COMMON_BITS, gBattleWeather, B_WEATHER_ANY, BattleScript_ActivateTeraformZero_RemoveWeather
-	jumpifhalfword CMP_COMMON_BITS, gFieldStatuses, STATUS_FIELD_TERRAIN_ANY, BattleScript_ActivateTeraformZero_RemoveTerrain
-	goto BattleScript_ActivateTeraformZero_Ret
-BattleScript_ActivateTeraformZero_RemoveWeather:
+	jumpifhalfword CMP_NO_COMMON_BITS, gBattleWeather, B_WEATHER_ANY, BattleScript_ActivateTeraformZero_RemoveTerrain
 	removeweather
 	printfromtable gWeatherEndsStringIds
 	waitmessage B_WAIT_TIME_LONG
@@ -5705,6 +5702,13 @@ BattleScript_ActivateTeraformZeroLoop:
 	restoreattacker
 	restoretarget
 BattleScript_ActivateTeraformZero_Ret:
+BattleScript_BecomeTeratype:
+	callnative BS_BecomeTeratype
+	.4byte BattleScript_BecomeTeratypeEnd
+	call BattleScript_AbilityPopUp
+	printstring STRINGID_TYPECHARTINVERTED
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_BecomeTeratypeEnd:
 	return
 
 BattleScript_QuickClawActivation::

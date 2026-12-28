@@ -3523,8 +3523,6 @@ static void Task_PrintInfoPage(u8 taskId)
     data[0]++;
 }
 
-static const u8 sText_Grandpa[] = _("Grand-Père");
-
 static void PrintMonOTName(void)
 {
     int x, windowId;
@@ -3533,13 +3531,10 @@ static void PrintMonOTName(void)
         windowId = AddWindowFromTemplateList(sPageInfoTemplate, PSS_DATA_WINDOW_INFO_ORIGINAL_TRAINER);
         PrintTextOnWindow(windowId, gText_OTSlash, 0, 1, 0, 1);
         x = GetStringWidth(FONT_NORMAL, gText_OTSlash, 0);
-        const u8 *otName = sMonSummaryScreen->summary.OTName;
-        if (sMonSummaryScreen->summary.OTID == GRANDPA_OT_ID)
-            otName = sText_Grandpa; // le nom complet dépasse les 7 lettres enregistrées
         if (sMonSummaryScreen->summary.OTGender == 0)
-            PrintTextOnWindow(windowId, otName, x, 1, 0, 5);
+            PrintTextOnWindow(windowId, sMonSummaryScreen->summary.OTName, x, 1, 0, 5);
         else
-            PrintTextOnWindow(windowId, otName, x, 1, 0, 6);
+            PrintTextOnWindow(windowId, sMonSummaryScreen->summary.OTName, x, 1, 0, 6);
     }
 }
 

@@ -3013,11 +3013,9 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
         switch (gLastUsedAbility)
         {
         case ABILITY_TERAFORM_ZERO:
-            if (gBattleWeather != WEATHER_NONE || gFieldStatuses & STATUS_FIELD_TERRAIN_ANY)
-            {
-                BattleScriptCall(BattleScript_ActivateTeraformZero);
-                effect++;
-            }
+            gBattleStruct->teraformZeroUsed[GetBattlerSide(battler)] |= 1u << gBattlerPartyIndexes[battler];
+            BattleScriptCall(BattleScript_ActivateTeraformZero);
+            effect++;
             break;
         default:
             break;
@@ -3236,6 +3234,10 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_TERAFORM_ZERO: // de retour au combat : le pouvoir a déjà servi
+            if (gBattleStruct->teraformZeroUsed[GetBattlerSide(battler)] & (1u << gBattlerPartyIndexes[battler]))
+                gBattleMons[battler].ability = gBattleMons[battler].volatiles.overwrittenAbility = ABILITY_TERATYPE;
+            break;
         case ABILITY_DARK_AURA:
             if (shouldAbilityTrigger)
             {
@@ -3291,6 +3293,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             }
             break;
         case ABILITY_SAND_STREAM:
+        case ABILITY_ESPRIT_DU_DESERT:
             if (!shouldAbilityTrigger)
                 break;
             if (TryChangeBattleWeather(battler, BATTLE_WEATHER_SANDSTORM, gLastUsedAbility))
@@ -6075,7 +6078,7 @@ static bool32 IsBattlerUngroundedByAbilityItemOrEffect(enum BattlerId battler, e
         return TRUE;
     if (holdEffect == HOLD_EFFECT_AIR_BALLOON)
         return TRUE;
-    if (ability == ABILITY_LEVITATE)
+    if (IsLevitateAbility(ability))
         return TRUE;
     return FALSE;
 }
@@ -6092,7 +6095,7 @@ static bool32 IsBattlerGroundedInverseCheck(enum BattlerId battler, enum Ability
         return TRUE;
     if (IsBattlerUngroundedByAbilityItemOrEffect(battler, ability, holdEffect))
         return FALSE;
-    if (IS_BATTLER_OF_TYPE(battler, TYPE_FLYING) && (checkInverse != INVERSE_BATTLE || !FlagGet(B_FLAG_INVERSE_BATTLE)))
+    if (IS_BATTLER_OF_TYPE(battler, TYPE_FLYING) && (checkInverse != INVERSE_BATTLE || !IsInverseBattle()))
         return FALSE;
     return TRUE;
 }
@@ -6759,7 +6762,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
         break;
     case ABILITY_MYSTIQUE:
         if (gBattleStruct->mystiqueBoost)
-           modifier = uq4_12_multiply(modifier, UQ_4_12(1.2));
+           modifier = uq4_12_multiply(modifier, UQ_4_12(1.25));
         break;
     case ABILITY_TOUGH_CLAWS:
         if (IsMoveMakingContact(battlerAtk, battlerDef, ctx->abilities[battlerAtk], ctx->holdEffects[battlerAtk], ctx->move))
@@ -7018,6 +7021,24 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
             atkStage = gBattleMons[battlerAtk].statStages[STAT_SPDEF];
         }
     }
+    else if (ctx->abilities[battlerAtk] == ABILITY_YEUX_DORES && !ctx->isSelfInflicted)
+    {
+        // Yeux Dorés : la plus faible des deux stats offensives, crans compris
+        u8 spStage = gBattleMons[battlerAtk].statStages[STAT_SPATK];
+        atkStage = gBattleMons[battlerAtk].statStages[STAT_ATK];
+        u32 physique = gBattleMons[battlerAtk].attack * gStatStageRatios[atkStage][0] / gStatStageRatios[atkStage][1];
+        u32 speciale = gBattleMons[battlerAtk].spAttack * gStatStageRatios[spStage][0] / gStatStageRatios[spStage][1];
+
+        if (speciale < physique)
+        {
+            atkStat = gBattleMons[battlerAtk].spAttack;
+            atkStage = spStage;
+        }
+        else
+        {
+            atkStat = gBattleMons[battlerAtk].attack;
+        }
+    }
     else
     {
         if (IsBattleMovePhysical(move))
@@ -7055,6 +7076,10 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     case ABILITY_PURE_POWER:
         if (IsBattleMovePhysical(move))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(2.0));
+        break;
+    case ABILITY_YEUX_DORES:
+        if (moveEffect != EFFECT_FOUL_PLAY && moveEffect != EFFECT_BODY_PRESS)
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.2));
         break;
     case ABILITY_SLOW_START:
         if (gBattleMons[battlerAtk].volatiles.slowStartTimer > 0 && IsBattleMovePhysical(move))
@@ -8455,12 +8480,12 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
         && !(ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_RING_TARGET && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING) && !IsBattlerUngroundedByAbilityItemOrEffect(ctx->battlerDef, ctx->abilities[ctx->battlerDef], ctx->holdEffects[ctx->battlerDef])))
     {
         modifier = UQ_4_12(0.0);
-        if (ctx->updateFlags && ctx->abilities[ctx->battlerDef] == ABILITY_LEVITATE)
+        if (ctx->updateFlags && IsLevitateAbility(ctx->abilities[ctx->battlerDef]))
         {
             gBattleStruct->moveResultFlags[ctx->battlerDef] |= (MOVE_RESULT_MISSED | MOVE_RESULT_DOESNT_AFFECT_FOE);
-            gLastUsedAbility = ABILITY_LEVITATE;
+            gLastUsedAbility = ctx->abilities[ctx->battlerDef];
             ctx->abilityBlocked = TRUE;
-            RecordAbilityBattle(ctx->battlerDef, ABILITY_LEVITATE);
+            RecordAbilityBattle(ctx->battlerDef, ctx->abilities[ctx->battlerDef]);
         }
         else if (ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_AIR_BALLOON)
         {
@@ -8486,7 +8511,7 @@ static inline uq4_12_t CalcTypeEffectivenessMultiplierInternal(struct DamageCont
         && ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_IRON_BALL
         && IS_BATTLER_OF_TYPE(ctx->battlerDef, TYPE_FLYING)
         && !IsBattlerGrounded(ctx->battlerDef, ctx->abilities[ctx->battlerDef], HOLD_EFFECT_NONE) // We want to ignore Iron Ball so skip item check
-        && !FlagGet(B_FLAG_INVERSE_BATTLE))
+        && !IsInverseBattle())
     {
         modifier = UQ_4_12(1.0);
     }
@@ -8580,7 +8605,7 @@ uq4_12_t CalcPartyMonTypeEffectivenessMultiplier(enum Move move, enum Species sp
         if (GetSpeciesType(speciesDef, 1) != GetSpeciesType(speciesDef, 0))
             MulByTypeEffectiveness(&ctx, &modifier, GetSpeciesType(speciesDef, 1));
 
-        if (ctx.moveType == TYPE_GROUND && abilityDef == ABILITY_LEVITATE && !(gFieldStatuses & STATUS_FIELD_GRAVITY))
+        if (ctx.moveType == TYPE_GROUND && IsLevitateAbility(abilityDef) && !(gFieldStatuses & STATUS_FIELD_GRAVITY))
             modifier = UQ_4_12(0.0);
         if (abilityDef == ABILITY_WONDER_GUARD && modifier <= UQ_4_12(1.0) && GetMovePower(move) != 0)
             modifier = UQ_4_12(0.0);
@@ -8633,9 +8658,24 @@ uq4_12_t GetOverworldTypeEffectiveness(struct Pokemon *mon, enum Type moveType)
     return modifier;
 }
 
-uq4_12_t GetTypeModifier(enum Type atkType, enum Type defType)
+// Table des types inversée : combat inversé, ou un Pokémon Teratype sur le terrain
+bool32 IsInverseBattle(void)
 {
     if (B_FLAG_INVERSE_BATTLE != 0 && FlagGet(B_FLAG_INVERSE_BATTLE))
+        return TRUE;
+    if (!gMain.inBattle)
+        return FALSE;
+    for (enum BattlerId battler = B_BATTLER_0; battler < gBattlersCount; battler++)
+    {
+        if (gBattleMons[battler].ability == ABILITY_TERATYPE && IsBattlerAlive(battler) && GetBattlerAbility(battler) == ABILITY_TERATYPE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+uq4_12_t GetTypeModifier(enum Type atkType, enum Type defType)
+{
+    if (IsInverseBattle())
         return GetInverseTypeMultiplier(gTypeEffectivenessTable[atkType][defType]);
     return gTypeEffectivenessTable[atkType][defType];
 }
@@ -9901,7 +9941,7 @@ bool32 CanMonParticipateInSkyBattle(struct Pokemon *mon)
     enum Species species = GetMonData(mon, MON_DATA_SPECIES);
     u32 monAbilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
 
-    bool32 hasLevitateAbility = GetSpeciesAbility(species, monAbilityNum) == ABILITY_LEVITATE;
+    bool32 hasLevitateAbility = IsLevitateAbility(GetSpeciesAbility(species, monAbilityNum));
     bool32 isFlyingType = GetSpeciesType(species, 0) == TYPE_FLYING || GetSpeciesType(species, 1) == TYPE_FLYING;
     bool32 monIsValidAndNotEgg = GetMonData(mon, MON_DATA_SANITY_HAS_SPECIES) && !GetMonData(mon, MON_DATA_IS_EGG);
 

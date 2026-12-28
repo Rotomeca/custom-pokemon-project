@@ -1954,6 +1954,52 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 8,
     },
 
+    [ABILITY_DEBUT_SIMPLE] =
+    {
+        .name = _("Début simple"),
+        .description = COMPOUND_STRING(
+            "Évolue via Pluie Térast."
+        ),
+        .aiRating = 8,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+        .failsOnImposter = TRUE,
+    },
+
+    [ABILITY_TERATYPE] =
+    {
+        .name = _("Teratype"),
+        .description = COMPOUND_STRING(
+            "Inverse les types."
+        ),
+        .aiRating = 10,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+    },
+
+    [ABILITY_ESPRIT_DU_DESERT] =
+    {
+        .name = _("Esprit du Désert"),
+        .description = COMPOUND_STRING(
+            "Lévite et lève le sable."
+        ),
+        .aiRating = 9,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_YEUX_DORES] =
+    {
+        .name = _("Yeux Dorés"),
+        .description = COMPOUND_STRING(
+            "Frappe de son point faible."
+        ),
+        .aiRating = 5,
+    },
+
     [ABILITY_DARK_AURA] =
     {
         .name = _("Aura Ténébreuse"),

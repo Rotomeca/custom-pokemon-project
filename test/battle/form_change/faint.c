@@ -97,7 +97,7 @@ SINGLE_BATTLE_TEST("Ogerpon reverts to the correct form upon fainting after tera
 SINGLE_BATTLE_TEST("Terapagos reverts to the correct form upon fainting after terastallizing")
 {
     GIVEN {
-        PLAYER(SPECIES_TERAPAGOS_NORMAL) { HP(1); }
+        PLAYER(SPECIES_TERAPAGOS_NORMAL) { Ability(ABILITY_TERA_SHIFT); HP(1); }
         PLAYER(SPECIES_WOBBUFFET);
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {

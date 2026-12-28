@@ -2666,6 +2666,9 @@ static const struct SpriteFrameImage sPicTable_Spinda[] = {
 static const struct SpriteFrameImage sPicTable_Trapinch[] = {
     overworld_ascending_frames(gObjectEventPic_Trapinch, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_TrapinchGold[] = {
+    overworld_ascending_frames(gObjectEventPic_TrapinchGold, 4, 4),
+};
 static const struct SpriteFrameImage sPicTable_Vibrava[] = {
     overworld_ascending_frames(gObjectEventPic_Vibrava, 4, 4),
 };

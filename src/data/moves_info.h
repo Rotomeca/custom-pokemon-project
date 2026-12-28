@@ -17100,9 +17100,9 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
     {
         .name = COMPOUND_STRING("Esprit Dragon"),
         .description = COMPOUND_STRING(
-            "Type Sol : perd ce type et\n"
-            "devient Mystique. Sinon, monte\n"
-            "l'Atq. Spé. et la Vitesse."),
+            "Monte l'Atq. Spé. et la Vitesse.\n"
+            "La 1re fois, rend aussi Dragon\n"
+            "et Mystique."),
         .effect = EFFECT_ESPRIT_DRAGON,
         .power = 0,
         .type = TYPE_DRAGON,

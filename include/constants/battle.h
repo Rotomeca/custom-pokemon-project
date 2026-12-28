@@ -320,7 +320,8 @@ enum VolatileFlags
     F(VOLATILE_UNABLE_TO_USE_MOVE,          unableToUseMove,               (u32, 1)) \
     F(VOLATILE_ACTIVATE_DANCER,             activateDancer,                (u32, 1)) \
     F(VOLATILE_TRACE_ACTIVATED,             traceActivated,                (u32, 1)) \
-    F(VOLATILE_ACTIVATE_INSTABLE,           activateInstable,              (u32, 1))
+    F(VOLATILE_ACTIVATE_INSTABLE,           activateInstable,              (u32, 1)) \
+    F(VOLATILE_ESPRIT_DRAGON_USED,          espritDragonUsed,              (u32, 1))
 
 
 /* Use within a macro to get the maximum allowed value for a volatile. Requires _typeMaxValue as input. */

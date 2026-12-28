@@ -88,7 +88,7 @@ PetalburgWoods_EventScript_DevonResearcherPostBattle::
 	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
 	msgbox PetalburgWoods_Text_ThatWasAwfullyClose, MSGBOX_DEFAULT
-	giveitem ITEM_GREAT_BALL
+	giveitem ITEM_BEAST_BALL
 	goto_if_eq VAR_RESULT, FALSE, PetalburgWoods_EventScript_BagFull
 	goto PetalburgWoods_EventScript_DevonResearcherFinish
 	end
@@ -366,7 +366,7 @@ PetalburgWoods_Text_ThatWasAwfullyClose:
 	.string "Grâce à toi, il ne m'a pas volé ces\n"
 	.string "importants papiers.\p"
 	.string "Je sais! Pour te remercier, je vais te\n"
-	.string "donner cette SUPER BALL.$"
+	.string "donner cette ULTRA BALL.$"
 
 PetalburgWoods_Text_TeamAquaAfterSomethingInRustboro:
 	.string "Cette brute de la TEAM AQUA n'a-t-elle\n"
@@ -379,7 +379,7 @@ PetalburgWoods_Text_ICantBeWastingTime:
 
 PetalburgWoods_Text_YoureLoadedWithItems:
 	.string "Tu croules sous les objets. Je ne peux\n"
-	.string "pas te donner cette SUPER BALL.$"
+	.string "pas te donner cette ULTRA BALL.$"
 
 PetalburgWoods_Text_GoBugPokemonTeam:
 	.string "J'ai attrapé tout un tas de POKéMON!\p"

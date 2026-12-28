@@ -712,7 +712,7 @@ static bool32 NameContains(const u8 *name, const u8 *part)
 // Le Kraknoix du grand-père, donné par Norman
 u16 GiveGrandpaKraknoix(void)
 {
-    static const u8 sOtName[] = _("Gd-Père");
+    static const u8 sOtName[] = _("Pépé");
     static const u8 sDodo[] = _("dodo");
     static const u8 sDori[] = _("dori");
     static const enum Move sMoves[MAX_MON_MOVES] = {MOVE_THOUSAND_WAVES, MOVE_ICE_FANG, MOVE_ELECTROWEB, MOVE_ESPRIT_DRAGON};
@@ -720,9 +720,9 @@ u16 GiveGrandpaKraknoix(void)
     enum PokeBall ball = BALL_CHERISH;
     u8 otGender = MALE;
     bool32 isShiny = NameContains(gSaveBlock2Ptr->playerName, sDodo) || NameContains(gSaveBlock2Ptr->playerName, sDori);
-    u32 personality = GetMonPersonality(SPECIES_TRAPINCH, MON_GENDER_RANDOM, NATURE_RANDOM, RANDOM_UNOWN_LETTER);
+    u32 personality = GetMonPersonality(SPECIES_TRAPINCH_GOLD, MON_GENDER_RANDOM, NATURE_RANDOM, RANDOM_UNOWN_LETTER);
 
-    CreateMon(&mon, SPECIES_TRAPINCH, 5, personality, OTID_STRUCT_PRESET(GRANDPA_OT_ID));
+    CreateMon(&mon, SPECIES_TRAPINCH_GOLD, 5, personality, OTID_STRUCT_PRESET(GRANDPA_OT_ID));
     SetMonData(&mon, MON_DATA_OT_NAME, sOtName);
     SetMonData(&mon, MON_DATA_OT_GENDER, &otGender);
     SetMonData(&mon, MON_DATA_IS_SHINY, &isShiny);

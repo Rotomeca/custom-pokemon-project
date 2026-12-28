@@ -2539,14 +2539,31 @@ Double Battle: Yes
 AI: Basic Trainer
 
 SPECIES_MEOWTH
+Level: 8
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Pay Day
+- Fake Out
+- Feint
+- Scratch
+
+SPECIES_MEOWTH_ALOLA
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Pay Day
+- Fake Out
+- Feint
+- Scratch
+
+SPECIES_MEOWTH_GALAR
 Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Pay Day
-- Scratch
 - Fake Out
+- Hone Claws
+- Growl
 
-SPECIES_AIPOM
-Level: 7
+SPECIES_GIMMIGHOUL_ROAMING
+Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MOLLIE ===
@@ -9238,12 +9255,12 @@ Music: Twins
 Double Battle: Yes
 AI: Basic Trainer
 
-SPECIES_NIDORAN_F
-Level: 6
+SPECIES_GIMMIGHOUL_CHEST
+Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
-SPECIES_NIDORAN_M
-Level: 6
+SPECIES_COMFEY
+Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MIU_AND_YUKI ===
@@ -11574,15 +11591,16 @@ Music: Female
 Double Battle: Yes
 AI: Basic Trainer
 
-SPECIES_CHERUBI
-Level: 6
+SPECIES_PANSEAR
+Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Sunny Day
-- Tackle
-- Leafage
 
-SPECIES_HOPPIP
-Level: 6
+SPECIES_PANPOUR
+Level: 10
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+
+SPECIES_PANSAGE
+Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_JANICE ===

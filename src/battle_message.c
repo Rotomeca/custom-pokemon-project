@@ -889,6 +889,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_AURORAVEILWOREOFF]                    = COMPOUND_STRING("Voile Aurore n'a plus d'effet sur {B_DEF_TEAM2}!"),
     [STRINGID_STICKYWEBDISAPPEAREDFROMYOU]          = COMPOUND_STRING("La toile gluante du côté de votre équipe a disparu!"),
     [STRINGID_PKMNCURSEDTARGET]                     = COMPOUND_STRING("{B_ATK_NAME_WITH_PREFIX} lance une malédiction sur {B_DEF_NAME_WITH_PREFIX2}!"),
+    [STRINGID_TYPECHARTINVERTED]                    = COMPOUND_STRING("La table des types est inversée!"),
 };
 
 const u16 gTrainerUsedItemStringIds[] =

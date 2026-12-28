@@ -1234,12 +1234,10 @@ void BattleAI_DoAIProcessing_PredictedSwitchin(struct AiThinkingStruct *aiThink,
 
 // AI Score Functions
 // AI_FLAG_CHECK_BAD_MOVE - decreases move scores
-// Sur un Pokémon Sol, l'attaque sert tant qu'il n'est pas déjà Mystique ; sinon elle monte des stats
+// Sert tant que la transformation n'a pas eu lieu, puis tant qu'il reste des stats à monter
 static bool32 IsEspritDragonUseful(enum BattlerId battler, enum Move move)
 {
-    if (IS_BATTLER_OF_TYPE(battler, TYPE_GROUND))
-        return gAiLogicData->abilities[battler] != ABILITY_MYSTIQUE;
-    return AI_CanAnyStatChange(battler, battler, move);
+    return !gBattleMons[battler].volatiles.espritDragonUsed || AI_CanAnyStatChange(battler, battler, move);
 }
 
 static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move, s32 score)
@@ -3462,6 +3460,7 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 }
                 break;  // handled in AI_HPAware
             case ABILITY_LEVITATE:
+            case ABILITY_ESPRIT_DU_DESERT:
                 if (moveType != TYPE_GROUND)
                     isMoveAffectedByPartnerAbility = FALSE;
                 break;
@@ -4403,8 +4402,6 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
     case EFFECT_ESPRIT_DRAGON:
         if (!IsEspritDragonUseful(battlerAtk, move))
             ADJUST_SCORE(-10);
-        else if (IS_BATTLER_OF_TYPE(battlerAtk, TYPE_GROUND))
-            ADJUST_SCORE(DECENT_EFFECT);
         else
             ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
         break;
