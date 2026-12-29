@@ -679,3 +679,18 @@ TEST("BoxPokemon encryption works")
     EXPECT_EQ(GetMonData(&mon, MON_DATA_DYNAMAX_LEVEL), 3);
     EXPECT_EQ(GetMonData(&mon, MON_DATA_OT_GENDER), 0);
 }
+
+TEST("A Pokémon caught from a Trainer is not turned into a Bad Egg")
+{
+    struct Pokemon mon;
+    bool32 isShiny = TRUE;
+
+    ZeroPlayerPartyMons();
+    CreateMon(&mon, SPECIES_CARVANHA, 8, 0x12345678, OTID_STRUCT_PRESET(0xCAFEBABE));
+    SetMonData(&mon, MON_DATA_IS_SHINY, &isShiny);
+
+    EXPECT_EQ(GiveCapturedMonToPlayer(&mon), MON_GIVEN_TO_PARTY);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SANITY_IS_BAD_EGG), FALSE);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_CARVANHA);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_IS_SHINY), TRUE);
+}

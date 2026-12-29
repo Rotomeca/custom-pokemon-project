@@ -3007,13 +3007,25 @@ void CopyMon(void *dest, void *src, size_t size)
     memcpy(dest, src, size);
 }
 
+// L'ID du Dresseur sert de clé de chiffrement : le changer impose de rechiffrer.
+// Utile pour les Pokémon capturés chez un Dresseur, qui n'ont pas l'ID du joueur.
+static void ChangeMonOtId(struct Pokemon *mon, const u8 *otId)
+{
+    bool32 isShiny = GetMonData(mon, MON_DATA_IS_SHINY);
+
+    DecryptBoxMon(&mon->box);
+    SetMonData(mon, MON_DATA_OT_ID, otId);
+    EncryptBoxMon(&mon->box);
+    SetMonData(mon, MON_DATA_IS_SHINY, &isShiny);
+}
+
 u8 GiveCapturedMonToPlayer(struct Pokemon *mon)
 {
     s32 i;
 
     SetMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
     SetMonData(mon, MON_DATA_OT_GENDER, &gSaveBlock2Ptr->playerGender);
-    SetMonData(mon, MON_DATA_OT_ID, gSaveBlock2Ptr->playerTrainerId);
+    ChangeMonOtId(mon, gSaveBlock2Ptr->playerTrainerId);
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
