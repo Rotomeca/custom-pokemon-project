@@ -3626,4 +3626,30 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         ),
         .aiRating = 7,
     },
+    [ABILITY_ENNEMIS_JUREES_SEVIPER] = 
+    {
+        .name = _("Ennemis Jurés"),
+        .description = COMPOUND_STRING(
+            "Inflige plus de dégâts à MANGRIFF.\n"
+            "Augmente la stat la plus forte si KO,\n"
+            "encore plus si c'est MANGRIFF."
+        ),
+        .aiRating = 7,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,       
+    },
+    [ABILITY_ENNEMIS_JUREES_MANGRIFF] = 
+    {
+        .name = _("Ennemis Jurés"),
+        .description = COMPOUND_STRING(
+            "Inflige plus de dégâts à SEVIPER.\n"
+            "Augmente la stat la plus forte si KO,\n"
+            "encore plus si c'est SEVIPER."
+        ),
+        .aiRating = 7,    
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,       
+    }
 };

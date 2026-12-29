@@ -435,5 +435,7 @@ bool32 IsBattlerInReverseMode(enum BattlerId battler);
 bool32 IsBattlerMoveLocked(enum BattlerId battler, u32 moveSlot);
 void SetBattlerReverseMode(enum BattlerId battler, bool32 active);
 void HandleAction_CallShadow(void);
+bool32 IsSeviperMangriffEnnemies(enum BattlerId src, enum BattlerId target);
+bool32 IsEnnemiJuree(enum Ability a);
 
 #endif // GUARD_BATTLE_UTIL_H

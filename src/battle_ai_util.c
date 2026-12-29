@@ -5723,6 +5723,8 @@ bool32 IsMoxieTypeAbility(enum Ability ability)
     case ABILITY_AS_ONE_ICE_RIDER:
     case ABILITY_GRIM_NEIGH:
     case ABILITY_AS_ONE_SHADOW_RIDER:
+    case ABILITY_ENNEMIS_JUREES_MANGRIFF:
+    case ABILITY_ENNEMIS_JUREES_SEVIPER:
         return TRUE;
     default:
         return FALSE;

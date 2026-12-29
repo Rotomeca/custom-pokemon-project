@@ -2226,6 +2226,23 @@ u32 NumFaintedBattlersByAttacker(enum BattlerId battlerAtk)
     return numMonsFainted;
 }
 
+// Ennemis Jurés : +1 cran par K.O., +2 si la victime est le rival (cumulable en double)
+static u32 GetEnnemisJuresKOBoost(enum BattlerId battlerAtk)
+{
+    u32 boost = 0;
+
+    for (enum BattlerId victim = 0; victim < gBattlersCount; victim++)
+    {
+        if (victim == battlerAtk)
+            continue;
+
+        if (IsBattlerTurnDamaged(victim, EXCLUDING_SUBSTITUTES) && !IsBattlerAlive(victim))
+            boost += IsSeviperMangriffEnnemies(battlerAtk, victim) ? 2 : 1;
+    }
+
+    return boost;
+}
+
 bool32 CanMoveBeBlockedByTarget(struct DamageContext *ctx, s32 movePriority)
 {
     return CanAbilityAbsorbMove(ctx)
@@ -4670,6 +4687,25 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                     BattleScriptCall(BattleScript_MagicianActivates);
                     effect = TRUE;
                     break; // found target to steal from
+                }
+            }
+            break;
+        case ABILITY_ENNEMIS_JUREES_MANGRIFF:
+        case ABILITY_ENNEMIS_JUREES_SEVIPER:
+            {
+                if (NoAliveMonsForEitherParty())
+                    break;
+
+                enum Stat stat = (gBattleMons[battler].spAttack > gBattleMons[battler].attack) ? STAT_SPATK : STAT_ATK;
+                u32 boost = GetEnnemisJuresKOBoost(battler);
+
+                if (boost && CompareStat(battler, stat, MAX_STAT_STAGE, CMP_LESS_THAN, ability))
+                {
+                    gLastUsedAbility = ability;
+                    gEffectBattler = gBattlerAbility = battler;
+                    SetStatChange(battler, stat, boost);
+                    BattleScriptCall(BattleScript_AbilityStatChange);
+                    effect = TRUE;
                 }
             }
             break;
@@ -7625,6 +7661,12 @@ static inline uq4_12_t GetGlaiveRushModifier(enum BattlerId battlerDef)
     return UQ_4_12(1.0);
 }
 
+static inline uq4_12_t GetEnnemisJureeModifier(struct DamageContext *ctx) {
+    if (IsEnnemiJuree(ctx->abilities[ctx->battlerAtk]) && IsSeviperMangriffEnnemies(ctx->battlerAtk, ctx->battlerDef))
+        return UQ_4_12(1.5);
+    return UQ_4_12(1.0);
+}
+
 static inline uq4_12_t GetZMaxMoveAgainstProtectionModifier(struct DamageContext *ctx)
 {
     // Runes : une attaque Ténèbres passe avec 30 % de ses dégâts
@@ -7919,6 +7961,7 @@ static inline s32 DoMoveDamageCalcVars(struct DamageContext *ctx)
     DAMAGE_APPLY_MODIFIER(GetWeatherDamageModifier(ctx));
     DAMAGE_APPLY_MODIFIER(GetCriticalModifier(ctx->isCrit));
     DAMAGE_APPLY_MODIFIER(GetGlaiveRushModifier(ctx->battlerDef));
+    DAMAGE_APPLY_MODIFIER(GetEnnemisJureeModifier(ctx));
 
     if (ctx->randomFactor)
     {
@@ -11533,4 +11576,26 @@ bool32 IsBattlerMoveLocked(enum BattlerId battler, u32 moveSlot)
         && !gBattleMons[battler].volatiles.transformed
         && IsBattlerShadow(battler)
         && IsMonMoveSlotLocked(GetBattlerMon(battler), moveSlot);
+}
+
+static u8 IsSeviperOrMangriff(enum BattlerId id) {
+    return (gBattleMons[id].species == SPECIES_ZANGOOSE) ? 1 : 
+           (gBattleMons[id].species == SPECIES_SEVIPER) ? 2 : 0;
+}
+
+bool32 IsEnnemiJuree(enum Ability a) {
+    return  a == ABILITY_ENNEMIS_JUREES_MANGRIFF || 
+            a == ABILITY_ENNEMIS_JUREES_SEVIPER;
+}
+
+bool32 IsSeviperMangriffEnnemies(enum BattlerId src, enum BattlerId target) {
+    u8 a = IsSeviperOrMangriff(src);
+
+    if (a == 0) return FALSE;
+
+    u8 b = IsSeviperOrMangriff(target);
+
+    if (b == 0) return FALSE;
+
+    return a != b;
 }
