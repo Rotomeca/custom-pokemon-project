@@ -3651,5 +3651,14 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .cantBeCopied = TRUE,
         .cantBeSwapped = TRUE,
         .cantBeTraced = TRUE,       
-    }
+    },
+
+    [ABILITY_ASTRE_LUNAIRE] =
+    {
+        .name = _("Astre Lunaire"),
+        .description = COMPOUND_STRING(
+            "Fait se lever la pleine lune."
+        ),
+        .aiRating = 8,
+    },
 };

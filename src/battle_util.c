@@ -41,6 +41,8 @@
 #include "pokedex.h"
 #include "mail.h"
 #include "field_weather.h"
+#include "overworld.h"
+#include "rtc.h"
 #include "constants/abilities.h"
 #include "constants/battle_anim.h"
 #include "constants/battle_move_effects.h"
@@ -278,7 +280,59 @@ static const struct BattleWeatherInfo sBattleWeatherInfo[BATTLE_WEATHER_COUNT] =
         .continuesMessage = B_MSG_WEATHER_TURN_SHADOW_SKY,
         .animation = B_ANIM_SANDSTORM_CONTINUES,
     },
+
+    [BATTLE_WEATHER_FULL_MOON] =
+    {
+        .flag = B_WEATHER_FULL_MOON,
+        .rock = HOLD_EFFECT_NONE, // Toujours 5 tours
+        .abilityStartMessage = B_MSG_STARTED_ASTRE_LUNAIRE,
+        .moveStartMessage = B_MSG_STARTED_FULL_MOON,
+        .endMessage = B_MSG_WEATHER_END_FULL_MOON,
+        .continuesMessage = B_MSG_WEATHER_TURN_FULL_MOON,
+        .animation = B_ANIM_FULL_MOON,
+    },
 };
+
+// Nuits de pleine lune : il y a 365,24 / 29,53 = 12,37 pleines lunes par an, doublées et arrondies : 25 dates
+// fixes, une tous les 14 à 15 jours. Ces nuits-là, les combats en extérieur commencent sous la Pleine Lune.
+static const struct { u8 month; u8 day; } sFullMoonDates[] =
+{
+    {MONTH_JAN,  8}, {MONTH_JAN, 23},
+    {MONTH_FEB,  6}, {MONTH_FEB, 21},
+    {MONTH_MAR,  7}, {MONTH_MAR, 22},
+    {MONTH_APR,  6}, {MONTH_APR, 20},
+    {MONTH_MAY,  5}, {MONTH_MAY, 19},
+    {MONTH_JUN,  3}, {MONTH_JUN, 18},
+    {MONTH_JUL,  2}, {MONTH_JUL, 17}, {MONTH_JUL, 31},
+    {MONTH_AUG, 15}, {MONTH_AUG, 30},
+    {MONTH_SEP, 13}, {MONTH_SEP, 28},
+    {MONTH_OCT, 12}, {MONTH_OCT, 27},
+    {MONTH_NOV, 11}, {MONTH_NOV, 25},
+    {MONTH_DEC, 10}, {MONTH_DEC, 24},
+};
+
+bool32 IsFullMoonDate(u32 month, u32 day)
+{
+    for (u32 i = 0; i < ARRAY_COUNT(sFullMoonDates); i++)
+    {
+        if (sFullMoonDates[i].month == month && sFullMoonDates[i].day == day)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static bool32 IsFullMoonNight(void)
+{
+    if (TESTING) // L'horloge ne doit pas changer le résultat des tests
+        return FALSE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
+        return FALSE;
+    if (!IsMapTypeOutdoors(gMapHeader.mapType))
+        return FALSE;
+    if (GetTimeOfDay() != TIME_NIGHT)
+        return FALSE;
+    return IsFullMoonDate(GetMonth(), GetDay());
+}
 
 u32 GetCurrentBattleWeather(void)
 {
@@ -2918,6 +2972,16 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
                 }
                 break;
             }
+
+            // Nuit de pleine lune : si aucune météo de la carte ne cache le ciel, la Pleine Lune
+            // brille pendant tout le combat (comme les autres météos de carte)
+            if (!effect && gBattleWeather == B_WEATHER_NONE && IsFullMoonNight())
+            {
+                gBattleWeather = B_WEATHER_FULL_MOON;
+                gBattleScripting.animArg1 = B_ANIM_FULL_MOON;
+                meteo = WEATHER_BATTLE_FULL_MOON;
+                effect = TRUE;
+            }
         }
         if (effect)
         {
@@ -3349,6 +3413,20 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
             if (!shouldAbilityTrigger)
                 break;
             if (TryChangeBattleWeather(battler, BATTLE_WEATHER_SUN, gLastUsedAbility))
+            {
+                BattleScriptCall(BattleScript_WeatherAbilityActivates);
+                effect++;
+            }
+            else if (GetWeather() & B_WEATHER_PRIMAL_ANY)
+            {
+                BattleScriptCall(BattleScript_BlockedByPrimalWeather);
+                effect++;
+            }
+            break;
+        case ABILITY_ASTRE_LUNAIRE:
+            if (!shouldAbilityTrigger)
+                break;
+            if (TryChangeBattleWeather(battler, BATTLE_WEATHER_FULL_MOON, gLastUsedAbility))
             {
                 BattleScriptCall(BattleScript_WeatherAbilityActivates);
                 effect++;
@@ -6390,6 +6468,14 @@ static bool32 GetHydroleculeTypes(enum BattlerId battler, enum Type *second)
     return isWater;
 }
 
+// Ball'Météo sous la Pleine Lune : à la fois Spectre et Ténèbres (sur le modèle de Flying Press)
+static bool32 IsFullMoonWeatherBall(struct DamageContext *ctx)
+{
+    return (ctx->weather & B_WEATHER_FULL_MOON)
+        && ctx->moveType == TYPE_GHOST
+        && GetMoveEffect(ctx->move) == EFFECT_WEATHER_BALL;
+}
+
 // Type renforcé par Hydrotension, Trankiherb et Roussit
 static enum Type GetTensionType(enum Ability ability)
 {
@@ -6719,7 +6805,7 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     {
         u32 weather = GetAttackerWeather(ctx->holdEffects[ctx->battlerAtk], ctx->abilities[ctx->battlerAtk], ctx->weather);
         if ((GetConfig(B_SANDSTORM_SOLAR_BEAM) >= GEN_3 && weather & B_WEATHER_LOW_LIGHT)
-            || weather & (B_WEATHER_RAIN | B_WEATHER_ICY_ANY | B_WEATHER_FOG)) // Excludes Sandstorm
+            || weather & (B_WEATHER_RAIN | B_WEATHER_ICY_ANY | B_WEATHER_FOG | B_WEATHER_FULL_MOON)) // Excludes Sandstorm
             modifier = uq4_12_multiply(modifier, UQ_4_12(0.5));
         break;
     }
@@ -7596,9 +7682,33 @@ static inline uq4_12_t GetSameTypeAttackBonusModifier(struct DamageContext *ctx)
         return UQ_4_12(1.0);
     else if (gBattleStruct->pledgeState == PLEDGE_COMBO_ATTACK && IS_BATTLER_OF_TYPE(GetPartnerBattler(ctx->battlerAtk), ctx->moveType))
         return (ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY) ? UQ_4_12(2.0) : UQ_4_12(1.5);
-    else if (!IS_BATTLER_OF_TYPE(ctx->battlerAtk, ctx->moveType) || ctx->move == MOVE_STRUGGLE || ctx->move == MOVE_NONE)
+    else if (ctx->move == MOVE_STRUGGLE || ctx->move == MOVE_NONE)
+        return UQ_4_12(1.0);
+    // Ball'Météo sous la Pleine Lune : STAB si le lanceur est Spectre ou Ténèbres, compté une seule fois
+    else if (!IS_BATTLER_OF_TYPE(ctx->battlerAtk, ctx->moveType)
+          && !(IsFullMoonWeatherBall(ctx) && IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_DARK)))
         return UQ_4_12(1.0);
     return (ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY) ? UQ_4_12(2.0) : UQ_4_12(1.5);
+}
+
+// Pleine Lune : Spectre et Ténèbres x1.3, Psy et Normal x0.75, Pouvoir Lunaire x1.3.
+// La Ball'Météo (Spectre et Ténèbres) n'est renforcée qu'une seule fois.
+static uq4_12_t GetFullMoonDamageModifier(struct DamageContext *ctx)
+{
+    if (ctx->move == MOVE_MOONBLAST)
+        return UQ_4_12(1.3);
+
+    switch (ctx->moveType)
+    {
+    case TYPE_GHOST:
+    case TYPE_DARK:
+        return UQ_4_12(1.3);
+    case TYPE_PSYCHIC:
+    case TYPE_NORMAL:
+        return UQ_4_12(0.75);
+    default:
+        return UQ_4_12(1.0);
+    }
 }
 
 // Utility Umbrella holders take normal damage from what would be rain- and sun-weakened attacks.
@@ -7609,6 +7719,8 @@ static uq4_12_t GetWeatherDamageModifier(struct DamageContext *ctx)
         return UQ_4_12(1.0);// This early exit helps limit AI thinking time
     if (ctx->moveType == TYPE_SHADOW)
         return (ctx->weather & B_WEATHER_SHADOW) ? UQ_4_12(1.5) : UQ_4_12(1.0);
+    if (ctx->weather & B_WEATHER_FULL_MOON)
+        return GetFullMoonDamageModifier(ctx);
     if (GetMoveEffect(ctx->move) == EFFECT_HYDRO_STEAM && (attackerWeather & B_WEATHER_SUN))
         return UQ_4_12(1.5);
     if (ctx->holdEffects[ctx->battlerDef] == HOLD_EFFECT_UTILITY_UMBRELLA)
@@ -8622,6 +8734,13 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
             ctx->moveType = GetMoveArgType(ctx->move);
             modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
             ctx->moveType = primaryType;
+        }
+        // Ball'Météo sous la Pleine Lune : les efficacités Spectre et Ténèbres se multiplient
+        else if (IsFullMoonWeatherBall(ctx) && !ctx->isAnticipation)
+        {
+            ctx->moveType = TYPE_DARK;
+            modifier = CalcTypeEffectivenessMultiplierInternal(ctx, modifier);
+            ctx->moveType = TYPE_GHOST;
         }
         else if (ctx->move == MOVE_HYDROLECULE && !ctx->isAnticipation)
         {
@@ -9695,6 +9814,9 @@ bool32 BlocksPrankster(enum Move move, enum BattlerId battlerPrankster, enum Bat
 {
     if (GetConfig(B_PRANKSTER_DARK_TYPES) < GEN_7)
         return FALSE;
+    // Pleine Lune : Farceur fonctionne sur les types Ténèbres
+    if (GetWeather() & B_WEATHER_FULL_MOON)
+        return FALSE;
     if (!gProtectStructs[battlerPrankster].pranksterElevated)
         return FALSE;
     if (IsBattlerAlly(battlerPrankster, battlerDef))
@@ -10705,6 +10827,9 @@ bool32 CanMoveSkipAccuracyCalc(enum BattlerId battlerAtk, enum BattlerId battler
         if ((attackerWeather & B_WEATHER_RAIN) && MoveAlwaysHitsInRain(move))
             effect = TRUE;
         else if ((attackerWeather & B_WEATHER_ICY_ANY) && MoveAlwaysHitsInHailSnow(move))
+            effect = TRUE;
+        // Pleine Lune : les attaques de statut ne ratent jamais
+        else if ((attackerWeather & B_WEATHER_FULL_MOON) && IsBattleMoveStatus(move))
             effect = TRUE;
 
         if (effect)

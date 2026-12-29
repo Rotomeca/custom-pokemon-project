@@ -1017,6 +1017,7 @@ extern const u8 gBattleAnimGeneral_SafariReaction[];
 extern const u8 gBattleAnimGeneral_HeldItemBerry[];
 extern const u8 gBattleAnimGeneral_ShadowAura[];
 extern const u8 gBattleAnimGeneral_ReverseMode[];
+extern const u8 gBattleAnimGeneral_FullMoon[];
 
 // special animations
 extern const u8 gBattleAnimSpecial_LevelUp[];

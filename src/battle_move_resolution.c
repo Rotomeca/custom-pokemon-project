@@ -1220,6 +1220,10 @@ static enum CancelerResult CancelerMoveFailure(struct BattleCalcValues *cv)
         if (!(GetWeather() & B_WEATHER_ICY_ANY))
             battleScript = BattleScript_ButItFailed;
         break;
+    case EFFECT_HIDDEN_POWER: // Pleine Lune : Puissance Cachée échoue, y compris celle de Zarbi
+        if (GetWeather() & B_WEATHER_FULL_MOON)
+            battleScript = BattleScript_ButItFailed;
+        break;
     case EFFECT_CLANGOROUS_SOUL:
         if (gBattleMons[cv->battlerAtk].hp <= max(1, GetNonDynamaxMaxHP(cv->battlerAtk) / 3))
             battleScript = BattleScript_ButItFailed;

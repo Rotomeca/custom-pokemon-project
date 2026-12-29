@@ -36,6 +36,7 @@ static enum FieldEffectOutcome BenefitsFromSun(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromSandstorm(enum BattlerId battler);
 static enum FieldEffectOutcome BenefitsFromHailOrSnow(enum BattlerId battler, u32 weather);
 static enum FieldEffectOutcome BenefitsFromRain(enum BattlerId battler);
+static enum FieldEffectOutcome BenefitsFromFullMoon(enum BattlerId battler);
 // The following functions all feed into FieldStatusChecker, which is then called by ShouldSetFieldStatus and ShouldClearFieldStatus.
 // They work approximately the same as the weather functions.
 static enum FieldEffectOutcome BenefitsFromElectricTerrain(enum BattlerId battler);
@@ -85,6 +86,8 @@ bool32 WeatherChecker(enum BattlerId battler, u32 weather, enum FieldEffectOutco
             result = BenefitsFromSandstorm(battler);
         else if (weather & B_WEATHER_ICY_ANY)
             result = BenefitsFromHailOrSnow(battler, weather);
+        else if (weather & B_WEATHER_FULL_MOON)
+            result = BenefitsFromFullMoon(battler);
 
         battler = GetPartnerBattler(battler);
 
@@ -320,6 +323,26 @@ static enum FieldEffectOutcome BenefitsFromRain(enum BattlerId battler)
     return FIELD_EFFECT_NEUTRAL;
 }
 
+// Pleine Lune : Spectre, Ténèbres et attaques lunaires renforcés ; Psy, Normal, Puissance Cachée et attaques solaires pénalisés
+static enum FieldEffectOutcome BenefitsFromFullMoon(enum BattlerId battler)
+{
+    if (gAiLogicData->abilities[battler] == ABILITY_PRANKSTER
+     || HasDamagingMoveOfType(battler, TYPE_GHOST)
+     || HasDamagingMoveOfType(battler, TYPE_DARK)
+     || HasMove(battler, MOVE_MOONBLAST)
+     || HasMoveWithEffect(battler, EFFECT_MOONLIGHT)
+     || HasMoveWithEffect(battler, EFFECT_WEATHER_BALL))
+        return FIELD_EFFECT_POSITIVE;
+
+    if (HasDamagingMoveOfType(battler, TYPE_PSYCHIC)
+     || HasDamagingMoveOfType(battler, TYPE_NORMAL)
+     || HasMoveWithEffect(battler, EFFECT_HIDDEN_POWER)
+     || HasLightSensitiveMove(battler))
+        return FIELD_EFFECT_NEGATIVE;
+
+    return FIELD_EFFECT_NEUTRAL;
+}
+
 //TODO: when is electric terrain bad?
 static enum FieldEffectOutcome BenefitsFromElectricTerrain(enum BattlerId battler)
 {
@@ -550,6 +573,17 @@ s32 CalcWeatherScore(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum 
             if (HasDamagingMoveOfType(battlerDef, TYPE_WATER) || HasDamagingMoveOfType(GetPartnerBattler(battlerDef), TYPE_WATER))
                 score += WEAK_EFFECT;
             if (HasMoveWithFlag(battlerDef, MoveHas50AccuracyInSun) || HasMoveWithFlag(GetPartnerBattler(battlerDef), MoveHas50AccuracyInSun))
+                score += WEAK_EFFECT;
+        }
+        break;
+    case BATTLE_WEATHER_FULL_MOON:
+        if (ShouldSetWeather(battlerAtk, B_WEATHER_FULL_MOON))
+        {
+            score += DECENT_EFFECT;
+
+            if (HasDamagingMoveOfType(battlerDef, TYPE_PSYCHIC)
+             || HasDamagingMoveOfType(battlerDef, TYPE_NORMAL)
+             || HasMoveWithEffect(battlerDef, EFFECT_HIDDEN_POWER))
                 score += WEAK_EFFECT;
         }
         break;

@@ -23,6 +23,9 @@
 #define WEATHER_DYNAMIC                 23
 #define WEATHER_COUNT                   24
 
+// Pas une météo de carte : index du message "nuit de pleine lune" dans gWeatherStartsStringIds
+#define WEATHER_BATTLE_FULL_MOON        WEATHER_COUNT
+
 // These are used in maps' coord_weather_event entries.
 // They are not a one-to-one mapping with the engine's
 // internal weather constants above.

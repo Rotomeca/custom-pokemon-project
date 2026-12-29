@@ -1908,6 +1908,8 @@ u32 AI_GetSwitchinWeather(enum BattlerId battler)
         return B_WEATHER_SANDSTORM;
     case ABILITY_SNOW_WARNING:
         return GetConfig(B_SNOW_WARNING) >= GEN_9 ? B_WEATHER_SNOW : B_WEATHER_HAIL;
+    case ABILITY_ASTRE_LUNAIRE:
+        return B_WEATHER_FULL_MOON;
     default:
         return gBattleWeather;
     }

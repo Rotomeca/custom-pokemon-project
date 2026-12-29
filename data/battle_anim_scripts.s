@@ -34,6 +34,23 @@ gBattleAnimGeneral_ReverseMode::
 	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 3, 0, 20, 1
 	goto gBattleAnimGeneral_ShadowAura
 
+@ Pleine Lune : la lune apparaît sur un fond assombri (Rayon Lune sans le soin)
+gBattleAnimGeneral_FullMoon::
+	setalpha 0, 16
+	simple_palette_blend selector=F_PAL_BG, delay=1, initial_blend_y=0, target_blend_y=16, color=RGB_BLACK
+	waitforvisualfinish
+	createsprite gMoonSpriteTemplate, ANIM_ATTACKER, 2, 120, 56
+	createvisualtask AnimTask_AlphaFadeIn, 3, 0, 16, 16, 0, 1
+	playsewithpan SE_M_MOONLIGHT, SOUND_PAN_MIDDLE
+	delay 20
+	createsprite gMoonlightSparkleSpriteTemplate, ANIM_ATTACKER, 40, -12, 0
+	delay 20
+	createsprite gMoonlightSparkleSpriteTemplate, ANIM_ATTACKER, 40, 21, 0
+	delay 20
+	createvisualtask AnimTask_MoonlightEndFade, 2
+	waitforvisualfinish
+	end
+
 gBattleAnimGeneral_ShadowAura::
 	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG, 1, 0, 10, RGB_BLACK
 	playsewithpan SE_M_NIGHTMARE, SOUND_PAN_ATTACKER

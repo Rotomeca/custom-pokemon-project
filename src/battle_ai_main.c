@@ -1781,6 +1781,10 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
          || (HasPartner(battlerAtk) && AreMovesEquivalent(battlerAtk, GetPartnerBattler(battlerAtk), move, aiData->partnerMove)))
             ADJUST_SCORE(-10);
         break;
+    case EFFECT_HIDDEN_POWER: // Échoue sous la Pleine Lune
+        if (weather & B_WEATHER_FULL_MOON)
+            ADJUST_SCORE(-20);
+        break;
     case EFFECT_AURORA_VEIL:
         if (gSideStatuses[GetBattlerSide(battlerAtk)] & SIDE_STATUS_AURORA_VEIL
          || (HasPartner(battlerAtk) && AreMovesEquivalent(battlerAtk, GetPartnerBattler(battlerAtk), move, aiData->partnerMove))
@@ -1989,6 +1993,10 @@ static s32 AI_CheckBadMove(enum BattlerId battlerAtk, enum BattlerId battlerDef,
             break;
         case BATTLE_WEATHER_SHADOW:
             if (weather & (B_WEATHER_SHADOW | B_WEATHER_PRIMAL_ANY))
+                ADJUST_SCORE(-8);
+            break;
+        case BATTLE_WEATHER_FULL_MOON:
+            if (weather & (B_WEATHER_FULL_MOON | B_WEATHER_PRIMAL_ANY))
                 ADJUST_SCORE(-8);
             break;
         case BATTLE_WEATHER_HAIL:

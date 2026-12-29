@@ -798,3 +798,49 @@ Dans `src/data/trainers.party`, sous le Pokémon, ajouter `Shadow: N`, avec `N` 
 ### À faire
 
 - Dessiner le lieu de purification dans Porymap et y attacher `Purification_EventScript_Gardien` (PNJ) et `Purification_EventScript_Pierre` (purification), puis retirer le PNJ provisoire.
+
+## Annexe F : météo Pleine Lune
+
+### Déclenchement
+
+- **Capacité Pleine Lune** (Fée, statut, 5 PP) : 5 tours.
+- **Talent Astre Lunaire** (2e talent de Séléroc) : à l'entrée au combat, 5 tours.
+- **Nuits de pleine lune** : 365,24 / 29,53 = 12,37 pleines lunes par an, doublées : 25 dates fixes (une tous les 14 à 15 jours). Ces nuits-là (`TIME_NIGHT`), les combats en extérieur commencent sous la Pleine Lune pour tout le combat, sauf si la carte a déjà sa météo (pluie, sable, neige…).
+
+| Mois | Dates |
+|---|---|
+| Janvier | 8, 23 |
+| Février | 6, 21 |
+| Mars | 7, 22 |
+| Avril | 6, 20 |
+| Mai | 5, 19 |
+| Juin | 3, 18 |
+| Juillet | 2, 17, 31 |
+| Août | 15, 30 |
+| Septembre | 13, 28 |
+| Octobre | 12, 27 |
+| Novembre | 11, 25 |
+| Décembre | 10, 24 |
+
+Les dates sont dans `sFullMoonDates` (`src/battle_util.c`).
+
+### Effets
+
+| Sujet | Effet |
+|---|---|
+| Attaques Spectre et Ténèbres | x1,3 |
+| Attaques Psy et Normal | x0,75 |
+| Pouvoir Lunaire | x1,3 |
+| Rayon Lune | soigne 2/3 des PV |
+| Synthèse, Aurore | soignent 1/4 des PV |
+| Lance-Soleil, Lame Solaire | puissance divisée par 2 |
+| Puissance Cachée (y compris Zarbi) | échoue |
+| Attaques de statut | ne ratent jamais, priorité -1 |
+| Farceur | +1 et -1 s'annulent ; fonctionne sur les types Ténèbres |
+| Morphéo | ne se transforme pas |
+
+**Ball'Météo** : 100 de puissance, à la fois Spectre et Ténèbres (comme Flying Press). Les deux efficacités se multiplient : x4 sur Psy et Spectre, x0,25 sur Ténèbres, x0,5 sur Fée et Combat, aucun effet sur Normal. STAB si le lanceur est Spectre ou Ténèbres, compté une seule fois. Le x1,3 de la Pleine Lune compte aussi une seule fois.
+
+### À faire
+
+- Donner la capacité Pleine Lune à des Pokémon (aucun ne l'apprend pour l'instant).

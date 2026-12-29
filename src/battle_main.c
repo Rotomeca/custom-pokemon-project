@@ -4916,6 +4916,10 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
         priority += 3;
     }
 
+    // Pleine Lune : les attaques de statut perdent un cran de priorité (Farceur compense)
+    if (!gProtectStructs[battler].quash && IsBattleMoveStatus(move) && (GetWeather() & B_WEATHER_FULL_MOON))
+        priority--;
+
     return priority;
 }
 
@@ -5975,6 +5979,8 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
                 return TYPE_ROCK;
             else if (weather & B_WEATHER_ICY_ANY)
                 return TYPE_ICE;
+            else if (weather & B_WEATHER_FULL_MOON)
+                return TYPE_GHOST; // Et Ténèbres : voir IsFullMoonWeatherBall
             else
                 return moveType;
         }
