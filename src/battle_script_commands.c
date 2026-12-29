@@ -9384,6 +9384,9 @@ static void Cmd_switchoutabilities(void)
         break;
     }
 
+    // Éclipse : le remplaçant direct d'un porteur d'Astre peut gagner +1 (jamais après un K.O.)
+    gBattleStruct->eclipseOutgoingAbility[battler] = GetBattlerAbilityIgnoreMoldBreaker(battler);
+
     gBattleStruct->battlerState[battler].notOnField = TRUE;
 
     gBattlescriptCurrInstr = cmd->nextInstr;

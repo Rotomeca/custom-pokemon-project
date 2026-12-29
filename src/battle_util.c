@@ -3409,6 +3409,7 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_ASTRE_SOLAIRE:
         case ABILITY_DROUGHT:
             if (!shouldAbilityTrigger)
                 break;
@@ -7779,6 +7780,22 @@ static inline uq4_12_t GetEnnemisJureeModifier(struct DamageContext *ctx) {
     return UQ_4_12(1.0);
 }
 
+// Éclipse : en double, un porteur actif d'Astre Solaire et un porteur actif d'Astre Lunaire
+// dans le même camp font x1.3 avec leurs attaques Roche et Psy. Air Lock et Ciel Gris n'y changent rien.
+static inline uq4_12_t GetEclipseModifier(struct DamageContext *ctx)
+{
+    enum Ability ability = ctx->abilities[ctx->battlerAtk];
+    enum BattlerId partner = GetPartnerBattler(ctx->battlerAtk);
+
+    if (ctx->moveType != TYPE_ROCK && ctx->moveType != TYPE_PSYCHIC)
+        return UQ_4_12(1.0);
+    if (!IsAstreAbility(ability) || !IsDoubleBattle() || !IsBattlerAlive(partner))
+        return UQ_4_12(1.0);
+    if (GetBattlerAbilityIgnoreMoldBreaker(partner) != GetEclipsePartnerAbility(ability))
+        return UQ_4_12(1.0);
+    return UQ_4_12(1.3);
+}
+
 static inline uq4_12_t GetZMaxMoveAgainstProtectionModifier(struct DamageContext *ctx)
 {
     // Runes : une attaque Ténèbres passe avec 30 % de ses dégâts
@@ -8074,6 +8091,7 @@ static inline s32 DoMoveDamageCalcVars(struct DamageContext *ctx)
     DAMAGE_APPLY_MODIFIER(GetCriticalModifier(ctx->isCrit));
     DAMAGE_APPLY_MODIFIER(GetGlaiveRushModifier(ctx->battlerDef));
     DAMAGE_APPLY_MODIFIER(GetEnnemisJureeModifier(ctx));
+    DAMAGE_APPLY_MODIFIER(GetEclipseModifier(ctx));
 
     if (ctx->randomFactor)
     {

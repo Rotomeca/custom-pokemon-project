@@ -1902,6 +1902,7 @@ u32 AI_GetSwitchinWeather(enum BattlerId battler)
         return B_WEATHER_RAIN_NORMAL;
     case ABILITY_DROUGHT:
     case ABILITY_ORICHALCUM_PULSE:
+    case ABILITY_ASTRE_SOLAIRE:
         return B_WEATHER_SUN_NORMAL;
     case ABILITY_SAND_STREAM:
     case ABILITY_ESPRIT_DU_DESERT:

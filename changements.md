@@ -804,7 +804,7 @@ Dans `src/data/trainers.party`, sous le Pokémon, ajouter `Shadow: N`, avec `N` 
 ### Déclenchement
 
 - **Capacité Pleine Lune** (Fée, statut, 5 PP) : 5 tours.
-- **Talent Astre Lunaire** (2e talent de Séléroc) : à l'entrée au combat, 5 tours.
+- **Talent Astre Lunaire** (Séléroc, remplace Lévitation) : à l'entrée au combat, 5 tours. Voir « Astre Solaire, Astre Lunaire et Éclipse ».
 - **Nuits de pleine lune** : 365,24 / 29,53 = 12,37 pleines lunes par an, doublées : 25 dates fixes (une tous les 14 à 15 jours). Ces nuits-là (`TIME_NIGHT`), les combats en extérieur commencent sous la Pleine Lune pour tout le combat, sauf si la carte a déjà sa météo (pluie, sable, neige…).
 
 | Mois | Dates |
@@ -841,6 +841,25 @@ Les dates sont dans `sFullMoonDates` (`src/battle_util.c`).
 
 **Ball'Météo** : 100 de puissance, à la fois Spectre et Ténèbres (comme Flying Press). Les deux efficacités se multiplient : x4 sur Psy et Spectre, x0,25 sur Ténèbres, x0,5 sur Fée et Combat, aucun effet sur Normal. STAB si le lanceur est Spectre ou Ténèbres, compté une seule fois. Le x1,3 de la Pleine Lune compte aussi une seule fois.
 
-### À faire
+### Astre Solaire, Astre Lunaire et Éclipse
 
-- Donner la capacité Pleine Lune à des Pokémon (aucun ne l'apprend pour l'instant).
+| Talent | Porteur | Effets |
+|---|---|---|
+| Astre Solaire | Solaroc (remplace Lévitation) | Immunité Sol de Lévitation ; pose le soleil à l'entrée (5 tours, 8 avec Roche Chaude) |
+| Astre Lunaire | Séléroc (remplace Lévitation) | Immunité Sol de Lévitation ; pose la Pleine Lune à l'entrée (5 tours) |
+
+L'immunité Sol a les mêmes exceptions que Lévitation (Gravité, Brise Moule, Balle Fer…). Lévy et Tatia ont Solaroc Astre Solaire et Séléroc Astre Lunaire.
+
+**Éclipse** (effet inclus dans les deux talents) :
+- **En double** : si un porteur actif d'Astre Solaire et un porteur actif d'Astre Lunaire sont dans le même camp, leurs attaques Roche et Psy font x1,3. Le bonus s'arrête dès que l'un sort, est K.O. ou perd son talent.
+- **En simple** : si un porteur de l'un des talents est remplacé directement par un porteur de l'autre (changement, Demi-Tour, changement forcé, mais pas après un K.O.), l'arrivant gagne +1 dans sa plus haute stat entre Attaque et Atq. Spé., sans les boosts. Égalité : Attaque.
+- Air Lock et Ciel Gris n'annulent pas Éclipse. Suc Digestif et Gaz Inhibiteur suppriment l'immunité Sol et Éclipse.
+
+### Capacités de Solaroc et Séléroc
+
+| Pokémon | Capacités liées aux astres |
+|---|---|
+| Solaroc | Boutefeu et Aurore (niveau 1), Zénith (CT) |
+| Séléroc | Pouvoir Lunaire, Rayon Lune, Pleine Lune et Lune Spectrale (niveau 1) |
+
+**Lune Spectrale** : Rayon Spectral (signature de Lunala) à 80 de puissance. Spectre, spéciale, précision 100, 5 PP, ignore le talent de la cible.

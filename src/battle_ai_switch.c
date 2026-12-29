@@ -563,7 +563,7 @@ static bool32 ShouldSwitchIfWonderGuard(struct SwitchAiContext *switchContext)
 static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchContext)
 {
     u8 numAbsorbingAbilities = 0;
-    enum Ability absorbingTypeAbilities[8]; // Max needed for type + move property absorbers
+    enum Ability absorbingTypeAbilities[10]; // Max needed for type + move property absorbers
     enum Ability partyMonAbility;
     enum Type incomingType = CheckDynamicMoveType(GetBattlerMon(switchContext->opposingBattler), switchContext->incomingMove, switchContext->opposingBattler, MON_IN_BATTLE);
 
@@ -611,6 +611,8 @@ static bool32 FindMonThatAbsorbsOpponentsMove(struct SwitchAiContext *switchCont
         absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_EARTH_EATER;
         absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_LEVITATE;
         absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_ESPRIT_DU_DESERT;
+        absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_ASTRE_SOLAIRE;
+        absorbingTypeAbilities[numAbsorbingAbilities++] = ABILITY_ASTRE_LUNAIRE;
     }
     if (IsSoundMove(switchContext->incomingMove))
     {

@@ -255,7 +255,21 @@ bool32 IsInverseBattle(void);
 
 static inline bool32 IsLevitateAbility(enum Ability ability)
 {
-    return ability == ABILITY_LEVITATE || ability == ABILITY_ESPRIT_DU_DESERT;
+    return ability == ABILITY_LEVITATE
+        || ability == ABILITY_ESPRIT_DU_DESERT
+        || ability == ABILITY_ASTRE_SOLAIRE
+        || ability == ABILITY_ASTRE_LUNAIRE;
+}
+
+// Astre Solaire et Astre Lunaire : talents liés par le bonus Éclipse
+static inline bool32 IsAstreAbility(enum Ability ability)
+{
+    return ability == ABILITY_ASTRE_SOLAIRE || ability == ABILITY_ASTRE_LUNAIRE;
+}
+
+static inline enum Ability GetEclipsePartnerAbility(enum Ability ability)
+{
+    return ability == ABILITY_ASTRE_SOLAIRE ? ABILITY_ASTRE_LUNAIRE : ABILITY_ASTRE_SOLAIRE;
 }
 uq4_12_t GetOverworldTypeEffectiveness(struct Pokemon *mon, enum Type moveType);
 void UpdateMoveResultFlags(uq4_12_t modifier, u32 *resultFlags);

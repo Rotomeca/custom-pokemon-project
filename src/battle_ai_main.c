@@ -3482,6 +3482,8 @@ static s32 AI_DoubleBattle(enum BattlerId battlerAtk, enum BattlerId battlerDef,
                 break;  // handled in AI_HPAware
             case ABILITY_LEVITATE:
             case ABILITY_ESPRIT_DU_DESERT:
+            case ABILITY_ASTRE_SOLAIRE:
+            case ABILITY_ASTRE_LUNAIRE:
                 if (moveType != TYPE_GROUND)
                     isMoveAffectedByPartnerAbility = FALSE;
                 break;

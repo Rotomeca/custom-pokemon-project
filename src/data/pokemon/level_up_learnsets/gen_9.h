@@ -8773,6 +8773,8 @@ static const struct LevelUpMove sSeviperLevelUpLearnset[] = {
 static const struct LevelUpMove sLunatoneLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_MOONBLAST),
     LEVEL_UP_MOVE( 1, MOVE_MOONLIGHT),
+    LEVEL_UP_MOVE( 1, MOVE_PLEINE_LUNE),
+    LEVEL_UP_MOVE( 1, MOVE_LUNE_SPECTRALE),
     LEVEL_UP_MOVE( 1, MOVE_TACKLE),
     LEVEL_UP_MOVE( 1, MOVE_HARDEN),
     LEVEL_UP_MOVE( 1, MOVE_CONFUSION),

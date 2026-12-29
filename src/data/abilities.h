@@ -3653,12 +3653,24 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .cantBeTraced = TRUE,       
     },
 
+    // Astre Solaire et Astre Lunaire : Lévitation + talent météo, et bonus Éclipse s'ils sont réunis
     [ABILITY_ASTRE_LUNAIRE] =
     {
         .name = _("Astre Lunaire"),
         .description = COMPOUND_STRING(
-            "Fait se lever la pleine lune."
+            "Lévite et lève la pleine lune."
         ),
-        .aiRating = 8,
+        .aiRating = 9,
+        .breakable = TRUE,
+    },
+
+    [ABILITY_ASTRE_SOLAIRE] =
+    {
+        .name = _("Astre Solaire"),
+        .description = COMPOUND_STRING(
+            "Lévite et invoque le soleil."
+        ),
+        .aiRating = 9,
+        .breakable = TRUE,
     },
 };

@@ -13,6 +13,7 @@
 static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues);
 static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum Hazards hazardType);
 static bool32 SecondEventBlockEvents(struct BattleCalcValues *calcValues);
+static bool32 TryEclipseStatBoost(enum BattlerId battler);
 
 bool32 DoSwitchInEvents(void)
 {
@@ -148,6 +149,16 @@ bool32 DoSwitchInEvents(void)
         gBattleStruct->switchInBattlerCounter = 0;
         gBattleStruct->eventState.switchIn++;
         break;
+    case SWITCH_IN_EVENTS_ECLIPSE:
+        while (gBattleStruct->switchInBattlerCounter < gBattlersCount)
+        {
+            battler = gBattlersByRawSpeed[gBattleStruct->switchInBattlerCounter++];
+            if (TryEclipseStatBoost(battler))
+                return TRUE;
+        }
+        gBattleStruct->switchInBattlerCounter = 0;
+        gBattleStruct->eventState.switchIn++;
+        break;
     case SWITCH_IN_EVENTS_WHITE_HERB:
         while (gBattleStruct->switchInBattlerCounter < gBattlersCount)
         {
@@ -203,6 +214,38 @@ bool32 DoSwitchInEvents(void)
         break;
     }
     return FALSE;
+}
+
+// Éclipse, en simple : si un porteur d'Astre Solaire ou Lunaire est remplacé directement par un porteur
+// de l'autre talent (changement normal, Demi-Tour, changement forcé, mais pas après un K.O.), l'arrivant
+// gagne +1 dans sa plus haute stat entre Attaque et Atq. Spé., sans les boosts. Égalité : Attaque.
+static bool32 TryEclipseStatBoost(enum BattlerId battler)
+{
+    enum Ability outgoing = gBattleStruct->eclipseOutgoingAbility[battler];
+    enum Ability ability;
+    enum Stat stat;
+
+    if (!gBattleStruct->battlerState[battler].switchIn)
+        return FALSE;
+
+    gBattleStruct->eclipseOutgoingAbility[battler] = ABILITY_NONE; // Ne vaut que pour le remplaçant direct
+
+    if (IsDoubleBattle() || !IsBattlerAlive(battler) || !IsAstreAbility(outgoing))
+        return FALSE;
+
+    ability = GetBattlerAbilityIgnoreMoldBreaker(battler);
+    if (ability != GetEclipsePartnerAbility(outgoing))
+        return FALSE;
+
+    stat = (gBattleMons[battler].spAttack > gBattleMons[battler].attack) ? STAT_SPATK : STAT_ATK;
+    if (!CompareStat(battler, stat, MAX_STAT_STAGE, CMP_LESS_THAN, ability))
+        return FALSE;
+
+    gLastUsedAbility = ability;
+    gEffectBattler = gBattlerAbility = battler;
+    SetStatChange(battler, stat, 1);
+    BattleScriptCall(BattleScript_AbilityStatChange);
+    return TRUE;
 }
 
 static bool32 CanBattlerBeHealed(enum BattlerId battler)

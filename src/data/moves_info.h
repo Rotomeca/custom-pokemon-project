@@ -17611,6 +17611,32 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimGeneral_FullMoon,
     },
 
+    // Rayon Spectral (signature de Lunala) à 80 de puissance, pour Séléroc
+    [MOVE_LUNE_SPECTRALE] =
+    {
+        .name = COMPOUND_STRING("Lune Spectrale"),
+        .description = COMPOUND_STRING(
+            "Le lanceur attaque avec un rayon de\n"
+            "lumière lunaire. Ignore le talent de la\n"
+            "cible."
+        ),
+        .effect = EFFECT_HIT,
+        .power = 80,
+        .type = TYPE_GHOST,
+        .accuracy = 100,
+        .pp = 5,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .ignoresTargetAbility = TRUE,
+        .metronomeBanned = B_UPDATED_MOVE_FLAGS >= GEN_8,
+        .contestEffect = CONTEST_EFFECT_STARTLE_MONS_SAME_TYPE_APPEAL,
+        .contestCategory = CONTEST_CATEGORY_SMART,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_MoongeistBeam,
+    },
+
     [MOVE_FLYING_PRESS] =
     {
         .name = COMPOUND_STRING(
