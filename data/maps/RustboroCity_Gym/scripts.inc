@@ -19,6 +19,7 @@ RustboroCity_Gym_EventScript_RoxanneDefeated::
 	setflag FLAG_BADGE01_GET
 	call RustboroCity_Gym_EventScript_GiveExpShare
 	setvar VAR_RUSTBORO_CITY_STATE, 1
+	setvar VAR_VOYAGEUR_STATE, 1
 	addvar VAR_PETALBURG_GYM_STATE, 1
 	setvar VAR_0x8008, 1
 	call Common_EventScript_SetGymTrainers

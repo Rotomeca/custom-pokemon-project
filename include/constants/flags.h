@@ -59,9 +59,9 @@
 #define FLAG_RECEIVED_WALLY_FLOETTE 0x25
 #define FLAG_RECEIVED_GRANDPA_KRAKNOIX 0x26
 #define FLAG_EXP_SHARE       0x27 // Multi Exp activé
-#define FLAG_UNUSED_0x028    0x28 // Unused Flag
-#define FLAG_UNUSED_0x029    0x29 // Unused Flag
-#define FLAG_UNUSED_0x02A    0x2A // Unused Flag
+#define FLAG_RECEIVED_VOYAGEUR_1 0x28 // Cadeau du premier combat du Voyageur reçu
+#define FLAG_HIDE_RUSTBORO_CITY_VOYAGEUR 0x29 // Voyageur devant l'arène de Mérouville
+#define FLAG_HIDE_RUSTBORO_PKMN_CENTER_VOYAGEUR 0x2A // Voyageur au Centre Pokémon de Mérouville
 #define FLAG_UNUSED_0x02B    0x2B // Unused Flag
 #define FLAG_UNUSED_0x02C    0x2C // Unused Flag
 #define FLAG_UNUSED_0x02D    0x2D // Unused Flag
@@ -1337,7 +1337,7 @@
 #define FLAG_UNUSED_0x4FF                                           0x4FF // Unused Flag
 
 // Trainer Flags
-// Trainer flags occupy 0x500 - 0x85F, the last 9 of which are unused
+// Trainer flags occupy 0x500 - (0x500 + MAX_TRAINERS_COUNT - 1)
 // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
 
 #define TRAINER_FLAGS_START                                         0x500

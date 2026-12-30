@@ -15,8 +15,11 @@ void Script_GetChosenMonDefensiveIVs(void);
 
 u16 GiveFacteurEgg(void);
 u16 GiveGrandpaKraknoix(void);
+u16 GiveVoyageurSepiatop(void);
+u16 GetGrandpaMonInParty(void);
 
 // ID du grand-père : trop grand pour les 16 bits affichés, l'écran de résumé le traite à part
 #define GRANDPA_OT_ID 99999
+#define VOYAGEUR_OT_ID 1
 
 #endif // GUARD_SCRIPT_POKEMON_UTIL_H

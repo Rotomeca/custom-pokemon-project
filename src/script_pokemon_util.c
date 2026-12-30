@@ -733,3 +733,51 @@ u16 GiveGrandpaKraknoix(void)
 
     return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
 }
+
+// Le Sepiatop du premier combat du Voyageur : Rotomeca Ball, Ruban Voyageur, DO « Voyageur » (n° 00001)
+// Le nom du DO est limité à PLAYER_NAME_LENGTH (7) caractères : il est tronqué.
+u16 GiveVoyageurSepiatop(void)
+{
+    static const u8 sOtName[] = _("Voyageur");
+    static const enum Move sMoves[MAX_MON_MOVES] = {MOVE_PSYBEAM, MOVE_PECK, MOVE_HYPNOSIS, MOVE_PROTECT};
+    struct Pokemon mon;
+    enum PokeBall ball = BALL_ROTOMECA;
+    enum Item item = ITEM_ABILITY_PATCH;
+    u8 otGender = MALE;
+    u8 abilityNum = 0; // Contestation
+    u8 ribbon = TRUE;
+    u8 ivs = 10;
+    u32 personality = GetMonPersonality(SPECIES_INKAY, MON_GENDER_RANDOM, NATURE_ADAMANT, RANDOM_UNOWN_LETTER);
+
+    CreateMon(&mon, SPECIES_INKAY, 14, personality, OTID_STRUCT_PRESET(VOYAGEUR_OT_ID));
+    SetMonData(&mon, MON_DATA_OT_NAME, sOtName);
+    SetMonData(&mon, MON_DATA_OT_GENDER, &otGender);
+    SetMonData(&mon, MON_DATA_POKEBALL, &ball);
+    SetMonData(&mon, MON_DATA_HELD_ITEM, &item);
+    SetMonData(&mon, MON_DATA_ABILITY_NUM, &abilityNum);
+    SetMonData(&mon, MON_DATA_TRAVELER_RIBBON, &ribbon);
+    for (u32 i = 0; i < NUM_STATS; i++)
+        SetMonData(&mon, MON_DATA_HP_IV + i, &ivs);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(&mon, sMoves[i], i);
+    CalculateMonStats(&mon);
+
+    return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
+}
+
+// Cherche dans l'équipe la lignée aux yeux dorés du grand-père (Kraknoix, Vibraninf, Libégon).
+// Renvoie TRUE et met son nom dans gStringVar1 si elle est présente.
+u16 GetGrandpaMonInParty(void)
+{
+    for (u32 i = 0; i < gPlayerPartyCount; i++)
+    {
+        enum Species species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
+
+        if (species == SPECIES_TRAPINCH_GOLD || species == SPECIES_VIBRAVA_GOLD || species == SPECIES_FLYGON_GOLD)
+        {
+            StringCopy(gStringVar1, GetSpeciesName(species));
+            return TRUE;
+        }
+    }
+    return FALSE;
+}

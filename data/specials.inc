@@ -644,3 +644,5 @@ gSpecials::
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
 	def_special GiveGrandpaKraknoix
+	def_special GiveVoyageurSepiatop
+	def_special GetGrandpaMonInParty

@@ -860,13 +860,15 @@
 #define TRAINER_BRENDAN_PLACEHOLDER         853
 #define TRAINER_MAY_PLACEHOLDER             854
 #define TRAINER_FACTEUR                     855
+#define TRAINER_VOYAGEUR_1                  856
 
-// NOTE: Because each Trainer uses a flag to determine when they are defeated, there is only space for 9 additional trainers before trainer flag space overflows
+// NOTE: Chaque dresseur utilise un flag pour savoir s'il est battu. MAX_TRAINERS_COUNT_EMERALD (1024) laisse de la place pour les dresseurs à venir.
+//       Le relever agrandit la sauvegarde (flags) et décale les flags suivants.
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     856
-#define MAX_TRAINERS_COUNT_EMERALD 864
+#define TRAINERS_COUNT_EMERALD     857
+#define MAX_TRAINERS_COUNT_EMERALD 1024
 
 #if IS_FRLG
 #define TRAINERS_COUNT                      TRAINERS_COUNT_FRLG

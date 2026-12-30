@@ -17634,3 +17634,72 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Hyper Voice
 - Draco Meteor
 - Protect
+
+=== TRAINER_VOYAGEUR_1 ===
+Name: VOYAGEUR
+Class: Voyageur
+Pic: Gentleman Frlg
+Gender: Male
+Music: Intense
+Double Battle: Yes
+AI: Smart Trainer
+
+SPECIES_BELLSPROUT @ Oran Berry
+Ability: Chlorophyll
+Level: 14
+Nature: Modest
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Vine Whip
+- Acid
+- Sleep Powder
+- Wrap
+
+SPECIES_INKAY
+Ability: Contrary
+Level: 14
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Psybeam
+- Peck
+- Hypnosis
+- Protect
+
+SPECIES_KUBFU
+Ability: Inner Focus
+Level: 14
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Rock Smash
+- Aerial Ace
+- Focus Energy
+- Scary Face
+
+SPECIES_HONEDGE
+Ability: No Guard
+Level: 14
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Fury Cutter
+- Shadow Sneak
+- Tackle
+- Screech
+
+SPECIES_MELTAN
+Ability: Magnet Pull
+Level: 14
+Nature: Modest
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Thunder Shock
+- Headbutt
+- Harden
+- Thunder Wave
+
+SPECIES_TERAPAGOS @ Sitrus Berry
+Ability: Tera Shift
+Level: 16
+Nature: Modest
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Rapid Spin
+- Ancient Power
+- Withdraw
+- Protect

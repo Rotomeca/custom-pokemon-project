@@ -399,7 +399,7 @@ Artiste ne peut être ni copié, ni échangé.
 | **Shadow Ball** (nouvelle) | Pokémon Obscurs | Capture **x4** sur un Obscur, **x0,1** sur un Pokémon normal | Rare : 5 données par le professeur avec le Snatcheur, puis une par badge. Après la Ligue : **5000 Pokédollars l'unité**, vendue par un assistant du professeur, au labo |
 | **Patch Talent** | Tous | Donne le talent caché | En jeu, lieu à choisir |
 | **Toupie** | Spinda | Objet tenu. Attaque, Défense, Atq. Spé, Déf. Spé et Vitesse x1,5, **sauf une, tirée au hasard** à chaque entrée | Certains Spinda sauvages la portent (Route 113). Proposition : 5 % de chances |
-| **Pierre Dimensionnelle** (affichée « Pierre Dimension ») | Pokémon à évolution impossible sur ce support | Fait évoluer à partir d'un certain niveau (règle ci-dessous) | Proposition : une offerte par le Voyageur avec Sepiatop, puis en vente à Nénucrique |
+| **Pierre Dimensionnelle** (affichée « Pierre Dimension ») | Pokémon à évolution impossible sur ce support | Fait évoluer à partir d'un certain niveau (règle ci-dessous) | Proposition : en vente à Nénucrique (le Voyageur n'en offre plus : Sepiatop évolue par niveau) |
 | **999 pièces de Mordudor** | Mordudor | Le font évoluer en Gromago | **À chaque victoire contre la Ligue** : une Poké Ball par terre dans la chambre du joueur, avec une lettre la première fois |
 | **Partition Oubliée** | Meloetta | Change entre Gloire Passée et Forme Chant. Réutilisable, hors combat. Sans effet sur une Meloetta Obscure | Ancien directeur de Vergazon, contre un Pokémon au Ruban Artiste |
 
@@ -1490,7 +1490,7 @@ Un seul effet chacun, sans gros changement du moteur.
 Équipes complètes en section 8. Dialogues : Tommy.
 
 - [ ] 7.1 **Script du Voyageur** : à la sortie de chaque ville, soin avant le combat, une défaite ne bloque pas l'histoire.
-- [ ] 7.2 **Combat 1** (Roxanne) : cadeau Sepiatop et une Pierre Dimensionnelle. Premier indice sur les Obscurs.
+- [ ] 7.2 **Combat 1** (Roxanne) : cadeau Sepiatop (Pilule Talent tenue, Rotomeca Ball, Ruban Voyageur, DO « Voyageur » n° 00001), sans Pierre Dimensionnelle. Premier indice sur les Obscurs.
 - [ ] 7.3 **Combat 2** (Bastien) : cadeau Zarbi, Alphabet Ancien.
 - [ ] 7.4 **Combat 3** (Voltère) : cadeau Phione.
 - [ ] 7.5 **Combat 4** (Adriane) : cadeau Hexagel et méga gemme de sepiatroce.

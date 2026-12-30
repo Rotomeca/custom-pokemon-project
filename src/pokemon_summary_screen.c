@@ -260,6 +260,7 @@ static void CreateTextPrinterTask(u8);
 static void PrintInfoPageText(void);
 static void Task_PrintInfoPage(u8);
 static void PrintMonOTName(void);
+static const u8 sVoyageurOtName[] = _("Voyageur");
 static void PrintMonOTID(void);
 static void PrintMonAbilityName(void);
 static void PrintMonAbilityDescription(void);
@@ -1568,6 +1569,8 @@ static bool8 ExtractMonDataToSummaryStruct(struct Pokemon *mon)
         sum->ailment = GetMonAilment(mon);
         sum->OTGender = GetMonData(mon, MON_DATA_OT_GENDER);
         sum->OTID = GetMonData(mon, MON_DATA_OT_ID);
+        if (sum->OTID == VOYAGEUR_OT_ID) // le nom du DO est limité à 7 caractères : on affiche le nom complet
+            StringCopy(sum->OTName, sVoyageurOtName);
         sum->metLocation = GetMonData(mon, MON_DATA_MET_LOCATION);
         sum->metLevel = GetMonData(mon, MON_DATA_MET_LEVEL);
         sum->metGame = GetMonData(mon, MON_DATA_MET_GAME);
