@@ -1828,6 +1828,28 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_RotomCatalog,
     },
 
+    [ITEM_PIERRE_DIMENSIONNELLE] =
+    {
+        .name = ITEM_NAME("Pierre Dimension"),
+        .pluralName = ITEM_PLURAL_NAME("Pierres Dimension"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "Une pierre venue d'ailleurs.\n"
+            "Fait évoluer les Pokémon\n"
+            "qui ne peuvent plus le faire\n"
+            "par échange, à partir d'un\n"
+            "certain niveau."
+        ),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_EVOLUTION_STONE,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_EvolutionStone,
+        .effect = gItemEffect_EvoItem,
+        .flingPower = 30,
+        .iconPic = gItemIcon_LinkingCord, // TODO : icône dédiée
+        .iconPalette = gItemIconPalette_LinkingCord,
+    },
+
     [ITEM_ABILITY_PATCH] =
     {
         .name = ITEM_NAME("Patch Talent"),

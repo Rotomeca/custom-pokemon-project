@@ -317,6 +317,8 @@ enum EvolutionConditions {
     IF_BAG_ITEM_COUNT,                  // The Player has the specific amount of an item in the bag. It then removes those items.
     IF_REGION,                          // The Player is in the specific region.
     IF_NOT_REGION,                      // The Player is NOT in the specific region.
+    // Romhack
+    IF_MIN_LEVEL,                       // The Pokémon is at least at the defined level. Used with EVO_ITEM, for the Pierre Dimensionnelle.
     CONDITIONS_END
 };
 

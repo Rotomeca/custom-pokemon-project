@@ -188,6 +188,23 @@ Les talents Début simple et Teratype sont décrits dans [la section 8](#8-autre
 | Sanscorpsite | Méga-gemme de Sanscorps |
 | Sanscorpsozélite | Cristal Z : toute attaque Spectre offensive de Sanscorps devient Screameur |
 | Multi Exp | Objet rare activable et désactivable (fonctionnement des générations récentes) |
+| Pierre Dimensionnelle | Fait évoluer les Pokémon qui évoluaient par échange, à partir d'un niveau (voir ci-dessous). Nom affiché « Pierre Dimension » (limite de 20 caractères). Prix provisoire : 5000 ; icône provisoire (celle du Fil de Liaison) |
+
+### Pierre Dimensionnelle
+
+Elle remplace l'échange. Comme une pierre d'évolution, elle s'utilise depuis le menu de l'équipe. Elle est gérée par les données d'évolution : `{EVO_ITEM, ITEM_PIERRE_DIMENSIONNELLE, cible, CONDITIONS({IF_MIN_LEVEL, N})}`. La nouvelle condition `IF_MIN_LEVEL` vérifie le niveau (et s'affiche dans le Pokédex).
+
+| Cas | Niveau requis |
+|---|---|
+| Pokémon de base (un bébé compte comme base) | 30 |
+| Pokémon déjà évolué une fois | 45 |
+
+Le Fil de Liaison ne fait plus évoluer personne : ses évolutions sont remplacées par celles de la pierre.
+
+| Pokémon | Niveau | Évolution |
+|---|---|---|
+| Kadabra, Machopeur, Gravalanch (et d'Alola), Spectrum, Géolithe, Ouvrifier | 45 | Alakazam, Mackogneur, Grolem (et d'Alola), Ectoplasma, Gigalithe, Bétochef |
+| Brocélôme, les quatre Pitrouille | 30 | Desséliande, les quatre Banshitrouye |
 
 ## 6. Équilibrage de Pokémon existants
 
