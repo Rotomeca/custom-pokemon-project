@@ -6161,11 +6161,11 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
         break;
     }
 
-    if (IsSoundMove(move) && ability == ABILITY_LIQUID_VOICE)
+    if (IsSoundMove(move) && ability == ABILITY_LIQUID_VOICE && moveType != TYPE_SHADOW)
     {
         return TYPE_WATER;
     }
-    else if (IsSoundMove(move) && ability == ABILITY_VOIX_CASSEE)
+    else if (IsSoundMove(move) && ability == ABILITY_VOIX_CASSEE && moveType != TYPE_SHADOW)
     {
         return TYPE_FIGHTING;
     }

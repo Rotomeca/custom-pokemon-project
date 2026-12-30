@@ -17720,6 +17720,38 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_PayDay,
     },
 
+    [MOVE_RYTHME_NOIR] =
+    {
+        .name = COMPOUND_STRING("Rythme Noir"),
+        .description = COMPOUND_STRING(
+            "Un brouhaha obscur durant 3 tours.\n"
+            "Personne ne peut s'endormir."),
+        .effect = EFFECT_HIT,
+        .power = 60,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_RANDOM,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_SPECIAL,
+        .soundMove = TRUE,
+        .ignoresSubstitute = TRUE,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_UPROAR,
+            .self = TRUE,
+        }),
+        .instructBanned = TRUE,
+        .parentalBondBanned = TRUE,
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_Uproar,
+    },
+
     [MOVE_FLYING_PRESS] =
     {
         .name = COMPOUND_STRING(

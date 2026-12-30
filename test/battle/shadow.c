@@ -435,3 +435,36 @@ TEST("Obscurs Dex: a state never goes back down")
     EXPECT_EQ(GetObscursDexState(50), OBSCURS_DEX_SHADOW);
     EXPECT_EQ(GetObscursDexState(51), OBSCURS_DEX_PURIFIED);
 }
+
+SINGLE_BATTLE_TEST("Rythme Noir : Voix Cassée ne le change pas en type Combat", s16 damage)
+{
+    enum Ability ability;
+    PARAMETRIZE { ability = ABILITY_NONE; }
+    PARAMETRIZE { ability = ABILITY_VOIX_CASSEE; }
+    GIVEN {
+        ASSUME(IsSoundMove(MOVE_RYTHME_NOIR));
+        ASSUME(GetMoveType(MOVE_RYTHME_NOIR) == TYPE_SHADOW);
+        PLAYER(SPECIES_WOBBUFFET) { Ability(ability); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_RYTHME_NOIR); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_EQ(results[0].damage, results[1].damage);
+    }
+}
+
+SINGLE_BATTLE_TEST("Rythme Noir : Brouhaha obscur, personne ne peut s'endormir")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_RYTHME_NOIR); }
+        TURN { MOVE(opponent, MOVE_SPLASH); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_RYTHME_NOIR, player);
+        MESSAGE("Qulbutoké continue son brouhaha!");
+    }
+}
