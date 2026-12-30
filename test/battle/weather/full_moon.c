@@ -327,3 +327,29 @@ AI_SINGLE_BATTLE_TEST("AI doesn't use Hidden Power under a Full Moon")
         TURN { EXPECT_MOVE(opponent, MOVE_TACKLE); }
     }
 }
+
+// Pleine Lune n'est utile à l'IA que si elle a une attaque Spectre ou Ténèbres (ou Lune Spectrale, Pouvoir Lunaire…) :
+// les attaques Psy et Normal y sont affaiblies. Test générique « above Splash » : test/battle/ai/values_moves_over_splash.c
+AI_SINGLE_BATTLE_TEST("Full Moon is used by the AI when it has a Ghost move")
+{
+    GIVEN {
+        ASSUME(GetMoveType(MOVE_SHADOW_BALL) == TYPE_GHOST);
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_SPLASH, MOVE_PLEINE_LUNE, MOVE_SHADOW_BALL); }
+    } WHEN {
+        TURN { EXPECT_MOVE(opponent, MOVE_PLEINE_LUNE); }
+    }
+}
+
+AI_SINGLE_BATTLE_TEST("Full Moon is not used by the AI when it only has Psychic or Normal moves")
+{
+    GIVEN {
+        ASSUME(GetMoveType(MOVE_PSYCHIC) == TYPE_PSYCHIC);
+        AI_FLAGS(AI_FLAG_CHECK_BAD_MOVE | AI_FLAG_CHECK_VIABILITY | AI_FLAG_TRY_TO_FAINT);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { Moves(MOVE_PLEINE_LUNE, MOVE_PSYCHIC); }
+    } WHEN {
+        TURN { NOT_EXPECT_MOVE(opponent, MOVE_PLEINE_LUNE); }
+    }
+}

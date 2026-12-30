@@ -621,6 +621,8 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 801-900")
         case EFFECT_WEATHER:
             if (GetMoveWeatherType(j) == BATTLE_WEATHER_SNOW || GetMoveWeatherType(j) == BATTLE_WEATHER_SHADOW) // Ciel Noir : test/battle/shadow.c
                 break;
+            else if (GetMoveWeatherType(j) == BATTLE_WEATHER_FULL_MOON) // Pleine Lune : test/battle/weather/full_moon.c
+                break;
             else
                 PARAMETRIZE { move = j; }
             break;
