@@ -261,7 +261,6 @@ const u8 gText_MailMessageWillBeLost[] = _("Si la LETTRE est enlevée,\nle messa
 const u8 gText_RemoveMailBeforeItem[] = _("Il faut enlever la LETTRE pour \npouvoir garder un objet.{PAUSE_UNTIL_PRESS}");
 const u8 gText_PkmnWasGivenItem[] = _("{STR_VAR_1} doit tenir\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}");
 const u8 gText_PkmnAlreadyHoldingItemSwitch[] = _("{STR_VAR_1} tient déjà\n{STR_VAR_2}!\pEchanger les deux objets?");
-const u8 gText_ItemCantBeRemoved[] = _("{STR_VAR_2} ne peut pas être\nretiré à {STR_VAR_1}!{PAUSE_UNTIL_PRESS}");
 const u8 gText_PkmnNotHolding[] = _("{STR_VAR_1} ne tient rien.{PAUSE_UNTIL_PRESS}");
 const u8 gText_ReceivedItemFromPkmn[] = _("Reçu {STR_VAR_2} de\n{STR_VAR_1}.{PAUSE_UNTIL_PRESS}");
 const u8 gText_MailTakenFromPkmn[] = _("La LETTRE a été prise\nau POKéMON.{PAUSE_UNTIL_PRESS}");

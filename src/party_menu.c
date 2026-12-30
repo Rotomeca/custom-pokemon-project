@@ -461,8 +461,6 @@ static void CursorCb_Cancel1(u8);
 static void CursorCb_Item(u8);
 static void CursorCb_Give(u8);
 static void CursorCb_TakeItem(u8);
-static void DisplayItemCantBeRemovedMessage(struct Pokemon *, enum Item);
-static void Task_CantSwitchLockedItem(u8);
 static void CursorCb_MoveItem(u8);
 static void CursorCb_Mail(u8);
 static void CursorCb_Read(u8);
@@ -2089,24 +2087,6 @@ static void DisplayTookHeldItemMessage(struct Pokemon *mon, enum Item item, bool
     ScheduleBgCopyTilemapToVram(2);
 }
 
-static void DisplayItemCantBeRemovedMessage(struct Pokemon *mon, enum Item item)
-{
-    GetMonNickname(mon, gStringVar1);
-    CopyItemName(item, gStringVar2);
-    StringExpandPlaceholders(gStringVar4, gText_ItemCantBeRemoved);
-    DisplayPartyMenuMessage(gStringVar4, TRUE);
-    ScheduleBgCopyTilemapToVram(2);
-}
-
-static void Task_CantSwitchLockedItem(u8 taskId)
-{
-    if (!gPaletteFade.active)
-    {
-        DisplayItemCantBeRemovedMessage(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId], sPartyMenuItemId);
-        gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
-    }
-}
-
 static void DisplayAlreadyHoldingItemSwitchMessage(struct Pokemon *mon, enum Item item, bool8 keepOpen)
 {
     GetMonNickname(mon, gStringVar1);
@@ -2144,7 +2124,6 @@ enum TryTakeMonItemResult
 {
     TAKE_NO_ITEM,
     TAKE_NO_BAG_SPACE,
-    TAKE_LOCKED,
     TAKE_OK,
 };
 
@@ -2154,9 +2133,6 @@ static enum TryTakeMonItemResult TryTakeMonItem(struct Pokemon *mon)
 
     if (item == ITEM_NONE)
         return TAKE_NO_ITEM;
-
-    if (IsMonHeldItemLocked(mon))
-        return TAKE_LOCKED;
 
     if (!AddBagItem(item, 1))
         return TAKE_NO_BAG_SPACE;
@@ -3513,9 +3489,7 @@ static void CB2_GiveHoldItem(void)
         // Already holding item
         if (sPartyMenuItemId != ITEM_NONE)
         {
-            InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_NONE,
-                          IsMonHeldItemLocked(&gParties[B_TRAINER_PLAYER][gPartyMenu.slotId]) ? Task_CantSwitchLockedItem : Task_SwitchHoldItemsPrompt,
-                          gPartyMenu.exitCallback);
+            InitPartyMenu(gPartyMenu.menuType, KEEP_PARTY_LAYOUT, gPartyMenu.action, TRUE, PARTY_MSG_NONE, Task_SwitchHoldItemsPrompt, gPartyMenu.exitCallback);
         }
         // Give mail
         else if (ItemIsMail(gSpecialVar_ItemId))
@@ -3693,9 +3667,6 @@ static void CursorCb_TakeItem(u8 taskId)
         BufferBagFullCantTakeItemMessage(item);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
         break;
-    case TAKE_LOCKED:
-        DisplayItemCantBeRemovedMessage(mon, item);
-        break;
     case TAKE_OK:
         DisplayTookHeldItemMessage(mon, item, TRUE);
         break;
@@ -3717,11 +3688,6 @@ static void CursorCb_Toss(u8 taskId)
         GetMonNickname(mon, gStringVar1);
         StringExpandPlaceholders(gStringVar4, gText_PkmnNotHolding);
         DisplayPartyMenuMessage(gStringVar4, TRUE);
-        gTasks[taskId].func = Task_UpdateHeldItemSprite;
-    }
-    else if (IsMonHeldItemLocked(mon))
-    {
-        DisplayItemCantBeRemovedMessage(mon, item);
         gTasks[taskId].func = Task_UpdateHeldItemSprite;
     }
     else

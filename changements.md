@@ -223,8 +223,7 @@ Elle remplace l'échange. Comme une pierre d'évolution, elle s'utilise depuis l
 
 - Transformé (formes Soleil, Pluie, Neige) : Atq. Spé. (attaques spéciales) et Vitesse x1,5.
 - La météo posée par le porteur dure 8 tours, quelle que soit sa forme.
-- Ne peut pas être retiré à Morphéo : ni en combat (Sabotage, Larcin, Tour de Magie…), ni depuis le menu de l'équipe (reprendre, jeter, échanger). Sur un autre Pokémon, il n'a aucun effet et se retire normalement.
-- **Pas encore bloqué** depuis le PC (retrait d'objet dans les boîtes).
+- Objet normal pour le joueur (donner, reprendre, jeter dans les menus et le PC). « Impossible à retirer » ne vaut que contre les capacités adverses : Sabotage, Larcin, Tour de Magie, Passe-Passe… ne peuvent pas le prendre ni l'échanger à un Morphéo. Sur un autre Pokémon, il n'a aucun effet et se retire normalement.
 
 ### Toupie (Spinda)
 

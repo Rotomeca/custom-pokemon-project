@@ -4251,16 +4251,6 @@ enum Species GetGMaxTargetSpecies(enum Species species)
     return species;
 }
 
-// Le Baromètre ne peut pas être retiré à Morphéo.
-bool32 IsMonHeldItemLocked(struct Pokemon *mon)
-{
-    enum Item item = GetMonData(mon, MON_DATA_HELD_ITEM);
-
-    return item != ITEM_NONE
-        && GetItemHoldEffect(item) == HOLD_EFFECT_BAROMETRE
-        && GET_BASE_SPECIES_ID(GetMonData(mon, MON_DATA_SPECIES)) == SPECIES_CASTFORM;
-}
-
 bool32 DoesMonMeetAdditionalConditions(struct Pokemon *mon, const struct EvolutionParam *params, struct Pokemon *tradePartner, u32 partyId, bool32 *canStopEvo, enum EvoState evoState)
 {
     u32 i, j;

@@ -2097,7 +2097,7 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, u8 partyIdBattlerOn1, u8 partyI
 }
 
 // Baromètre (objet unique de Morphéo) : transformé, Atq. Spé. et Vitesse x1,5 ; la météo qu'il pose dure 8 tours ;
-// il ne peut pas être retiré à Morphéo.
+// il ne peut pas être retiré à Morphéo par une capacité adverse (Sabotage, Larcin, Tour de Magie…).
 bool32 IsMorpheoTransformed(enum Species species)
 {
     return species == SPECIES_CASTFORM_SUNNY || species == SPECIES_CASTFORM_RAINY || species == SPECIES_CASTFORM_SNOWY;
