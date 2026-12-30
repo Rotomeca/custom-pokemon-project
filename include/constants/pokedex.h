@@ -1115,6 +1115,43 @@ enum NationalDexOrder
     F(MUDKIP) \
     F(MARSHTOMP) \
     F(SWAMPERT) \
+    F(CHIKORITA) \
+    F(BAYLEEF) \
+    F(MEGANIUM) \
+    F(CHARMANDER) \
+    F(CHARMELEON) \
+    F(CHARIZARD) \
+    F(TOTODILE) \
+    F(CROCONAW) \
+    F(FERALIGATR) \
+    F(BELLSPROUT) \
+    F(WEEPINBELL) \
+    F(VICTREEBEL) \
+    F(FENNEKIN) \
+    F(BRAIXEN) \
+    F(DELPHOX) \
+    F(HOPPIP) \
+    F(SCATTERBUG) \
+    F(TAROUNTULA) \
+    F(YUNGOOS) \
+    F(SENTRET) \
+    F(GOSSIFLEUR) \
+    F(PIDOVE) \
+    F(SHELLOS) \
+    F(SNUBBULL) \
+    F(BUIZEL) \
+    F(CUTIEFLY) \
+    F(EEVEE) \
+    F(FIDOUGH) \
+    F(RIOLU) \
+    F(ROOKIDEE) \
+    F(SHINX) \
+    F(WATTREL) \
+    F(CATERPIE) \
+    F(WEEDLE) \
+    F(HOOTHOOT) \
+    F(BURMY) \
+    F(SEWADDLE) \
     F(POOCHYENA) \
     F(MIGHTYENA) \
     F(ZIGZAGOON) \

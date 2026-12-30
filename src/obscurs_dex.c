@@ -39,6 +39,8 @@ static const u8 sText_Types[] = _("Type : ");
 static const u8 sText_Place[] = _("Lieu : ");
 static const u8 sText_PlaceUnknown[] = _("inconnu");
 static const u8 sText_Slash[] = _(" / ");
+static const u8 sText_Space[] = _(" ");
+static const u8 sText_TwoSpaces[] = _("  ");
 static const u8 sText_Level[] = _("Niv. ");
 static const u8 sText_SeenOnly[] = _("Pas encore capturé.");
 static const u8 sText_Missed[] = _("Raté : chez le professeur,\nà retenter au labo.");
@@ -122,7 +124,7 @@ static void DrawEntry(void)
     // Numéro et nom
     ptr = StringCopy(gStringVar1, sText_Number);
     ptr = ConvertIntToDecimalStringN(ptr, sSelected, STR_CONV_MODE_LEADING_ZEROS, 3);
-    ptr = StringAppend(gStringVar1, (const u8 *)" ");
+    ptr = StringAppend(gStringVar1, sText_Space);
     if (state == OBSCURS_DEX_UNKNOWN)
         StringAppend(gStringVar1, sText_Unknown);
     else
@@ -157,7 +159,7 @@ static void DrawEntry(void)
         default:
             ptr = StringCopy(gStringVar4, sText_Level);
             ptr = ConvertIntToDecimalStringN(ptr, entry->level, STR_CONV_MODE_LEFT_ALIGN, 3);
-            ptr = StringAppend(gStringVar4, (const u8 *)"  ");
+            ptr = StringAppend(gStringVar4, sText_TwoSpaces);
             StringAppend(gStringVar4, state == OBSCURS_DEX_PURIFIED ? sText_PurifiedState : sText_NotPurified);
             Print(5 * LINE_HEIGHT, gStringVar4);
             if (state == OBSCURS_DEX_PURIFIED)
