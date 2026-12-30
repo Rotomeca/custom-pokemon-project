@@ -1890,6 +1890,62 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_RotomCatalog,
     },
 
+    [ITEM_PARFUM] =
+    {
+        .name = ITEM_NAME("Parfum"),
+        .pluralName = ITEM_PLURAL_NAME("Parfums"),
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "Un parfum qui apaise un\n"
+            "Pokémon Obscur : sa jauge\n"
+            "de conscience baisse un\n"
+            "peu."
+        ),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_FIELD_USE,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Parfum,
+        .iconPic = gItemIcon_Potion, // TODO : icône dédiée
+        .iconPalette = gItemIconPalette_Potion,
+    },
+
+    [ITEM_PARFUM_SOMBRE] =
+    {
+        .name = ITEM_NAME("Parfum Sombre"),
+        .pluralName = ITEM_PLURAL_NAME("Parfums Sombres"),
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "Un parfum fort qui apaise\n"
+            "un Pokémon Obscur : sa\n"
+            "jauge de conscience baisse\n"
+            "beaucoup."
+        ),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_FIELD_USE,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Parfum,
+        .iconPic = gItemIcon_Potion, // TODO : icône dédiée
+        .iconPalette = gItemIconPalette_SuperPotion,
+    },
+
+    [ITEM_PARFUM_PUR] =
+    {
+        .name = ITEM_NAME("Parfum Pur"),
+        .pluralName = ITEM_PLURAL_NAME("Parfums Purs"),
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "Un parfum très pur qui\n"
+            "vide la jauge de conscience\n"
+            "d'un Pokémon Obscur."
+        ),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_FIELD_USE,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Parfum,
+        .iconPic = gItemIcon_LargePotion, // TODO : icône dédiée
+        .iconPalette = gItemIconPalette_FullRestore,
+    },
+
     [ITEM_ABILITY_PATCH] =
     {
         .name = ITEM_NAME("Patch Talent"),

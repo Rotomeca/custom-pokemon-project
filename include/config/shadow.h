@@ -25,6 +25,8 @@
 #define MAX_SHADOW_STORED_EXP           0xFFFFFF
 #define SHADOW_TINT_COLOR               RGB(12, 2, 20) // Teinte violette du sprite
 #define SHADOW_TINT_COEFF               6              // 0 à 16
+#define SHADOW_PERFUME_GAUGE_LOSS       500  // Parfum
+#define SHADOW_PERFUME_DARK_GAUGE_LOSS  1000 // Parfum Sombre (le Parfum Pur vide toute la jauge)
 #define SHADOW_PURIFY_EXP_PERCENT       80   // Part de l'EXP en réserve rendue à la purification
 
 #define MAX_SHADOW_ID                   130  // Les 130 Pokémon Obscurs

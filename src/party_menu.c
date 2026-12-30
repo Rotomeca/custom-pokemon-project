@@ -5270,6 +5270,41 @@ static void Task_ClosePartyMenuAfterText(u8 taskId)
     }
 }
 
+static const u8 sText_PerfumeCalmed[] = _("La conscience de {STR_VAR_1}\nrevient peu à peu…{PAUSE_UNTIL_PRESS}");
+static const u8 sText_PerfumeReady[] = _("{STR_VAR_1} est apaisé !\nIl peut être purifié.{PAUSE_UNTIL_PRESS}");
+
+// Parfums : baissent la jauge de conscience d'un Pokémon Obscur et le sortent du mode Retour.
+void ItemUseCB_Parfum(u8 taskId, TaskFunc task)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
+    enum Item item = gSpecialVar_ItemId;
+    bool32 inReverseMode = GetMonData(mon, MON_DATA_REVERSE_MODE);
+
+    if (!IsMonShadow(mon) || (GetMonHeartGauge(mon) == 0 && !inReverseMode))
+    {
+        gPartyMenuUseExitCallback = FALSE;
+        PlaySE(SE_SELECT);
+        DisplayPartyMenuMessage(gText_WontHaveEffect, TRUE);
+        ScheduleBgCopyTilemapToVram(2);
+        gTasks[taskId].func = task;
+        return;
+    }
+
+    gPartyMenuUseExitCallback = TRUE;
+    PlaySE(SE_USE_ITEM);
+    RemoveBagItem(item, 1);
+    if (item == ITEM_PARFUM_PUR)
+        ReduceMonHeartGauge(mon, SHADOW_HEART_GAUGE_MAX);
+    else
+        ReduceMonHeartGauge(mon, item == ITEM_PARFUM ? SHADOW_PERFUME_GAUGE_LOSS : SHADOW_PERFUME_DARK_GAUGE_LOSS);
+    SetMonData(mon, MON_DATA_REVERSE_MODE, &(u32){0});
+    GetMonNickname(mon, gStringVar1);
+    StringExpandPlaceholders(gStringVar4, GetMonHeartGauge(mon) == 0 ? sText_PerfumeReady : sText_PerfumeCalmed);
+    DisplayPartyMenuMessage(gStringVar4, TRUE);
+    ScheduleBgCopyTilemapToVram(2);
+    gTasks[taskId].func = task;
+}
+
 void ItemUseCB_ResetEVs(u8 taskId, TaskFunc task)
 {
     struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gPartyMenu.slotId];
