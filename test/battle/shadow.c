@@ -154,6 +154,44 @@ SINGLE_BATTLE_TEST("Shadow snag: taking the Trainer's last Pokémon wins the bat
     }
 }
 
+SINGLE_BATTLE_TEST("Shadow snag: the Obscur Ball is x4 on a Trainer's Shadow Pokémon")
+{
+    u32 poke, obscur;
+    GIVEN {
+        GIVE_PLAYER_ITEM(ITEM_SNAG_MACHINE, 1);
+        GIVE_PLAYER_ITEM(ITEM_POKE_BALL, 1);
+        GIVE_PLAYER_ITEM(ITEM_OBSCUR_BALL, 1);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_TRAPINCH_GOLD);
+        OPPONENT(SPECIES_CATERPIE) { Shadow(TRUE); }
+        OPPONENT(SPECIES_WYNAUT);
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_POKE_BALL, WITH_RNG(RNG_BALLTHROW_SHAKE, MAX_u16)); }
+        TURN { USE_ITEM(player, ITEM_OBSCUR_BALL, WITH_RNG(RNG_BALLTHROW_SHAKE, MAX_u16)); }
+    } SCENE {
+        CATCHING_CHANCE(&poke);
+        CATCHING_CHANCE(&obscur);
+    } THEN {
+        EXPECT_GT(obscur, poke * 3);
+    }
+}
+
+SINGLE_BATTLE_TEST("Shadow snag: the Obscur Ball is refused on a Trainer's normal Pokémon")
+{
+    GIVEN {
+        GIVE_PLAYER_ITEM(ITEM_SNAG_MACHINE, 1);
+        GIVE_PLAYER_ITEM(ITEM_OBSCUR_BALL, 1);
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_CATERPIE);
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_OBSCUR_BALL); }
+    } SCENE {
+        MESSAGE("L'adversaire détourne la Poké Ball!");
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES), SPECIES_CATERPIE);
+    }
+}
+
 DOUBLE_BATTLE_TEST("Shadow snag: the ball goes to the Shadow Pokémon in a double battle")
 {
     GIVEN {

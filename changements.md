@@ -214,6 +214,11 @@ Elle remplace l'échange. Comme une pierre d'évolution, elle s'utilise depuis l
 - Il ne reste aucune évolution par échange dans les données.
 - **Exceptions** : Meltan (le Voyageur le fera évoluer) n'a aucune évolution par pierre. Mordudor (les deux formes) évolue seulement avec 999 pièces de Mordudor dans le sac (déjà le cas dans les données, vérifié par un test ; le sac accepte bien 999 exemplaires).
 
+### Obscur Ball et Rotomeca Ball
+
+- **Obscur Ball** (la « Shadow Ball » du document de conception ; à ne pas confondre avec l'attaque Ball'Ombre) : capture x4 sur un Pokémon Obscur, x0,1 sur un autre. Elle marche avec le Snatcheur contre le Pokémon Obscur d'un Dresseur (refusée sur un Pokémon normal de Dresseur). Reste à faire : les dons du professeur (5, puis une par badge) et la vente après la Ligue.
+- **Rotomeca Ball** : capture garantie. Elle marche avec le Snatcheur, comme la Master Ball. Reste à faire : les dons du Voyageur et la Ball de Là-Bas.
+
 ### Baromètre (Morphéo)
 
 - Transformé (formes Soleil, Pluie, Neige) : Atq. Spé. (attaques spéciales) et Vitesse x1,5.
