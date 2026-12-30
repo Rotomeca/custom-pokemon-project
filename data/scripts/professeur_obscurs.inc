@@ -7,7 +7,7 @@
 @   3 : à Bourg-en-Vol, il a ouvert l'escalier caché et il est descendu : on ne peut plus quitter la ville, mais l'escalier mène au labo secret
 @   4 : le joueur est descendu au labo secret et a vu le discours du Professeur : plus de blocage
 @
-@ La scène démarre quand le joueur a le Pokédex (FLAG_ADVENTURE_STARTED).
+@ La scène démarre après la première arène (FLAG_BADGE01_GET).
 @ À rattacher dans Porymap :
 @   Rosyères        : l'objet du Professeur (case 2, 6, il regarde vers le bas), les déclencheurs sur sa colonne (2, 7 à 15) et les blocages de sortie
 @   Bourg-en-Vol    : l'objet du Professeur (case 2, 14) et les blocages de sortie
@@ -16,14 +16,20 @@
 
 @ Au chargement de Rosyères : le Professeur est là tant qu'il n'est pas parti
 Professeur_EventScript_OldaleTransition::
-	goto_if_unset FLAG_ADVENTURE_STARTED, Professeur_EventScript_Rien
 	goto_if_ge VAR_PROFESSEUR_OBSCURS_STATE, 2, Professeur_EventScript_Rien
+	@ Déjà appelé : il doit rester visible, sinon le joueur est bloqué en ville
+	goto_if_eq VAR_PROFESSEUR_OBSCURS_STATE, 1, Professeur_EventScript_Montrer
+	goto_if_set FLAG_BADGE01_GET, Professeur_EventScript_Montrer
+	setflag FLAG_HIDE_OLDALE_TOWN_PROFESSEUR
+	return
+Professeur_EventScript_Montrer::
 	clearflag FLAG_HIDE_OLDALE_TOWN_PROFESSEUR
 Professeur_EventScript_Rien::
 	return
 
 @ Le joueur entre dans le champ de vision du Professeur (sa colonne, vers le bas) : il l'appelle
 Professeur_EventScript_Pshit::
+	goto_if_unset FLAG_BADGE01_GET, Professeur_EventScript_PasEncore
 	lockall
 	playse SE_PIN
 	applymovement LOCALID_OLDALE_PROFESSEUR, Common_Movement_ExclamationMark
@@ -34,9 +40,14 @@ Professeur_EventScript_Pshit::
 	releaseall
 	end
 
+@ Avant le premier badge, les déclencheurs ne font rien
+Professeur_EventScript_PasEncore::
+	end
+
 @ Le joueur contourne sa colonne et passe sur la ligne 6 (vers la route 103) sans avoir été appelé :
 @ le Professeur sort de sa cachette, vient directement le voir, puis part devant comme d'habitude.
 Professeur_EventScript_Vient::
+	goto_if_unset FLAG_BADGE01_GET, Professeur_EventScript_PasEncore
 	lockall
 	getplayerxy VAR_TEMP_2, VAR_TEMP_3
 	playse SE_PIN
