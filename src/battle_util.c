@@ -1847,6 +1847,10 @@ s32 GetDrainedBigRootHp(enum BattlerId battler, s32 hp)
 // Should always be the last check. Otherwise the ability might be wrongly recorded.
 bool32 IsAbilityAndRecord(enum BattlerId battler, enum Ability battlerAbility, enum Ability abilityToCheck)
 {
+    // Auréole : immunité à tous les dégâts indirects, comme Garde Magik
+    if (abilityToCheck == ABILITY_MAGIC_GUARD && battlerAbility == ABILITY_AUREOLE)
+        battlerAbility = ABILITY_MAGIC_GUARD;
+
     if (battlerAbility != abilityToCheck)
         return FALSE;
 

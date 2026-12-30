@@ -38,6 +38,7 @@ bool8 UproarWakeUpCheck(enum BattlerId battler);
 bool32 DoesSubstituteBlockMove(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move move);
 bool32 IsSubstituteProtected(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Ability abilityAtk, enum Move move);
 bool32 DoesDisguiseBlockMove(enum BattlerId battler, enum Move move);
+bool32 DoesAureoleBlockMove(enum BattlerId battler, enum Move move);
 bool32 DoesIceFaceBlockMove(enum BattlerId battler, enum Move move);
 bool32 CanUseLastResort(enum BattlerId battlerId);
 bool32 TryDefogClear(enum BattlerId battlerAtk, bool32 clear);

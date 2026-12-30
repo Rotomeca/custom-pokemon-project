@@ -552,7 +552,8 @@ struct PartyState
     u32 shadowChecked:1;
     u32 isShadow:1;
     u32 souvenirUsed:1; // Souvenir d'une Mère : déjà déclenché ce combat
-    u32 padding:2;
+    u32 aureoleUsed:1; // Auréole : première attaque déjà ignorée
+    u32 padding:1;
     u16 usedHeldItem;
     u8 rancuneTarget; // Rancune Tenace : 0 = aucun, sinon 1 + (dresseur << 3 | slot) du dernier Pokémon qui a blessé celui-ci avec une attaque
 };
@@ -712,6 +713,7 @@ struct BattleStruct
     u16 additionalEffectsCounter:4; // A counter for the additionalEffects applied by the current move in Cmd_setadditionaleffects
     u8 pursuitStoredSwitch; // Stored id for the Pursuit target's switch
     s32 battlerExpReward;
+    u32 aureoleBlockedHit[MAX_BATTLERS_COUNT]; // Auréole : identifiant du coup ignoré (0 = aucun)
     bool8 pasTitubantDodged[MAX_BATTLERS_COUNT]; // Pas Titubant : a esquivé la dernière attaque qui le visait
     bool8 coeurTendrePending[MAX_BATTLERS_COUNT]; // Cœur Tendre : le porteur vivant vient de sortir, son remplaçant direct sera soigné
     enum Ability eclipseOutgoingAbility[MAX_BATTLERS_COUNT]; // Éclipse : talent Astre du Pokémon qui vient de sortir (pas après un K.O.)

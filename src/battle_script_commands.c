@@ -1037,6 +1037,8 @@ static void Cmd_setchargingturn(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+static u32 GetCurrentHitId(void);
+
 static bool32 ShouldSkipFRLGAccuracyCheck(void)
 {
     if (!IS_FRLG)
@@ -1614,6 +1616,19 @@ static void MoveDamageDataHpUpdate(enum BattlerId battler, u32 scriptBattler, co
     }
     else if (DoesDisguiseBlockMove(battler, gCurrentMove) || DoesIceFaceBlockMove(battler, gCurrentMove))
     {
+        if (!GetBattlerPartyState(battler)->aureoleUsed && DoesAureoleBlockMove(battler, gCurrentMove))
+        {
+            // Auréole : consommée par ce coup
+            GetBattlerPartyState(battler)->aureoleUsed = TRUE;
+            gBattleStruct->aureoleBlockedHit[battler] = GetCurrentHitId();
+            gBattleStruct->moveResultFlags[battler] &= ~(MOVE_RESULT_SUPER_EFFECTIVE | MOVE_RESULT_NOT_VERY_EFFECTIVE);
+            gBattleStruct->moveDamage[battler] = 0;
+            gBattlerAbility = battler;
+            gBattleScripting.battler = battler;
+            gBattlescriptCurrInstr = nextInstr;
+            BattleScriptCall(BattleScript_AureoleBlocks);
+            return;
+        }
         // Damage deals typeless 0 HP.
         gBattleStruct->moveResultFlags[battler] &= ~(MOVE_RESULT_SUPER_EFFECTIVE | MOVE_RESULT_NOT_VERY_EFFECTIVE);
         gBattleStruct->moveDamage[battler] = 0;
@@ -2592,7 +2607,8 @@ void SetMoveEffect(enum BattlerId battlerAtk, enum BattlerId effectBattler, enum
     case MOVE_EFFECT_FLAME_BURST:
         if (IsBattlerAlive(GetPartnerBattler(effectBattler))
          && !IsSemiInvulnerable(GetPartnerBattler(effectBattler), CHECK_ALL)
-         && GetBattlerAbility(GetPartnerBattler(effectBattler)) != ABILITY_MAGIC_GUARD)
+         && GetBattlerAbility(GetPartnerBattler(effectBattler)) != ABILITY_MAGIC_GUARD
+         && GetBattlerAbility(GetPartnerBattler(effectBattler)) != ABILITY_AUREOLE)
         {
             enum BattlerId partnerTarget = GetPartnerBattler(effectBattler);
             gEffectBattler = partnerTarget;
@@ -9571,8 +9587,32 @@ bool32 DoesSubstituteBlockMove(enum BattlerId battlerAtk, enum BattlerId battler
     return IsSubstituteProtected(battlerAtk, battlerDef, GetBattlerAbility(battlerAtk), move);
 }
 
+// Identifiant du coup en cours (tour, action, coup restant d'un multi-coups)
+static u32 GetCurrentHitId(void)
+{
+    return (gBattleTurnCounter << 16) | (gCurrentTurnActionNumber << 8) | (gMultiHitCounter + 1);
+}
+
+// Auréole : ignore la première attaque offensive reçue, une seule fois par combat
+bool32 DoesAureoleBlockMove(enum BattlerId battler, enum Move move)
+{
+    if (IsBattleMoveStatus(move)
+     || gBattleMons[battler].volatiles.transformed
+     || GetBattlerAbility(battler) != ABILITY_AUREOLE)
+        return FALSE;
+
+    // Déjà consommée : ne bloque plus que le coup qui l'a consommée
+    if (GetBattlerPartyState(battler)->aureoleUsed)
+        return gBattleStruct->aureoleBlockedHit[battler] == GetCurrentHitId();
+
+    return TRUE;
+}
+
 bool32 DoesDisguiseBlockMove(enum BattlerId battler, enum Move move)
 {
+    if (DoesAureoleBlockMove(battler, move))
+        return TRUE;
+
     if (!IsMimikyuDisguised(battler)
      || gBattleMons[battler].volatiles.transformed
      || IsBattleMoveStatus(move)

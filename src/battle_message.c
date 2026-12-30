@@ -606,6 +606,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_STICKYWEBSWITCHIN]                    = COMPOUND_STRING("{B_EFF_NAME_WITH_PREFIX} est pris dans une toile gluante!"),
     [STRINGID_HEALINGWISHCAMETRUE]                  = COMPOUND_STRING("Le Vœu Soin est exaucé et profite à {B_SCR_NAME_WITH_PREFIX2}!"),
     [STRINGID_COEURTENDREHEALED]                    = COMPOUND_STRING("Cœur Tendre réconforte {B_SCR_NAME_WITH_PREFIX}!"),
+    [STRINGID_AUREOLEBLOCKS]                        = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} ignore l'attaque!"),
     [STRINGID_HEALINGWISHHEALED]                    = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} récupère des PV!"),
     [STRINGID_LUNARDANCECAMETRUE]                   = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} baigne dans la lumière des rayons de lune!"),
     [STRINGID_CURSEDBODYDISABLED]                   = COMPOUND_STRING("La capacité {B_BUFF1} de {B_ATK_NAME_WITH_PREFIX} est mise sous entrave!"),

@@ -3753,4 +3753,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
         .breakable = TRUE,
     },
+
+    // Auréole : ignore la première attaque reçue, immunisé aux dégâts indirects
+    [ABILITY_AUREOLE] =
+    {
+        .name = _("Auréole"),
+        .description = COMPOUND_STRING(
+            "Ignore la 1re attaque reçue. Aucun\n"
+            "dégât indirect."
+        ),
+        .aiRating = 8,
+        .breakable = TRUE,
+    },
 };
