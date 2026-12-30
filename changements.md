@@ -190,6 +190,7 @@ Les talents Début simple et Teratype sont décrits dans [la section 8](#8-autre
 | Multi Exp | Objet rare activable et désactivable (fonctionnement des générations récentes) |
 | Pierre Dimensionnelle | Fait évoluer les Pokémon qui évoluaient par échange, à partir d'un niveau (voir ci-dessous). Nom affiché « Pierre Dimension » (limite de 20 caractères). Prix provisoire : 5000 ; icône provisoire (celle du Fil de Liaison) |
 | Baromètre | Objet unique de Morphéo (voir ci-dessous). Icône provisoire. Pas encore distribué en jeu (Centre Météo, plus tard) |
+| Toupie | Objet tenu de Spinda (voir ci-dessous). Icône provisoire |
 
 ### Pierre Dimensionnelle
 
@@ -219,6 +220,13 @@ Elle remplace l'échange. Comme une pierre d'évolution, elle s'utilise depuis l
 - La météo posée par le porteur dure 8 tours, quelle que soit sa forme.
 - Ne peut pas être retiré à Morphéo : ni en combat (Sabotage, Larcin, Tour de Magie…), ni depuis le menu de l'équipe (reprendre, jeter, échanger). Sur un autre Pokémon, il n'a aucun effet et se retire normalement.
 - **Pas encore bloqué** depuis le PC (retrait d'objet dans les boîtes).
+
+### Toupie (Spinda)
+
+- À **chaque entrée** en combat, Attaque, Défense, Atq. Spé., Déf. Spé. et Vitesse x1,5, **sauf une**, tirée au hasard. Le message d'entrée donne la stat exclue : « La Toupie de Spinda tourne! Tout monte, sauf : … ! ».
+- Sans effet sur un autre Pokémon que Spinda.
+- 5 % des Spinda sauvages la portent (objet rare de l'espèce, donc aussi hors Route 113 si on en trouve ailleurs).
+- Les boosts s'appliquent aux calculs de dégâts et de vitesse (pas à Force Partage, Tricherie…).
 
 ### Anciens objets d'évolution
 

@@ -1870,6 +1870,26 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_RotomCatalog,
     },
 
+    [ITEM_TOUPIE] =
+    {
+        .name = ITEM_NAME("Toupie"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_TOUPIE,
+        .description = COMPOUND_STRING(
+            "Objet de Spinda. À chaque\n"
+            "entrée, toutes ses stats de\n"
+            "combat montent, sauf une,\n"
+            "tirée au hasard."
+        ),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_RotomCatalog, // TODO : icône dédiée
+        .iconPalette = gItemIconPalette_RotomCatalog,
+    },
+
     [ITEM_ABILITY_PATCH] =
     {
         .name = ITEM_NAME("Patch Talent"),

@@ -607,6 +607,7 @@ const u8 *const gBattleStringsTable[STRINGID_COUNT] =
     [STRINGID_HEALINGWISHCAMETRUE]                  = COMPOUND_STRING("Le Vœu Soin est exaucé et profite à {B_SCR_NAME_WITH_PREFIX2}!"),
     [STRINGID_COEURTENDREHEALED]                    = COMPOUND_STRING("Cœur Tendre réconforte {B_SCR_NAME_WITH_PREFIX}!"),
     [STRINGID_AUREOLEBLOCKS]                        = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} ignore l'attaque!"),
+    [STRINGID_TOUPIEACTIVATES]                      = COMPOUND_STRING("La Toupie de {B_SCR_NAME_WITH_PREFIX} tourne! Tout monte, sauf : {B_BUFF1}!"),
     [STRINGID_PRESAGEACTIVATES]                     = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} pressent {B_BUFF1} de {B_EFF_NAME_WITH_PREFIX2}!"),
     [STRINGID_ARTISTENEUTRE]                        = COMPOUND_STRING("{B_SCR_NAME_WITH_PREFIX} peint un joli tableau."),
     [STRINGID_ARTISTERATE]                          = COMPOUND_STRING("Oups… {B_SCR_NAME_WITH_PREFIX} a renversé sa peinture!"),

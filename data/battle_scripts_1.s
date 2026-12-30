@@ -6340,6 +6340,12 @@ BattleScript_BerserkGeneRet_End:
 	removeitem BS_SCRIPTING
 	return
 
+BattleScript_ToupieRet::
+	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT, sB_ANIM_ARG1
+	printstring STRINGID_TOUPIEACTIVATES
+	waitmessage B_WAIT_TIME_LONG
+	return
+
 BattleScript_BoosterEnergyRet::
 	playanimation BS_SCRIPTING, B_ANIM_HELD_ITEM_EFFECT, sB_ANIM_ARG1
 	call BattleScript_AbilityPopUpScripting

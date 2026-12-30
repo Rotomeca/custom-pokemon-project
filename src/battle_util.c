@@ -2103,6 +2103,18 @@ bool32 IsMorpheoTransformed(enum Species species)
     return species == SPECIES_CASTFORM_SUNNY || species == SPECIES_CASTFORM_RAINY || species == SPECIES_CASTFORM_SNOWY;
 }
 
+// Toupie (Spinda) : tout est x1,5 sauf la stat tirée au hasard à l'entrée.
+bool32 IsToupieBoosted(enum BattlerId battler, enum Stat stat)
+{
+    static const u8 sToupieStats[] = { STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED };
+    u32 excluded = gBattleMons[battler].volatiles.toupieExcludedStat;
+
+    return GetBattlerHoldEffect(battler) == HOLD_EFFECT_TOUPIE
+        && GET_BASE_SPECIES_ID(gBattleMons[battler].species) == SPECIES_SPINDA
+        && excluded != 0
+        && sToupieStats[excluded - 1] != stat;
+}
+
 bool32 IsBarometreHolder(enum BattlerId battler)
 {
     return GetBattlerHoldEffect(battler) == HOLD_EFFECT_BAROMETRE
@@ -7698,6 +7710,10 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         if (IsBattleMoveSpecial(move) && IsMorpheoTransformed(gBattleMons[battlerAtk].species))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
         break;
+    case HOLD_EFFECT_TOUPIE:
+        if (IsToupieBoosted(battlerAtk, IsBattleMovePhysical(move) ? STAT_ATK : STAT_SPATK))
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+        break;
     default:
         break;
     }
@@ -7889,6 +7905,10 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
         break;
     case HOLD_EFFECT_ASSAULT_VEST:
         if (!usesDefStat)
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+        break;
+    case HOLD_EFFECT_TOUPIE:
+        if (IsToupieBoosted(battlerDef, usesDefStat ? STAT_DEF : STAT_SPDEF))
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
         break;
     case HOLD_EFFECT_SOUL_DEW:

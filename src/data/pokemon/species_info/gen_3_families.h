@@ -7251,6 +7251,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .baseSpDefense = 60,
         .types = MON_TYPES(TYPE_NORMAL),
         .catchRate = 255,
+        .itemRare = ITEM_TOUPIE, // 5 % des Spinda sauvages (Route 113)
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 126 : 85,
         .evYield_SpAttack = 1,
         .genderRatio = PERCENT_FEMALE(50),

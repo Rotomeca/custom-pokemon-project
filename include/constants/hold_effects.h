@@ -142,6 +142,7 @@ enum __attribute__((packed)) HoldEffect
     HOLD_EFFECT_BERSERK_GENE,
     // Romhack
     HOLD_EFFECT_BAROMETRE,
+    HOLD_EFFECT_TOUPIE,
     HOLD_EFFECT_COUNT
 };
 

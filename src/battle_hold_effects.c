@@ -6,6 +6,8 @@
 #include "battle_util.h"
 #include "battle_hold_effects.h"
 #include "battle_stat_change.h"
+#include "battle_message.h"
+#include "random.h"
 #include "battle_scripts.h"
 #include "item.h"
 #include "string_util.h"
@@ -143,6 +145,24 @@ static enum ItemEffect TryBerserkGene(enum BattlerId battler)
     SetStatChange(battler, STAT_ATK, 2);
     BattleScriptCall(BattleScript_BerserkGeneRet);
     return ITEM_STATS_CHANGE;
+}
+
+// Toupie (Spinda) : à chaque entrée, Attaque, Défense, Atq. Spé., Déf. Spé. et Vitesse x1,5, sauf une tirée au hasard.
+static enum ItemEffect TryToupie(enum BattlerId battler)
+{
+    static const u8 sToupieStats[] = { STAT_ATK, STAT_DEF, STAT_SPATK, STAT_SPDEF, STAT_SPEED };
+
+    if (GET_BASE_SPECIES_ID(gBattleMons[battler].species) != SPECIES_SPINDA
+     || gBattleMons[battler].volatiles.toupieExcludedStat != 0)
+        return ITEM_NO_EFFECT;
+
+    u32 index = RandomUniform(RNG_TOUPIE, 0, ARRAY_COUNT(sToupieStats) - 1);
+    gBattleMons[battler].volatiles.toupieExcludedStat = index + 1;
+    PREPARE_STAT_BUFFER(gBattleTextBuff1, sToupieStats[index]);
+    gBattleScripting.battler = battler;
+    gLastUsedItem = gBattleMons[battler].item;
+    BattleScriptCall(BattleScript_ToupieRet);
+    return ITEM_EFFECT_OTHER;
 }
 
 static enum ItemEffect RestoreWhiteHerbStats(enum BattlerId battler)
@@ -1070,6 +1090,9 @@ enum ItemEffect ItemBattleEffects(enum BattlerId itemBattler, enum BattlerId bat
         break;
     case HOLD_EFFECT_BERSERK_GENE:
         effect = TryBerserkGene(itemBattler);
+        break;
+    case HOLD_EFFECT_TOUPIE:
+        effect = TryToupie(itemBattler);
         break;
     case HOLD_EFFECT_BOOSTER_ENERGY:
         effect = TryBoosterEnergy(itemBattler, GetBattlerAbility(itemBattler));
