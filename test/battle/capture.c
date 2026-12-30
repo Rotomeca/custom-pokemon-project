@@ -267,3 +267,19 @@ WILD_BATTLE_TEST("Capture: ball data is properly set in captured pokemon")
         EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_POKEBALL), GetItemSecondaryId(item));
     }
 }
+
+WILD_BATTLE_TEST("Capture: Rotomeca Ball always catches the target")
+{
+    u32 catchingChance;
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_MEWTWO);
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_ROTOMECA_BALL); }
+    } SCENE {
+        CATCHING_CHANCE(&catchingChance);
+    } THEN {
+        EXPECT_GT(catchingChance, 255);
+    }
+}

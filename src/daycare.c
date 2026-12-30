@@ -719,9 +719,13 @@ static void InheritPokeball(struct Pokemon *egg, struct BoxPokemon *father, stru
 
     if (fatherBall == BALL_MASTER || fatherBall == BALL_CHERISH || fatherBall == BALL_STRANGE)
         fatherBall = BALL_POKE;
+    else if (fatherBall == BALL_ROTOMECA)
+        fatherBall = BALL_PREMIER;
 
     if (motherBall == BALL_MASTER || motherBall == BALL_CHERISH || motherBall == BALL_STRANGE)
         motherBall = BALL_POKE;
+    else if (motherBall == BALL_ROTOMECA)
+        motherBall = BALL_PREMIER;
 
     if (P_BALL_INHERITING >= GEN_7)
     {

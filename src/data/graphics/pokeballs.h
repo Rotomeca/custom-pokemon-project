@@ -83,3 +83,6 @@ const u32 gBallGfx_Cherish[] = INCGFX_U32("graphics/balls/cherish.png", ".4bpp.s
 const u16 gBallPal_Cherish[] = INCGFX_U16("graphics/balls/cherish.png", ".gbapal");
 
 const u32 gOpenPokeballGfx[] = INCGFX_U32("graphics/balls/open.png", ".4bpp.smol");
+
+const u32 gBallGfx_Rotomeca[] = INCGFX_U32("graphics/balls/rotomeca.png", ".4bpp.smol");
+const u16 gBallPal_Rotomeca[] = INCGFX_U16("graphics/balls/rotomeca.png", ".gbapal");

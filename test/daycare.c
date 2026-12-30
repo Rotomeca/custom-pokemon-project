@@ -1,4 +1,5 @@
 #include "global.h"
+#include "constants/pokeball.h"
 #include "daycare.h"
 #include "event_data.h"
 #include "malloc.h"
@@ -182,4 +183,24 @@ TEST("(Daycare) The golden Trapinch line gives normal Trapinch Eggs")
     STORE_IN_DAYCARE_AND_GET_EGG();
 
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_TRAPINCH);
+}
+
+TEST("(Daycare) A Rotomeca Ball parent gives an Honor Ball to its offspring")
+{
+    ASSUME(P_BALL_INHERITING >= GEN_6);
+
+    ZeroPlayerPartyMons();
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_PIKACHU, 100, gender=MON_MALE;
+        givemon SPECIES_PIKACHU, 100, gender=MON_FEMALE;
+    );
+    enum PokeBall ball = BALL_ROTOMECA;
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_POKEBALL, &ball);
+    SetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_POKEBALL, &ball);
+    StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][0], &gSaveBlock1Ptr->daycare.mons[0]);
+    StorePokemonInDaycare(&gParties[B_TRAINER_PLAYER][0], &gSaveBlock1Ptr->daycare.mons[1]);
+    RUN_OVERWORLD_SCRIPT( special GiveEggFromDaycare; );
+
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_IS_EGG), TRUE);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_POKEBALL), BALL_PREMIER);
 }

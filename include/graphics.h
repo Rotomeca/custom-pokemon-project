@@ -9,6 +9,8 @@ extern const u16 gMessageBox_Pal[];
 // pokeballs
 extern const u32 gBallGfx_Strange[];
 extern const u16 gBallPal_Strange[];
+extern const u32 gBallGfx_Rotomeca[];
+extern const u16 gBallPal_Rotomeca[];
 extern const u32 gBallGfx_Poke[];
 extern const u16 gBallPal_Poke[];
 extern const u32 gBallGfx_Great[];
@@ -417,6 +419,8 @@ extern const u32 gItemIcon_BeastBall[];
 extern const u16 gItemIconPalette_BeastBall[];
 extern const u32 gItemIcon_CherishBall[];
 extern const u16 gItemIconPalette_CherishBall[];
+extern const u32 gItemIcon_RotomecaBall[];
+extern const u16 gItemIconPalette_RotomecaBall[];
 // Medicine
 extern const u32 gItemIcon_Potion[];
 extern const u16 gItemIconPalette_Potion[];
