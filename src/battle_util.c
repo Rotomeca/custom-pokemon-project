@@ -1845,6 +1845,31 @@ s32 GetDrainedBigRootHp(enum BattlerId battler, s32 hp)
 }
 
 // Should always be the last check. Otherwise the ability might be wrongly recorded.
+// Gardiens du Sceau : un Regi (œufs exclus) est dans l'équipe du Pokémon
+static bool32 IsRegiInBattlerParty(enum BattlerId battler)
+{
+    struct Pokemon *party = GetBattlerParty(battler);
+
+    for (u32 i = 0; i < PARTY_SIZE; i++)
+    {
+        enum Species species = GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG);
+
+        switch (species)
+        {
+        case SPECIES_REGIROCK:
+        case SPECIES_REGICE:
+        case SPECIES_REGISTEEL:
+        case SPECIES_REGIGIGAS:
+        case SPECIES_REGIELEKI:
+        case SPECIES_REGIDRAGO:
+            return TRUE;
+        default:
+            break;
+        }
+    }
+    return FALSE;
+}
+
 bool32 IsAbilityAndRecord(enum BattlerId battler, enum Ability battlerAbility, enum Ability abilityToCheck)
 {
     // Auréole : immunité à tous les dégâts indirects, comme Garde Magik
@@ -3239,6 +3264,18 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 gEffectBattler = GetPartnerBattler(battler);
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_CURIOUS_MEDICINE;
                 BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
+        case ABILITY_GARDIENS_DU_SCEAU:
+            if (shouldAbilityTrigger && IsRegiInBattlerParty(battler)
+             && (CompareStat(battler, STAT_DEF, MAX_STAT_STAGE, CMP_LESS_THAN, ability)
+              || CompareStat(battler, STAT_SPDEF, MAX_STAT_STAGE, CMP_LESS_THAN, ability)))
+            {
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_DEF, 1);
+                SetStatChange(battler, STAT_SPDEF, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
                 effect++;
             }
             break;

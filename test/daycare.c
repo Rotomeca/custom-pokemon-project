@@ -185,6 +185,23 @@ TEST("(Daycare) The golden Trapinch line gives normal Trapinch Eggs")
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_TRAPINCH);
 }
 
+TEST("(Daycare) A Guardian-form Relicanth or Wailord gives base-form offspring")
+{
+    u32 parentSpecies = 0;
+    u32 expected = 0;
+
+    ZeroPlayerPartyMons();
+    PARAMETRIZE { parentSpecies = SPECIES_RELICANTH_GUARDIAN; expected = SPECIES_RELICANTH; }
+    PARAMETRIZE { parentSpecies = SPECIES_WAILORD_GUARDIAN; expected = SPECIES_WAILMER; }
+    VarSet(VAR_TEMP_C, parentSpecies);
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_DITTO, 100; givemon VAR_TEMP_C, 100;
+    );
+    STORE_IN_DAYCARE_AND_GET_EGG();
+
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), expected);
+}
+
 TEST("(Daycare) A Rotomeca Ball parent gives an Honor Ball to its offspring")
 {
     ASSUME(P_BALL_INHERITING >= GEN_6);

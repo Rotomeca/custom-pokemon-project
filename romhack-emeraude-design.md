@@ -1333,7 +1333,7 @@ Un seul effet chacun, sans gros changement du moteur.
 - [x] ~~3.8 **Souvenir d'une Mère** (Osselait et Ossatueur, caché) : survit une fois avec 1 PV, +1 Attaque.~~ *(nom affiché « Souvenir Mère » : limite de 16 caractères)*
 - [x] ~~3.9 **Auréole** (Munja, caché) : bloque la première attaque, immunité aux dégâts indirects.~~
 - [x] ~~3.10 **Admiration et Cœur Tendre** (Lovdisc).~~
-- [ ] 3.11 **Gardiens du Sceau** (Relicanth et Wailord, forme Gardien) : +1 dans les deux défenses avec un Regi dans l'équipe.
+- [x] ~~3.11 **Gardiens du Sceau** (Relicanth et Wailord, forme Gardien) : +1 dans les deux défenses avec un Regi dans l'équipe.~~
 - [x] ~~3.12 **Carillon** (Méga-Éoko) : Lévitation et attaques sonores x1,3.~~
 - [x] ~~3.13 **Trou Noir** : précision 80.~~
 - [ ] 3.14 **Test** : un test automatique par talent, puis un combat en double avec chacun.

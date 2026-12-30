@@ -1067,6 +1067,11 @@ static enum Species DetermineEggSpeciesAndParentSlots(struct DayCare *daycare, u
         eggSpecies = SPECIES_TOGEDEMARU;
     else if (eggSpecies == SPECIES_TRAPINCH_GOLD)
         eggSpecies = SPECIES_TRAPINCH;
+    // Gardiens du Sceau : les formes Gardien donnent des petits de forme de base
+    else if (eggSpecies == SPECIES_WAILORD_GUARDIAN)
+        eggSpecies = SPECIES_WAILMER;
+    else if (eggSpecies == SPECIES_RELICANTH_GUARDIAN)
+        eggSpecies = SPECIES_RELICANTH;
 
     // Make Ditto the "mother" slot if the other daycare mon is male.
     if (species[parentSlots[1]] == SPECIES_DITTO && GetBoxMonGender(&daycare->mons[parentSlots[0]].mon) != MON_FEMALE)

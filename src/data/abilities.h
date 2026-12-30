@@ -3777,4 +3777,15 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 7,
         .breakable = TRUE,
     },
+
+    // Gardiens du Sceau : +1 Défense et Déf. Spé. à l'entrée si un Regi est dans l'équipe
+    [ABILITY_GARDIENS_DU_SCEAU] =
+    {
+        .name = _("Gardiens Sceau"),
+        .description = COMPOUND_STRING(
+            "Augmente Déf. et Déf. Spé. à l'entrée\n"
+            "si un Regi est dans l'équipe."
+        ),
+        .aiRating = 6,
+    },
 };
