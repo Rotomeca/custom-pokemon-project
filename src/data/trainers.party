@@ -241,11 +241,6 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 SPECIES_CARVANHA
 Level: 8
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-Shadow: 1
-- MOVE_CHARGE_NOIRE
-- MOVE_LEER
-- MOVE_POISON_FANG
-- MOVE_FOCUS_ENERGY
 
 === TRAINER_MARCEL ===
 Name: MARCEL
