@@ -696,6 +696,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_RotomecaBall,
     },
 
+    [ITEM_OBSCUR_BALL] =
+    {
+        .name = ITEM_NAME("Obscur Ball"),
+        .price = 5000,
+        .description = COMPOUND_STRING(
+            "Une Ball conçue pour les\n"
+            "Pokémon Obscur. Peu efficace\n"
+            "sur les autres Pokémon\n"
+            "sauvages."
+        ),
+        .pocket = POCKET_POKE_BALLS,
+        .type = ITEM_USE_BAG_MENU,
+        .battleUsage = EFFECT_ITEM_THROW_BALL,
+        .secondaryId = BALL_OBSCUR,
+        .iconPic = gItemIcon_ObscurBall,
+        .iconPalette = gItemIconPalette_ObscurBall,
+    },
+
 // Medicine
 
     [ITEM_POTION] =

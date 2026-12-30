@@ -9772,6 +9772,9 @@ static void ComputeBallData(u32 wildMonBattler, u32 playerBattler, struct BallDa
     case BALL_ROTOMECA:
         ball->guaranteedCapture = TRUE;
         break;
+    case BALL_OBSCUR:
+        ball->multiplier = IsBattlerShadow(wildMonBattler) ? 400 : 10; // x4 sur un Pokémon Obscur, x0.1 sinon
+        break;
     case BALL_NET:
         if (IS_BATTLER_ANY_TYPE(wildMonBattler, TYPE_WATER, TYPE_BUG))
             ball->multiplier = B_NET_BALL_MODIFIER >= GEN_7 ? 350 : 300;

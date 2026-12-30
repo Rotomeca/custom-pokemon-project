@@ -579,6 +579,7 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_StrangeBall,           OBJ_EVENT_PAL_TAG_BALL_STRANGE},
     // Custom
     {gObjectEventPal_RotomecaBall,          OBJ_EVENT_PAL_TAG_BALL_ROTOMECA},
+    {gObjectEventPal_ObscurBall,            OBJ_EVENT_PAL_TAG_BALL_OBSCUR},
 #endif //OW_FOLLOWERS_POKEBALLS
     {gObjectEventPal_Substitute,            OBJ_EVENT_PAL_TAG_SUBSTITUTE},
     {gObjectEventPaletteLight,              OBJ_EVENT_PAL_TAG_LIGHT},

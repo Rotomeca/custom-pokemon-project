@@ -11,6 +11,8 @@ extern const u32 gBallGfx_Strange[];
 extern const u16 gBallPal_Strange[];
 extern const u32 gBallGfx_Rotomeca[];
 extern const u16 gBallPal_Rotomeca[];
+extern const u32 gBallGfx_Obscur[];
+extern const u16 gBallPal_Obscur[];
 extern const u32 gBallGfx_Poke[];
 extern const u16 gBallPal_Poke[];
 extern const u32 gBallGfx_Great[];
@@ -421,6 +423,8 @@ extern const u32 gItemIcon_CherishBall[];
 extern const u16 gItemIconPalette_CherishBall[];
 extern const u32 gItemIcon_RotomecaBall[];
 extern const u16 gItemIconPalette_RotomecaBall[];
+extern const u32 gItemIcon_ObscurBall[];
+extern const u16 gItemIconPalette_ObscurBall[];
 // Medicine
 extern const u32 gItemIcon_Potion[];
 extern const u16 gItemIconPalette_Potion[];

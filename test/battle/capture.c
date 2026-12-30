@@ -283,3 +283,27 @@ WILD_BATTLE_TEST("Capture: Rotomeca Ball always catches the target")
         EXPECT_GT(catchingChance, 255);
     }
 }
+
+WILD_BATTLE_TEST("Capture: Obscur Ball is x4 on Shadow Pokémon and x0.1 on others")
+{
+    u32 poke, obscur;
+    bool32 shadow;
+    PARAMETRIZE { shadow = FALSE; }
+    PARAMETRIZE { shadow = TRUE; }
+
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_CLEFFA) { Shadow(shadow); }
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_POKE_BALL); }
+        TURN { USE_ITEM(player, ITEM_OBSCUR_BALL); }
+    } SCENE {
+        CATCHING_CHANCE(&poke);
+        CATCHING_CHANCE(&obscur);
+    } THEN {
+        if (shadow)
+            EXPECT_GT(obscur, poke * 3);
+        else
+            EXPECT_LT(obscur, poke / 5);
+    }
+}

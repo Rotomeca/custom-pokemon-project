@@ -421,6 +421,7 @@ const u32 gObjectEventPic_DreamBall[] = INCGFX_U32("graphics/object_events/pics/
 const u32 gObjectEventPic_BeastBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_beast.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_StrangeBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_strange.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_RotomecaBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_rotomeca.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_ObscurBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_obscur.png", ".4bpp", "-mwidth 2 -mheight 4");
 #endif //OW_FOLLOWERS_POKEBALLS
 
 #if OW_FOLLOWERS_POKEBALLS
@@ -459,6 +460,7 @@ const u16 gObjectEventPal_BeastBall[] = INCGFX_U16("graphics/object_events/pics/
 // Gen VIII
 const u16 gObjectEventPal_StrangeBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_strange.png", ".gbapal");
 const u16 gObjectEventPal_RotomecaBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_rotomeca.png", ".gbapal");
+const u16 gObjectEventPal_ObscurBall[] = INCGFX_U16("graphics/object_events/pics/misc/ball_obscur.png", ".gbapal");
 #endif //OW_FOLLOWERS_POKEBALLS
 
 const u32 gFieldEffectObjectPic_CaveDust[] = INCGFX_U32("graphics/field_effects/pics/cave_dust.png", ".4bpp");

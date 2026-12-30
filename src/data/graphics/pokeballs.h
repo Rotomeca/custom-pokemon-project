@@ -86,3 +86,6 @@ const u32 gOpenPokeballGfx[] = INCGFX_U32("graphics/balls/open.png", ".4bpp.smol
 
 const u32 gBallGfx_Rotomeca[] = INCGFX_U32("graphics/balls/rotomeca.png", ".4bpp.smol");
 const u16 gBallPal_Rotomeca[] = INCGFX_U16("graphics/balls/rotomeca.png", ".gbapal");
+
+const u32 gBallGfx_Obscur[] = INCGFX_U32("graphics/balls/obscur.png", ".4bpp.smol");
+const u16 gBallPal_Obscur[] = INCGFX_U16("graphics/balls/obscur.png", ".gbapal");

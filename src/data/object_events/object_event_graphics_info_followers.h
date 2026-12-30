@@ -52,5 +52,6 @@ const struct ObjectEventGraphicsInfo gPokeballGraphics[POKEBALL_COUNT] = {
     POKEBALL_GFX_INFO(STRANGE),
     // Custom
     POKEBALL_GFX_INFO(ROTOMECA),
+    POKEBALL_GFX_INFO(OBSCUR),
 };
 #endif //OW_FOLLOWERS_POKEBALLS

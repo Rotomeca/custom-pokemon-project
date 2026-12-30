@@ -32,6 +32,7 @@ enum PokeBall
     BALL_BEAST = 26,
     BALL_CHERISH = 27,
     BALL_ROTOMECA = 28,
+    BALL_OBSCUR = 29,
     POKEBALL_COUNT
 };
 
