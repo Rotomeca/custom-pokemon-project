@@ -98,3 +98,19 @@ TEST("Appel du Prof. If : le premier Obscur autre que Mordudor le déclenche")
     NoteMonInObscursDex(&gParties[B_TRAINER_PLAYER][0], OBSCURS_DEX_SHADOW);
     EXPECT(FlagGet(FLAG_CELEBI_CALL_PENDING));
 }
+
+TEST("Purification : le Pokémon reçoit l'attaque spéciale du tableau")
+{
+    ZeroPlayerPartyMons();
+    CreateMon(&gParties[B_TRAINER_PLAYER][0], SPECIES_CUBONE, 22, 0, OTID_STRUCT_PLAYER_ID);
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][0];
+
+    MakeMonShadow(mon, 5); // Osselait : Vœu
+    SetMonMoveSlot(mon, MOVE_ASSAUT_NOIR, 0);
+    SetMonMoveSlot(mon, MOVE_SOUFFLE_NOIR, 1);
+    ReduceMonHeartGauge(mon, SHADOW_HEART_GAUGE_MAX);
+    PurifyMon(mon);
+
+    EXPECT_EQ(GetMonData(mon, MON_DATA_MOVE1), MOVE_WISH);
+    EXPECT(!IsShadowMove(GetMonData(mon, MON_DATA_MOVE2)));
+}

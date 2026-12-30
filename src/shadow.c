@@ -2,6 +2,7 @@
 #include "move.h"
 #include "pokemon.h"
 #include "data.h"
+#include "obscurs_dex.h"
 #include "string.h"
 #include "shadow.h"
 #include "script_pokemon_util.h"
@@ -330,6 +331,8 @@ static void ReplaceShadowMoves(struct Pokemon *mon, u32 shadowId)
     u32 ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
     u32 slot = 0;
     u32 shadowRank = 0;
+    const struct ObscursDexEntry *entry = GetObscursDexEntry(shadowId);
+    enum Move special = entry != NULL ? entry->specialMove : MOVE_NONE;
 
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
     {
@@ -338,6 +341,8 @@ static void ReplaceShadowMoves(struct Pokemon *mon, u32 shadowId)
 
         if (shadowId == SHADOW_ID_MORDUDOR && shadowRank < ARRAY_COUNT(sMordudorPurifiedMoves))
             SetMonMoveSlot(mon, sMordudorPurifiedMoves[shadowRank], i);
+        else if (shadowRank == 0 && special != MOVE_NONE && !MonKnowsMoveInSlots(mon, special))
+            SetMonMoveSlot(mon, special, i); // L'attaque spéciale du tableau, que l'espèce n'apprend pas seule
         else
             SetMonMoveSlot(mon, GetPurificationMove(mon), i);
         shadowRank++;
