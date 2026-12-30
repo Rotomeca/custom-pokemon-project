@@ -1,4 +1,5 @@
 #include "global.h"
+#include "item.h"
 #include "pokemon.h"
 #include "constants/items.h"
 #include "test/test.h"
@@ -117,4 +118,23 @@ TEST("Pierre Dimensionnelle: Clamperl's item is consumed only when it evolves")
     EXPECT_EQ(heldAfter, ITEM_NONE);
     EXPECT_EQ(ClamperlTarget(ITEM_DEEP_SEA_TOOTH, 29, TRUE, &heldAfter), SPECIES_NONE);
     EXPECT_EQ(heldAfter, ITEM_DEEP_SEA_TOOTH);
+}
+
+TEST("Pierre Dimensionnelle: Meltan and Gimmighoul do not use it")
+{
+    EXPECT_EQ(StoneTarget(SPECIES_MELTAN, 100), SPECIES_NONE);
+    EXPECT_EQ(StoneTarget(SPECIES_GIMMIGHOUL_CHEST, 100), SPECIES_NONE);
+    EXPECT_EQ(StoneTarget(SPECIES_GIMMIGHOUL_ROAMING, 100), SPECIES_NONE);
+}
+
+TEST("Pierre Dimensionnelle: Gimmighoul still evolves with 999 coins, and only with 999")
+{
+    struct Pokemon mon;
+    CreateMon(&mon, SPECIES_GIMMIGHOUL_CHEST, 7, 0, OTID_STRUCT_PLAYER_ID);
+
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, NULL, CHECK_EVO), SPECIES_NONE);
+    EXPECT(AddBagItem(ITEM_GIMMIGHOUL_COIN, 998));
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, NULL, CHECK_EVO), SPECIES_NONE);
+    EXPECT(AddBagItem(ITEM_GIMMIGHOUL_COIN, 1));
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, NULL, CHECK_EVO), SPECIES_GHOLDENGO);
 }

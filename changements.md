@@ -210,6 +210,7 @@ Elle remplace l'échange. Comme une pierre d'évolution, elle s'utilise depuis l
 - **Coquiperl** : niveau 30, et il doit **tenir son objet d'origine**. Dent Océan → Serpang, Écaille Océan → Rosabyss. L'objet tenu est consommé avec la pierre. Sans l'un des deux (ou sous le niveau 30), la pierre n'a aucun effet et n'est pas consommée.
 - Le Fil de Liaison, les anciens objets d'évolution (Peau Métal, Écaille Draco, Électiriseur, Magmariseur, Tissu Fauche, Protecteur, Améliorator, CD Douteux, Sachet Senteur, Chantibonbon, Roche Royale) et la Bel'Écaille ne font plus évoluer personne. Barpau évolue donc seulement par beauté (170).
 - Il ne reste aucune évolution par échange dans les données.
+- **Exceptions** : Meltan (le Voyageur le fera évoluer) n'a aucune évolution par pierre. Mordudor (les deux formes) évolue seulement avec 999 pièces de Mordudor dans le sac (déjà le cas dans les données, vérifié par un test ; le sac accepte bien 999 exemplaires).
 
 ## 6. Équilibrage de Pokémon existants
 
