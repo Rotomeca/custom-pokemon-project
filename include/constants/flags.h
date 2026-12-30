@@ -62,8 +62,8 @@
 #define FLAG_RECEIVED_VOYAGEUR_1 0x28 // Cadeau du premier combat du Voyageur reçu
 #define FLAG_HIDE_RUSTBORO_CITY_VOYAGEUR 0x29 // Voyageur devant l'arène de Mérouville
 #define FLAG_HIDE_RUSTBORO_PKMN_CENTER_VOYAGEUR 0x2A // Voyageur au Centre Pokémon de Mérouville
-#define FLAG_HIDE_OLDALE_TOWN_PROFESSEUR 0x2B // Professeur des Obscurs caché à Rosyères
-#define FLAG_HIDE_LITTLEROOT_TOWN_PROFESSEUR 0x2C // Professeur des Obscurs devant le labo de Bourg-en-Vol
+#define FLAG_HIDE_OLDALE_TOWN_PROFESSEUR 0x2B // Prof. If caché à Rosyères
+#define FLAG_HIDE_LITTLEROOT_TOWN_PROFESSEUR 0x2C // Prof. If devant le labo de Bourg-en-Vol
 #define FLAG_HIDE_SECRET_LAB_METAMORPH 0x2D // Faux assistant (Métamorph) du labo secret
 #define FLAG_HIDE_SECRET_LAB_ASSISTANT 0x2E // Vrai assistant du labo secret (prend la place du Métamorph)
 #define FLAG_RECEIVED_OBSCUR_BALLS_LAB 0x2F // 5 Obscur Balls reçues du Professeur au labo secret

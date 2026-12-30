@@ -1,4 +1,4 @@
-@ Le Professeur des Obscurs : première rencontre (design §8, scène du « Pshit ! »).
+@ Le PROF. IF (le Professeur des Obscurs, ancien élève du PROF. SEKO) : première rencontre (design §8, scène du « Pshit ! »).
 @
 @ VAR_PROFESSEUR_OBSCURS_STATE :
 @   0 : rien ne s'est passé
@@ -519,11 +519,11 @@ Professeur_Text_SuisMoi:
 	.string "Et ne traîne pas!$"
 
 Professeur_Text_GrondeViensMeVoir:
-	.string "PROFESSEUR: Eh! Où vas-tu comme ça?\p"
+	.string "PROF. IF: Eh! Où vas-tu comme ça?\p"
 	.string "Je t'ai dit de venir me voir!$"
 
 Professeur_Text_GrondeBourgEnVol:
-	.string "PROFESSEUR: Eh! Pas par là!\p"
+	.string "PROF. IF: Eh! Pas par là!\p"
 	.string "Je t'ai dit de me suivre à\n"
 	.string "BOURG-EN-VOL!$"
 
@@ -533,6 +533,6 @@ Professeur_Text_Escalier:
 	.string "personne…$"
 
 Professeur_Text_NePasPartir:
-	.string "Le PROFESSEUR vient de disparaître\n"
+	.string "Le PROF. IF vient de disparaître\n"
 	.string "sous terre…\p"
 	.string "Je ne peux pas partir comme ça!$"

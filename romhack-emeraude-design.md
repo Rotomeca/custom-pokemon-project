@@ -1372,7 +1372,7 @@ La règle est donc déjà respectée partout. **Sans changement** : Bastien, Vol
 
 À trancher avant l'étape indiquée. Rien ici ne bloque les étapes 1 à 4.
 
-- [ ] D.1 **Professeur des Obscurs** : nom (proposition : Professeur If) et passé (proposition : ancien du Groupe Ombre, repenti). *Avant l'étape 8*
+- [x] ~~D.1 **Professeur des Obscurs** : nom **Professeur If** (affiché PROF. IF) ; passé : ancien **élève du Professeur Seko**.~~
 - [x] ~~D.2 **Ouverture du labo** : après le 3e combat du rival, avec la scène du « Pshit ! » sur la Route 110.~~
 - [ ] D.3 **Dresseurs Obscurs** : ~~liste des 130 Pokémon~~, dans le tableau « Les 130 Pokémon Obscurs ». Reste : choisir les dresseurs et les lieux des paliers suivants. *Avant l'étape 8*
 - [ ] D.4 **Équipes du rival**, combats 2 à 5 : Tommy. *Avant l'étape 9*

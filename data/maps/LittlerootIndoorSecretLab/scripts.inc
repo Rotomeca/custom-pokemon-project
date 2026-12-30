@@ -17,6 +17,7 @@ LittlerootIndoorSecretLab_EventScript_Arrivee::
 	lockall
 	applymovement LOCALID_PLAYER, LittlerootIndoorSecretLab_Movement_VersProfesseur
 	waitmovement 0
+	msgbox LittlerootIndoorSecretLab_Text_Discours0, MSGBOX_DEFAULT
 	msgbox LittlerootIndoorSecretLab_Text_Discours1, MSGBOX_DEFAULT
 	msgbox LittlerootIndoorSecretLab_Text_Discours2, MSGBOX_DEFAULT
 	msgbox LittlerootIndoorSecretLab_Text_Discours3, MSGBOX_DEFAULT
@@ -121,6 +122,12 @@ LittlerootIndoorSecretLab_Movement_VersProfesseur:
 	walk_up
 	step_end
 
+LittlerootIndoorSecretLab_Text_Discours0:
+	.string "Je suis le PROF. IF.\p"
+	.string "J'étais l'élève du PROF. SEKO.\n"
+	.string "Il m'a appris tout ce que je sais\l"
+	.string "sur les POKéMON.$"
+
 LittlerootIndoorSecretLab_Text_Discours1:
 	.string "Bienvenue dans mon laboratoire secret.\p"
 	.string "Il y a quelque temps, des gens du\n"
@@ -175,7 +182,7 @@ LittlerootIndoorSecretLab_Text_ProfesseurRappel:
 
 LittlerootIndoorSecretLab_Text_MetamorphAccueil:
 	.string "Bonjour! Je suis l'assistant du\n"
-	.string "PROFESSEUR.\p"
+	.string "PROF. IF.\p"
 	.string "Ne vous inquiétez pas, tout est sous\n"
 	.string "contrôle ici…\p"
 	.string "Hihihi…$"
@@ -188,10 +195,10 @@ LittlerootIndoorSecretLab_Text_MetamorphTrahison:
 LittlerootIndoorSecretLab_Text_VraiAssistantArrive:
 	.string "Oh! Il y avait un imposteur?\p"
 	.string "Je suis le vrai assistant du\n"
-	.string "PROFESSEUR! Merci, tu m'as évité\l"
+	.string "PROF. IF! Merci, tu m'as évité\l"
 	.string "bien des ennuis.$"
 
 LittlerootIndoorSecretLab_Text_VraiAssistant:
 	.string "Je m'occupe des POKéMON du\n"
-	.string "PROFESSEUR.\p"
+	.string "PROF. IF.\p"
 	.string "Pour de bon, cette fois!$"
