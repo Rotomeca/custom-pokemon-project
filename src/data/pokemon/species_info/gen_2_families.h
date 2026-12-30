@@ -7868,7 +7868,7 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .pokemonOffset = 5,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPic = gMonFrontPic_Smeargle,
+        .frontPic = gMonFrontPic_SmeargleArtiste,
         .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 56) : MON_COORDS_SIZE(64, 56),
         .frontPicYOffset = 6,
         .frontAnimFrames = ANIM_FRAMES(
@@ -7878,12 +7878,12 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_H_JUMPS : ANIM_H_JUMPS_V_STRETCH,
-        .backPic = gMonBackPic_Smeargle,
+        .backPic = gMonBackPic_SmeargleArtiste,
         .backPicSize = MON_COORDS_SIZE(56, 48),
         .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 10 : 9,
         .backAnimId = BACK_ANIM_H_SLIDE,
-        .palette = gMonPalette_Smeargle,
-        .shinyPalette = gMonShinyPalette_Smeargle,
+        .palette = gMonPalette_SmeargleArtiste,
+        .shinyPalette = gMonShinyPalette_SmeargleArtiste,
         .iconSprite = gMonIcon_Smeargle,
         .iconPalIndex = 1,
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
@@ -7895,8 +7895,8 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
             SHADOW_SIZE_M,
             TRACKS_FOOT,
             sAnimTable_Following,
-            gOverworldPalette_Smeargle,
-            gShinyOverworldPalette_Smeargle
+            gOverworldPalette_SmeargleArtiste,
+            gShinyOverworldPalette_SmeargleArtiste
         )
         .teachingType = TM_ILLITERATE,
         .levelUpLearnset = sSmeargleLevelUpLearnset,
