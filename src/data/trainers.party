@@ -18349,3 +18349,16 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Ancient Power
 - Withdraw
 - Protect
+
+/* L'équipe réelle du Prof. If est construite à l'exécution (GetProfIfTrainer, src/shadow.c) :
+   ce Wobbuffet n'est qu'un modèle. */
+=== TRAINER_PROF_IF ===
+Name: PROF. IF
+Class: Scientist Frlg
+Pic: Scientist Frlg
+Gender: Male
+Music: Intense
+AI: Basic Trainer
+
+Wobbuffet
+Level: 1

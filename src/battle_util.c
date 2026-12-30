@@ -12072,7 +12072,9 @@ bool32 IsBattlerShadowRevealed(enum BattlerId battler)
 {
     if (!IsBattlerShadow(battler))
         return FALSE;
+    // Face au Prof. If, l'aura est toujours visible : il prévient le joueur
     return GetBattlerTrainer(battler) == B_TRAINER_PLAYER
+        || (gBattleTypeFlags & BATTLE_TYPE_TRAINER && TRAINER_BATTLE_PARAM.opponentA == TRAINER_PROF_IF)
         || TryDetectShadowMon(GetBattlerMon(battler));
 }
 

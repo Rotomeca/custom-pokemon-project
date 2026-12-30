@@ -182,6 +182,7 @@ gSpecials::
 	def_special ChangePokemonNickname, waitstate=TRUE
 	def_special ChoosePartyMon, waitstate=TRUE
 	def_special CanPurifyChosenMon
+	def_special GetMissedShadowCount
 	def_special IsSelectedMonShadow
 	def_special PurifyChosenMon
 	def_special GetFirstFreePokeblockSlot

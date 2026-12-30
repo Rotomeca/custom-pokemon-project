@@ -36,6 +36,24 @@ LittlerootIndoorSecretLab_EventScript_Professeur::
 	call_if_unset FLAG_RECEIVED_MORDUDOR_OBSCUR, LittlerootIndoorSecretLab_EventScript_DonnerMordudor
 	call_if_unset FLAG_RECEIVED_OBSCUR_BALLS_LAB, LittlerootIndoorSecretLab_EventScript_DonnerBalls
 	msgbox LittlerootIndoorSecretLab_Text_ProfesseurRappel, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, GetMissedShadowCount
+	goto_if_eq VAR_RESULT, 0, LittlerootIndoorSecretLab_EventScript_ProfesseurFin
+	msgbox LittlerootIndoorSecretLab_Text_ProposeCombat, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, LittlerootIndoorSecretLab_EventScript_ProfesseurFin
+	goto LittlerootIndoorSecretLab_EventScript_CombatProfesseur
+
+@ Combat contre les Obscurs ratés, autant de fois qu'il le faut. L'aura est toujours visible.
+LittlerootIndoorSecretLab_EventScript_CombatProfesseur::
+	special HealPlayerParty
+	msgbox LittlerootIndoorSecretLab_Text_AvantCombat, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_PROF_IF
+	trainerbattle_no_intro TRAINER_PROF_IF, LittlerootIndoorSecretLab_Text_DefaiteProfesseur
+	special HealPlayerParty
+	msgbox LittlerootIndoorSecretLab_Text_ApresCombat, MSGBOX_DEFAULT
+	goto LittlerootIndoorSecretLab_EventScript_ProfesseurFin
+
+LittlerootIndoorSecretLab_EventScript_ProfesseurFin::
 	applymovement LOCALID_SECRET_LAB_PROFESSEUR, Common_Movement_FaceDown
 	waitmovement 0
 	release
@@ -179,6 +197,25 @@ LittlerootIndoorSecretLab_Text_ProfesseurRappel:
 	.string "Je cherche toujours comment purifier\n"
 	.string "les POKéMON OBSCURS.\p"
 	.string "Reviens me voir avec eux.$"
+
+LittlerootIndoorSecretLab_Text_ProposeCombat:
+	.string "Des POKéMON OBSCURS t'ont échappé.\n"
+	.string "Je les ai recueillis ici.\p"
+	.string "Veux-tu les affronter pour retenter\n"
+	.string "leur capture?$"
+
+LittlerootIndoorSecretLab_Text_AvantCombat:
+	.string "Je soigne ton équipe.\p"
+	.string "Fais attention : leur aura est bien\n"
+	.string "visible, ici. Capture-les avec\l"
+	.string "le SNATCHEUR!$"
+
+LittlerootIndoorSecretLab_Text_DefaiteProfesseur:
+	.string "Bien joué!$"
+
+LittlerootIndoorSecretLab_Text_ApresCombat:
+	.string "Ceux que tu n'as pas capturés\n"
+	.string "restent ici. Reviens quand tu veux.$"
 
 LittlerootIndoorSecretLab_Text_MetamorphAccueil:
 	.string "Bonjour! Je suis l'assistant du\n"

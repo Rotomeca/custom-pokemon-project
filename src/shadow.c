@@ -1,6 +1,8 @@
 #include "global.h"
 #include "move.h"
 #include "pokemon.h"
+#include "data.h"
+#include "string.h"
 #include "shadow.h"
 #include "script_pokemon_util.h"
 #include "pokemon_storage_system.h"
@@ -195,6 +197,54 @@ void RegisterMissedShadows(void)
             RaiseObscursDexState(id, OBSCURS_DEX_MISSED);
         }
     }
+}
+
+// Le Prof. If affronte avec les Obscurs ratés : son équipe est reconstruite à chaque fois,
+// à partir des Pokémon Obscurs des Dresseurs (Shadow: N dans trainers.party).
+static EWRAM_DATA struct Trainer sProfIfTrainer = {0};
+static EWRAM_DATA struct TrainerMon sProfIfParty[PARTY_SIZE] = {0};
+
+u32 CountMissedShadows(void)
+{
+    u32 count = 0;
+
+    for (u32 id = 1; id <= MAX_SHADOW_ID; id++)
+    {
+        if (IsShadowMissed(id))
+            count++;
+    }
+    return count;
+}
+
+u16 GetMissedShadowCount(void)
+{
+    return CountMissedShadows();
+}
+
+const struct Trainer *GetProfIfTrainer(void)
+{
+    enum DifficultyLevel difficulty = GetTrainerDifficultyLevel(TRAINER_PROF_IF);
+    const struct Trainer *source = gTrainers[difficulty];
+    u32 count = 0;
+
+    memcpy(&sProfIfTrainer, &source[TRAINER_PROF_IF], sizeof(struct Trainer));
+    for (u32 trainer = 0; trainer < TRAINERS_COUNT && count < PARTY_SIZE; trainer++)
+    {
+        for (u32 i = 0; i < source[trainer].partySize && count < PARTY_SIZE; i++)
+        {
+            const struct TrainerMon *mon = &source[trainer].party[i];
+
+            if (mon->shadowId != 0 && trainer != TRAINER_PROF_IF && IsShadowMissed(mon->shadowId))
+                sProfIfParty[count++] = *mon;
+        }
+    }
+    // Sans Obscur raté, on garde l'équipe modèle : le script ne lance pas le combat.
+    if (count != 0)
+    {
+        sProfIfTrainer.party = sProfIfParty;
+        sProfIfTrainer.partySize = count;
+    }
+    return &sProfIfTrainer;
 }
 
 // Seuls les yeux dorés de la lignée dorée de Kraknoix voient l'aura obscure.
