@@ -638,6 +638,12 @@ const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pic
 
 #endif // IS_FRLG
 
+// Sprite RFVF du scientifique, disponible hors de la version FRLG
+#if !IS_FRLG
+const u16 gObjectEventPic_Scientist[] = INCGFX_U16("graphics/object_events/pics/people/scientist.png", ".4bpp", "-mwidth 2 -mheight 4");
+#endif // !IS_FRLG
+
+
 // Le Voyageur utilise le sprite RFVF du gentleman, y compris hors de la version FRLG
 #if !IS_FRLG
 const u16 gObjectEventPic_GentlemanFrlg[] = INCGFX_U16("graphics/object_events/pics/people/gentleman_frlg.png", ".4bpp", "-mwidth 2 -mheight 4");

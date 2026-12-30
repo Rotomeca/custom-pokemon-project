@@ -1,12 +1,16 @@
 @ Le Voyageur (design §8). Combat 1 : après Roxanne, à Mérouville.
 @ - Voyageur_EventScript_SortieArene : scène à la sortie de l'arène (OnFrame de RustboroCity, VAR_VOYAGEUR_STATE = 1)
+@   Le Voyageur est déjà là à l'arrivée : Voyageur_EventScript_ShowAtGym efface son flag de masquage au chargement de la carte.
 @ - Voyageur_EventScript_Centre1     : le Voyageur au Centre POKéMON (objet de RustboroCity_PokemonCenter_1F)
 @   Après sa défaite et son cadeau : fondu au noir, il disparaît du Centre.
 
+@ Appelé au chargement de Mérouville (OnTransition) : le Voyageur est déjà devant l'arène à l'arrivée du joueur
+Voyageur_EventScript_ShowAtGym::
+	clearflag FLAG_HIDE_RUSTBORO_CITY_VOYAGEUR
+	return
+
 Voyageur_EventScript_SortieArene::
 	lockall
-	clearflag FLAG_HIDE_RUSTBORO_CITY_VOYAGEUR
-	addobject LOCALID_RUSTBORO_VOYAGEUR
 	delay 30
 	playse SE_PIN
 	applymovement LOCALID_RUSTBORO_VOYAGEUR, Common_Movement_ExclamationMark
@@ -36,7 +40,7 @@ Voyageur_Movement_StepDown:
 	walk_down
 	step_end
 
-@ De (27, 22) à la porte du Centre POKéMON de Mérouville (16, 38)
+@ De (27, 22) vers le Centre POKéMON : il sort de l'écran par le bas (case y = 26), puis fait 2 pas de plus avant la fin de la scène
 Voyageur_Movement_WalkToPokemonCenter:
 	walk_down
 	walk_down
@@ -48,25 +52,6 @@ Voyageur_Movement_WalkToPokemonCenter:
 	walk_down
 	walk_down
 	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_left
-	walk_up
 	step_end
 
 Voyageur_EventScript_Centre1::

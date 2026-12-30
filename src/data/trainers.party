@@ -18282,7 +18282,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 - Protect
 
 === TRAINER_VOYAGEUR_1 ===
-Name: VOYAGEUR
+Name: ???
 Class: Voyageur
 Pic: Gentleman Frlg
 Gender: Male
@@ -18341,7 +18341,7 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Thunder Wave
 
 SPECIES_TERAPAGOS @ Sitrus Berry
-Ability: Tera Shift
+Ability: ABILITY_DEBUT_SIMPLE
 Level: 16
 Nature: Modest
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
