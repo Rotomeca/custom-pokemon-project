@@ -1,0 +1,255 @@
+@ Le Professeur des Obscurs : première rencontre (design §8, scène du « Pshit ! »).
+@
+@ VAR_PROFESSEUR_OBSCURS_STATE :
+@   0 : rien ne s'est passé
+@   1 : il a appelé le joueur à Rosyères (« Pshhhit ! »), on ne peut plus quitter la ville
+@   2 : le joueur lui a parlé, il est parti devant : on ne peut aller qu'à Bourg-en-Vol
+@   3 : à Bourg-en-Vol, il a ouvert l'escalier caché et il est descendu : on ne peut plus quitter la ville, mais l'escalier mène au labo secret
+@   4 : le joueur est descendu au labo secret et a vu le discours du Professeur : plus de blocage
+@
+@ La scène démarre quand le joueur a le Pokédex (FLAG_ADVENTURE_STARTED).
+@ À rattacher dans Porymap :
+@   Rosyères        : l'objet du Professeur (case 2, 6), les déclencheurs de la ligne 6 et les blocages de sortie
+@   Bourg-en-Vol    : l'objet du Professeur (case 2, 14) et les blocages de sortie
+
+@ ---------- Rosyères ----------
+
+@ Au chargement de Rosyères : le Professeur est là tant qu'il n'est pas parti
+Professeur_EventScript_OldaleTransition::
+	goto_if_unset FLAG_ADVENTURE_STARTED, Professeur_EventScript_Rien
+	goto_if_ge VAR_PROFESSEUR_OBSCURS_STATE, 2, Professeur_EventScript_Rien
+	clearflag FLAG_HIDE_OLDALE_TOWN_PROFESSEUR
+Professeur_EventScript_Rien::
+	return
+
+@ Le joueur arrive sur la ligne du Professeur (ligne 6) : il l'appelle
+Professeur_EventScript_Pshit::
+	lockall
+	playse SE_PIN
+	applymovement LOCALID_OLDALE_PROFESSEUR, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Professeur_Text_Pshit, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_PROFESSEUR_OBSCURS_STATE, 1
+	releaseall
+	end
+
+@ On lui parle : il part devant, vers Bourg-en-Vol
+Professeur_EventScript_OldaleParle::
+	lock
+	faceplayer
+	msgbox Professeur_Text_SuisMoi, MSGBOX_DEFAULT
+	closemessage
+	@ Il descend le long de la colonne 2 : si le joueur est juste en dessous, on le pousse sur le côté
+	call_if_eq VAR_FACING, DIR_NORTH, Professeur_EventScript_JoueurACoteDroite
+	setvar VAR_PROFESSEUR_OBSCURS_STATE, 2
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_VersBourgEnVol
+	waitmovement 0
+	removeobject LOCALID_OLDALE_PROFESSEUR
+	setflag FLAG_HIDE_OLDALE_TOWN_PROFESSEUR
+	release
+	end
+
+Professeur_EventScript_JoueurACoteDroite::
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurDroite
+	waitmovement 0
+	return
+
+@ Blocages de sortie de Rosyères
+@ Nord et ouest : toujours refusés. Sud : refusé tant qu'on ne lui a pas parlé,
+@ puis autorisé (c'est la route de Bourg-en-Vol) mais pas dans l'autre sens.
+Professeur_EventScript_BloqueNord::
+	lockall
+	call Professeur_EventScript_Gronde
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurBas
+	waitmovement 0
+	releaseall
+	end
+
+Professeur_EventScript_BloqueOuest::
+	lockall
+	call Professeur_EventScript_Gronde
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurDroite
+	waitmovement 0
+	releaseall
+	end
+
+Professeur_EventScript_BloqueSudAvantParole::
+	lockall
+	call Professeur_EventScript_Gronde
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurHaut
+	waitmovement 0
+	releaseall
+	end
+
+@ Après avoir parlé : le joueur qui arrive de la route 101 va dans le mauvais sens
+Professeur_EventScript_BloqueSudRetour::
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+	goto_if_ne VAR_RESULT, DIR_NORTH, Professeur_EventScript_Rien2
+	lockall
+	call Professeur_EventScript_Gronde
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurBas
+	waitmovement 0
+	releaseall
+	end
+
+Professeur_EventScript_Rien2::
+	end
+
+Professeur_EventScript_Gronde::
+	goto_if_eq VAR_PROFESSEUR_OBSCURS_STATE, 1, Professeur_EventScript_GrondeViensMeVoir
+	msgbox Professeur_Text_GrondeBourgEnVol, MSGBOX_DEFAULT
+	closemessage
+	return
+
+Professeur_EventScript_GrondeViensMeVoir::
+	msgbox Professeur_Text_GrondeViensMeVoir, MSGBOX_DEFAULT
+	closemessage
+	return
+
+@ ---------- Bourg-en-Vol ----------
+
+@ Au chargement de Bourg-en-Vol
+@ - état 2 : le Professeur attend à gauche du labo
+@ - état 3 : l'escalier est ouvert (les cases ne sont pas sauvegardées, on les redessine)
+Professeur_EventScript_LittlerootTransition::
+	goto_if_ge VAR_PROFESSEUR_OBSCURS_STATE, 3, Professeur_EventScript_LittlerootEscalier
+	@ Escalier fermé : la case est de l'herbe infranchissable (le warp est dessous)
+	setmetatile 2, 16, METATILE_General_Grass, TRUE
+	goto_if_eq VAR_PROFESSEUR_OBSCURS_STATE, 2, Professeur_EventScript_LittlerootAttend
+	return
+
+Professeur_EventScript_LittlerootAttend::
+	clearflag FLAG_HIDE_LITTLEROOT_TOWN_PROFESSEUR
+	return
+
+Professeur_EventScript_LittlerootEscalier::
+	setmetatile 2, 16, METATILE_General_CaveEntrance_Bottom, FALSE
+	return
+
+@ On lui parle devant le labo : il ouvre l'interrupteur caché et descend
+Professeur_EventScript_LittlerootParle::
+	lock
+	faceplayer
+	msgbox Professeur_Text_Escalier, MSGBOX_DEFAULT
+	closemessage
+	@ Il descend le long de la colonne 2 : si le joueur est juste en dessous, on le pousse sur le côté
+	call_if_eq VAR_FACING, DIR_NORTH, Professeur_EventScript_JoueurACoteGauche
+	@ L'interrupteur est dans le mur du labo, à sa droite
+	applymovement LOCALID_LITTLEROOT_PROFESSEUR, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	delay 20
+	playse SE_CLICK
+	delay 30
+	setvar VAR_0x8004, 1  @ secousse verticale
+	setvar VAR_0x8005, 1  @ secousse horizontale
+	setvar VAR_0x8006, 8  @ nombre de secousses
+	setvar VAR_0x8007, 5  @ délai entre deux secousses
+	playse SE_M_STRENGTH
+	special ShakeCamera
+	waitstate
+	setmetatile 2, 16, METATILE_General_CaveEntrance_Bottom, FALSE
+	special DrawWholeMapView
+	playse SE_BANG
+	delay 30
+	applymovement LOCALID_LITTLEROOT_PROFESSEUR, Professeur_Movement_DansEscalier
+	waitmovement 0
+	playse SE_EXIT
+	removeobject LOCALID_LITTLEROOT_PROFESSEUR
+	setflag FLAG_HIDE_LITTLEROOT_TOWN_PROFESSEUR
+	setvar VAR_PROFESSEUR_OBSCURS_STATE, 3
+	release
+	end
+
+Professeur_EventScript_JoueurACoteGauche::
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurGauche
+	waitmovement 0
+	return
+
+@ Blocage de sortie de Bourg-en-Vol (route 101, ligne 0)
+Professeur_EventScript_BloqueLittleroot::
+	lockall
+	msgbox Professeur_Text_NePasPartir, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurBas
+	waitmovement 0
+	releaseall
+	end
+
+@ ---------- Mouvements ----------
+
+Professeur_Movement_JoueurBas:
+	walk_down
+	step_end
+
+Professeur_Movement_JoueurHaut:
+	walk_up
+	step_end
+
+Professeur_Movement_JoueurDroite:
+	walk_right
+	step_end
+
+Professeur_Movement_JoueurGauche:
+	walk_left
+	step_end
+
+@ De (2, 6) à la sortie sud de Rosyères (9, 19) : colonne 2 vers le bas, ligne 12 vers la droite, colonne 9 vers le bas
+Professeur_Movement_VersBourgEnVol:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+@ De (2, 14) à l'escalier caché (2, 16)
+Professeur_Movement_DansEscalier:
+	walk_down
+	walk_down
+	step_end
+
+@ ---------- Textes ----------
+
+Professeur_Text_Pshit:
+	.string "Pshhhit, pshiiit!\p"
+	.string "Toi, là! Viens me voir!$"
+
+Professeur_Text_SuisMoi:
+	.string "Toi, là! Suis-moi!\p"
+	.string "Direction BOURG-EN-VOL.\n"
+	.string "Et ne traîne pas!$"
+
+Professeur_Text_GrondeViensMeVoir:
+	.string "PROFESSEUR: Eh! Où vas-tu comme ça?\p"
+	.string "Je t'ai dit de venir me voir!$"
+
+Professeur_Text_GrondeBourgEnVol:
+	.string "PROFESSEUR: Eh! Pas par là!\p"
+	.string "Je t'ai dit de me suivre à\n"
+	.string "BOURG-EN-VOL!$"
+
+Professeur_Text_Escalier:
+	.string "Parfait, tu m'as suivi.\p"
+	.string "Regarde bien, et n'en parle à\n"
+	.string "personne…$"
+
+Professeur_Text_NePasPartir:
+	.string "Le PROFESSEUR vient de disparaître\n"
+	.string "sous terre…\p"
+	.string "Je ne peux pas partir comme ça!$"

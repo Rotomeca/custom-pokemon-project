@@ -1,0 +1,163 @@
+@ Labo secret de Bourg-en-Vol (design §8, Obscurs).
+@ Le Professeur y attend. Le faux assistant est un Métamorph : on le démasque et on l'affronte,
+@ puis un vrai assistant prend sa place.
+@ À faire plus tard : Mordudor Obscur (8.22), Célébi (8.13), combats contre le Professeur (8.12),
+@ vente de l'Obscur Ball par l'assistant après la Ligue (12.31).
+
+LittlerootIndoorSecretLab_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, LittlerootIndoorSecretLab_OnFrame
+	.byte 0
+
+LittlerootIndoorSecretLab_OnFrame:
+	map_script_2 VAR_PROFESSEUR_OBSCURS_STATE, 3, LittlerootIndoorSecretLab_EventScript_Arrivee
+	.2byte 0
+
+@ Première arrivée : le joueur va vers le Professeur, qui fait son discours
+LittlerootIndoorSecretLab_EventScript_Arrivee::
+	lockall
+	applymovement LOCALID_PLAYER, LittlerootIndoorSecretLab_Movement_VersProfesseur
+	waitmovement 0
+	msgbox LittlerootIndoorSecretLab_Text_Discours1, MSGBOX_DEFAULT
+	msgbox LittlerootIndoorSecretLab_Text_Discours2, MSGBOX_DEFAULT
+	msgbox LittlerootIndoorSecretLab_Text_Discours3, MSGBOX_DEFAULT
+	msgbox LittlerootIndoorSecretLab_Text_Discours5, MSGBOX_DEFAULT
+	msgbox LittlerootIndoorSecretLab_Text_Discours6, MSGBOX_DEFAULT
+	@ TODO 8.22 : donner ici Mordudor Obscur (niveau 5)
+	call LittlerootIndoorSecretLab_EventScript_DonnerBalls
+	closemessage
+	setvar VAR_PROFESSEUR_OBSCURS_STATE, 4
+	releaseall
+	end
+
+LittlerootIndoorSecretLab_EventScript_Professeur::
+	lock
+	faceplayer
+	call_if_unset FLAG_RECEIVED_OBSCUR_BALLS_LAB, LittlerootIndoorSecretLab_EventScript_DonnerBalls
+	msgbox LittlerootIndoorSecretLab_Text_ProfesseurRappel, MSGBOX_DEFAULT
+	applymovement LOCALID_SECRET_LAB_PROFESSEUR, Common_Movement_FaceDown
+	waitmovement 0
+	release
+	end
+
+@ Les 5 Obscur Balls : si le sac est plein, le Professeur les redonnera à la prochaine discussion
+LittlerootIndoorSecretLab_EventScript_DonnerBalls::
+	giveitem ITEM_OBSCUR_BALL, 5
+	goto_if_eq VAR_RESULT, FALSE, LittlerootIndoorSecretLab_EventScript_SacPlein
+	setflag FLAG_RECEIVED_OBSCUR_BALLS_LAB
+	return
+
+LittlerootIndoorSecretLab_EventScript_SacPlein::
+	msgbox gText_TooBadBagIsFull, MSGBOX_DEFAULT
+	return
+
+@ Le faux assistant : il se trahit, puis on l'affronte
+LittlerootIndoorSecretLab_EventScript_Metamorph::
+	lock
+	faceplayer
+	msgbox LittlerootIndoorSecretLab_Text_MetamorphAccueil, MSGBOX_DEFAULT
+	msgbox LittlerootIndoorSecretLab_Text_MetamorphTrahison, MSGBOX_DEFAULT
+	closemessage
+	waitse
+	playmoncry SPECIES_DITTO, CRY_MODE_ENCOUNTER
+	delay 40
+	waitmoncry
+	setwildbattle SPECIES_DITTO, 8
+	dowildbattle
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, LittlerootIndoorSecretLab_EventScript_VraiAssistant
+	goto_if_eq VAR_RESULT, B_OUTCOME_CAUGHT, LittlerootIndoorSecretLab_EventScript_VraiAssistant
+	release
+	end
+
+@ Le Métamorph est parti : un vrai assistant arrive à sa place
+LittlerootIndoorSecretLab_EventScript_VraiAssistant::
+	removeobject LOCALID_SECRET_LAB_METAMORPH
+	setflag FLAG_HIDE_SECRET_LAB_METAMORPH
+	clearflag FLAG_HIDE_SECRET_LAB_ASSISTANT
+	addobject LOCALID_SECRET_LAB_ASSISTANT
+	delay 30
+	playse SE_PIN
+	applymovement LOCALID_SECRET_LAB_ASSISTANT, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_SECRET_LAB_ASSISTANT, Common_Movement_FacePlayer
+	waitmovement 0
+	msgbox LittlerootIndoorSecretLab_Text_VraiAssistantArrive, MSGBOX_DEFAULT
+	release
+	end
+
+LittlerootIndoorSecretLab_EventScript_Assistant::
+	lock
+	faceplayer
+	msgbox LittlerootIndoorSecretLab_Text_VraiAssistant, MSGBOX_DEFAULT
+	release
+	end
+
+@ De la sortie (9, 11) à la case devant le Professeur (9, 8)
+LittlerootIndoorSecretLab_Movement_VersProfesseur:
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+LittlerootIndoorSecretLab_Text_Discours1:
+	.string "Bienvenue dans mon laboratoire secret.\p"
+	.string "Il y a quelque temps, des gens du\n"
+	.string "GROUPE OMBRE ont mené ici, tout près\l"
+	.string "de BOURG-EN-VOL, d'horribles\l"
+	.string "expériences.$"
+
+LittlerootIndoorSecretLab_Text_Discours2:
+	.string "Ils ont fermé le cœur de POKéMON\n"
+	.string "innocents. Nous les appelons les\l"
+	.string "POKéMON OBSCURS.\p"
+	.string "Grâce au SNATCHEUR, tu pourras les\n"
+	.string "reprendre à leurs DRESSEURS.$"
+
+LittlerootIndoorSecretLab_Text_Discours3:
+	.string "Ceux que tu ne parviendras pas à\n"
+	.string "capturer, je les recueillerai ici.\p"
+	.string "Tu pourras les affronter autant de fois\n"
+	.string "qu'il le faudra.\p"
+	.string "Je cherche encore comment rouvrir\n"
+	.string "leur cœur. Aide-moi!$"
+
+LittlerootIndoorSecretLab_Text_Discours5:
+	.string "Je pense qu'un POKéMON aux yeux\n"
+	.string "dorés permettrait de voir les\l"
+	.string "POKéMON OBSCURS.$"
+
+LittlerootIndoorSecretLab_Text_Discours6:
+	.string "Voici le POKéMON que j'ai réussi\n"
+	.string "à récupérer…\p"
+	.string "Je te le donne.\n"
+	.string "Prends aussi ces BALLS.\p"
+	.string "Elles sont utiles pour capturer\n"
+	.string "les POKéMON OBSCURS!$"
+
+LittlerootIndoorSecretLab_Text_ProfesseurRappel:
+	.string "Je cherche toujours comment purifier\n"
+	.string "les POKéMON OBSCURS.\p"
+	.string "Reviens me voir avec eux.$"
+
+LittlerootIndoorSecretLab_Text_MetamorphAccueil:
+	.string "Bonjour! Je suis l'assistant du\n"
+	.string "PROFESSEUR.\p"
+	.string "Ne vous inquiétez pas, tout est sous\n"
+	.string "contrôle ici…\p"
+	.string "Hihihi…$"
+
+LittlerootIndoorSecretLab_Text_MetamorphTrahison:
+	.string "Euh, je veux dire… hm, hm.\n"
+	.string "Quel sourire? Quel sourire?\p"
+	.string "Argh! Tu m'as démasqué!$"
+
+LittlerootIndoorSecretLab_Text_VraiAssistantArrive:
+	.string "Oh! Il y avait un imposteur?\p"
+	.string "Je suis le vrai assistant du\n"
+	.string "PROFESSEUR! Merci, tu m'as évité\l"
+	.string "bien des ennuis.$"
+
+LittlerootIndoorSecretLab_Text_VraiAssistant:
+	.string "Je m'occupe des POKéMON du\n"
+	.string "PROFESSEUR.\p"
+	.string "Pour de bon, cette fois!$"
