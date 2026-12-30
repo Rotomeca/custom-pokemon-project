@@ -1170,6 +1170,15 @@ BattleScript_EffectHealingWishRestore:
 	waitmessage B_WAIT_TIME_LONG
 	return
 
+BattleScript_CoeurTendreActivates::
+	playanimation BS_SCRIPTING, B_ANIM_WISH_HEAL
+	waitanimation
+	printstring STRINGID_COEURTENDREHEALED
+	waitmessage B_WAIT_TIME_LONG
+	healthbarupdate BS_SCRIPTING, PASSIVE_HP_UPDATE
+	datahpupdate BS_SCRIPTING, PASSIVE_HP_UPDATE
+	return
+
 BattleScript_EffectExifeu::
 	attackcanceler
 	jumpifability BS_ATTACKER, ABILITY_FLASH_FIRE, BattleScript_ExifeuDefense

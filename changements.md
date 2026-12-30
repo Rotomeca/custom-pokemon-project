@@ -863,3 +863,25 @@ L'immunité Sol a les mêmes exceptions que Lévitation (Gravité, Brise Moule, 
 | Séléroc | Pouvoir Lunaire, Rayon Lune, Pleine Lune et Lune Spectrale (niveau 1) |
 
 **Lune Spectrale** : Rayon Spectral (signature de Lunala) à 80 de puissance. Spectre, spéciale, précision 100, 5 PP, ignore le talent de la cible.
+
+### Admiration et Cœur Tendre (Lovdisc)
+
+| Talent | Emplacement | Effets |
+|---|---|---|
+| Admiration | 2e talent de Lovdisc | Effet de Régé-Force (1/3 des PV max en quittant le terrain) ; en combat, Lovdisc utilise la stat de base de Mamanbo quand elle est plus haute que la sienne |
+| Cœur Tendre | Talent caché de Lovdisc (remplace Hydratation) | Quand le porteur quitte le terrain vivant, son remplaçant direct récupère 25 % de ses PV max |
+
+Glissade reste le 1er talent. Les stats de base de Lovdisc ne changent pas et il n'évolue pas.
+
+**Admiration** :
+- Attaque, Défense, Atq. Spé., Déf. Spé. et Vitesse : stat de base de Mamanbo lue dans ses données, si elle est plus haute. En pratique : Attaque 75 et Défense 80, le reste ne bouge pas. Les PV ne changent jamais. IV, EV, nature et niveau s'appliquent normalement.
+- La partie stats ne marche que pour Lovdisc (pas s'il est transformé). Un autre Pokémon avec ce talent n'a que l'effet de Régé-Force.
+- Si le talent est perdu ou supprimé (Suc Digestif, Échange, Gaz Inhibiteur…), les deux effets s'arrêtent.
+- Les stats sont appliquées au calcul des dégâts et de la vitesse (`GetBattlerStatValue`). Les autres lectures de `gBattleMons` (Force Partage, Astuce Force, plus haute stat de Paléosynthèse…) voient encore les stats de Lovdisc.
+
+**Cœur Tendre** :
+- Marche avec un changement normal, Demi-Tour et un changement forcé (Hurlement, Projection). Pas si le porteur est K.O., ni à la fin du combat.
+- Le soin a lieu à l'entrée, avant les dégâts des pièges (et après Vœu Soin). Si le remplaçant a tous ses PV, l'effet est perdu.
+- En double, seul le remplaçant direct est soigné.
+
+L'IA compte le soin d'Admiration comme celui de Régé-Force quand elle décide de changer, et pivote avec Cœur Tendre si le remplaçant a perdu au moins 25 % de ses PV.

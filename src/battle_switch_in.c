@@ -307,6 +307,22 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
         }
         gBattleStruct->eventState.battlerSwitchIn++;
         break;
+    case FIRST_EVENT_BLOCK_COEUR_TENDRE:
+        // Soin de 25 % des PV max du remplaçant direct. Le flag est consommé dans tous les cas :
+        // si le remplaçant a tous ses PV, l'effet est perdu.
+        if (gBattleStruct->battlerState[battler].switchIn && gBattleStruct->coeurTendrePending[battler])
+        {
+            gBattleStruct->coeurTendrePending[battler] = FALSE;
+            if (gBattleMons[battler].hp < gBattleMons[battler].maxHP)
+            {
+                SetHealAmount(battler, GetNonDynamaxMaxHP(battler) / 4);
+                gBattleScripting.battler = battler;
+                BattleScriptCall(BattleScript_CoeurTendreActivates);
+                effect = TRUE;
+            }
+        }
+        gBattleStruct->eventState.battlerSwitchIn++;
+        break;
     case FIRST_EVENT_BLOCK_HAZARDS:
         if (!gBattleStruct->battlerState[battler].switchIn)
         {

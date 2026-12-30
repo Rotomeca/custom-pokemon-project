@@ -3474,8 +3474,15 @@ enum AIPivot ShouldPivot(enum BattlerId battlerAtk, enum BattlerId battlerDef, e
     if (!IsBattleMoveStatus(move) && BattlerHasMaxHPProtection(battlerDef) && hasGoodSwitchin && RandomPercentage(RNG_AI_SHOULD_PIVOT_BREAK_SASH, SHOULD_PIVOT_BREAK_SASH_CHANCE))
         return SHOULD_PIVOT;
     // Would benefit from Regenerator and have a good switchin
-    if (gAiLogicData->abilities[battlerAtk] == ABILITY_REGENERATOR && ShouldRecover(battlerAtk, battlerDef, move, 33) && hasGoodSwitchin)
+    if (IsRegeneratorAbility(gAiLogicData->abilities[battlerAtk]) && ShouldRecover(battlerAtk, battlerDef, move, 33) && hasGoodSwitchin)
         return SHOULD_PIVOT;
+    // Cœur Tendre : le remplaçant récupère 25 % de ses PV max, ça vaut le coup s'il en a perdu assez pour en profiter
+    if (gAiLogicData->abilities[battlerAtk] == ABILITY_COEUR_TENDRE && hasGoodSwitchin)
+    {
+        struct Pokemon *replacement = &GetBattlerParty(battlerAtk)[gAiLogicData->mostSuitableMonId[battlerAtk]];
+        if (GetMonData(replacement, MON_DATA_HP) <= GetMonData(replacement, MON_DATA_MAX_HP) * 3 / 4)
+            return SHOULD_PIVOT;
+    }
     // Palafin always wants to activate Zero to Hero via pivoting when able
     if (gAiLogicData->abilities[battlerAtk] == ABILITY_ZERO_TO_HERO && gBattleMons[battlerAtk].species == SPECIES_PALAFIN_ZERO && CountUsablePartyMons(battlerAtk) != 0)
         return SHOULD_PIVOT;

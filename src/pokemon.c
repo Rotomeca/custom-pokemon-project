@@ -1371,6 +1371,29 @@ static u16 CalculateBoxMonChecksumReencrypt(struct BoxPokemon *boxMon)
     return checksum;
 }
 
+// Formule d'une stat (hors PV) à partir d'une stat de base, partagée avec Admiration
+static s32 ComputeMonStat(enum Stat stat, u32 baseStat, s32 iv, s32 ev, s32 level, u32 nature, u8 friendship)
+{
+    s32 n = (((2 * baseStat + iv + ev / 4) * level) / 100) + 5;
+    n = ModifyStatByNature(nature, n, stat);
+    if (B_FRIENDSHIP_BOOST == TRUE)
+        n = n + ((n * 10 * friendship) / (MAX_FRIENDSHIP * 100));
+    return n;
+}
+
+// Stat (hors PV) que le Pokémon aurait avec cette stat de base. IV, EV, nature, niveau et amitié sont les siens.
+u32 CalculateMonStatFromBase(struct Pokemon *mon, enum Stat stat, u32 baseStat)
+{
+    s32 iv = GetMonData(mon, MON_DATA_HP_IV + stat);
+    s32 ev = GetMonData(mon, MON_DATA_IS_SHADOW) ? 0 : GetMonData(mon, MON_DATA_HP_EV + stat);
+
+    if (GetMonData(mon, MON_DATA_HYPER_TRAINED_HP + stat))
+        iv = MAX_PER_STAT_IVS;
+
+    return ComputeMonStat(stat, baseStat, iv, ev, GetLevelFromMonExp(mon),
+                          GetMonData(mon, MON_DATA_HIDDEN_NATURE), GetMonData(mon, MON_DATA_FRIENDSHIP));
+}
+
 void CalculateMonStats(struct Pokemon *mon)
 {
     s32 oldMaxHP = GetMonData(mon, MON_DATA_MAX_HP);
@@ -1406,10 +1429,7 @@ void CalculateMonStats(struct Pokemon *mon)
             continue;
 
         u8 baseStat = GetSpeciesBaseStat(species, i);
-        s32 n = (((2 * baseStat + iv[i] + ev[i] / 4) * level) / 100) + 5;
-        n = ModifyStatByNature(nature, n, i);
-        if (B_FRIENDSHIP_BOOST == TRUE)
-            n = n + ((n * 10 * friendship) / (MAX_FRIENDSHIP * 100));
+        s32 n = ComputeMonStat(i, baseStat, iv[i], ev[i], level, nature, friendship);
         SetMonData(mon, MON_DATA_MAX_HP + i, &n);
     }
 

@@ -3673,4 +3673,26 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 9,
         .breakable = TRUE,
     },
+
+    // Admiration : Régé-Force, et Lovdisc prend les stats de base de Mamanbo si elles sont plus hautes
+    [ABILITY_ADMIRATION] =
+    {
+        .name = _("Admiration"),
+        .description = COMPOUND_STRING(
+            "Lovdisc prend les stats de Mamanbo si\n"
+            "plus hautes. Soigne s'il est retiré."
+        ),
+        .aiRating = 8,
+    },
+
+    // Cœur Tendre : soigne 25 % des PV max du remplaçant direct
+    [ABILITY_COEUR_TENDRE] =
+    {
+        .name = _("Cœur Tendre"),
+        .description = COMPOUND_STRING(
+            "Soigne un peu le Pokémon qui prend\n"
+            "la place du porteur."
+        ),
+        .aiRating = 6,
+    },
 };

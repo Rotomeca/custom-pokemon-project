@@ -9368,6 +9368,7 @@ static void Cmd_switchoutabilities(void)
         MarkBattlerForControllerExec(battler);
         break;
     case ABILITY_REGENERATOR:
+    case ABILITY_ADMIRATION: // Admiration : même soin que Régé-Force (les stats ne dépendent pas de cette commande)
     {
         u32 regenerate = GetNonDynamaxMaxHP(battler) / 3;
         regenerate += gBattleMons[battler].hp;
@@ -9383,6 +9384,9 @@ static void Cmd_switchoutabilities(void)
     default:
         break;
     }
+
+    // Cœur Tendre : le remplaçant direct sera soigné à l'entrée (cette commande n'est jamais appelée sur un K.O.)
+    gBattleStruct->coeurTendrePending[battler] = (GetBattlerAbility(battler) == ABILITY_COEUR_TENDRE);
 
     // Éclipse : le remplaçant direct d'un porteur d'Astre peut gagner +1 (jamais après un K.O.)
     gBattleStruct->eclipseOutgoingAbility[battler] = GetBattlerAbilityIgnoreMoldBreaker(battler);

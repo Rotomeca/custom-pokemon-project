@@ -213,6 +213,7 @@ bool32 TryPrimalReversion(enum BattlerId battler);
 bool32 IsNeutralizingGasOnField(void);
 bool32 IsMoldBreakerTypeAbility(enum BattlerId battler, enum Ability ability);
 enum Ability GetBattlerAbilityIgnoreMoldBreaker(enum BattlerId battler);
+u32 GetBattlerStatValue(enum BattlerId battler, enum Stat stat, enum Ability ability);
 enum Ability GetBattlerAbilityNoAbilityShield(enum BattlerId battler);
 enum Ability GetBattlerAbilityInternal(enum BattlerId battler, bool32 ignoreMoldBreaker, bool32 noAbilityShield);
 enum Ability GetBattlerAbility(enum BattlerId battler);
@@ -259,6 +260,12 @@ static inline bool32 IsLevitateAbility(enum Ability ability)
         || ability == ABILITY_ESPRIT_DU_DESERT
         || ability == ABILITY_ASTRE_SOLAIRE
         || ability == ABILITY_ASTRE_LUNAIRE;
+}
+
+// Régé-Force et Admiration : soignent 1/3 des PV max du porteur quand il quitte le terrain
+static inline bool32 IsRegeneratorAbility(enum Ability ability)
+{
+    return ability == ABILITY_REGENERATOR || ability == ABILITY_ADMIRATION;
 }
 
 // Astre Solaire et Astre Lunaire : talents liés par le bonus Éclipse

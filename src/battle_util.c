@@ -2909,6 +2909,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
         }
         break;
     case FIELD_EFFECT_OVERWORLD_WEATHER:
+    {
         u32 meteo = GetCurrentWeather();
 
         // Premier combat avec Heatran : il neige
@@ -2989,6 +2990,7 @@ bool32 TryFieldEffects(enum FieldEffectCases caseId)
             BattleScriptPushCursorAndCallback(BattleScript_OverworldWeatherStarts);
         }
         break;
+    }
     }
 
     return effect;
@@ -7121,6 +7123,33 @@ static inline uq4_12_t ApplyDefensiveBadgeBoost(uq4_12_t modifier, enum BattlerI
     return modifier;
 }
 
+// Stat de combat d'un Pokémon (hors PV, sans les crans). Admiration : un Lovdisc qui a ce talent actif utilise
+// la stat de base de Mamanbo quand elle est plus haute que la sienne. IV, EV, nature et niveau restent les siens.
+// `ability` est le talent effectif du Pokémon (Gaz Inhibiteur, Suc Digestif et Échange sont déjà pris en compte).
+u32 GetBattlerStatValue(enum BattlerId battler, enum Stat stat, enum Ability ability)
+{
+    u32 value;
+
+    switch (stat)
+    {
+    case STAT_ATK:   value = gBattleMons[battler].attack;    break;
+    case STAT_DEF:   value = gBattleMons[battler].defense;   break;
+    case STAT_SPEED: value = gBattleMons[battler].speed;     break;
+    case STAT_SPATK: value = gBattleMons[battler].spAttack;  break;
+    case STAT_SPDEF: value = gBattleMons[battler].spDefense; break;
+    default:         return gBattleMons[battler].maxHP; // Les PV ne changent jamais
+    }
+
+    if (ability == ABILITY_ADMIRATION
+     && gBattleMons[battler].species == SPECIES_LUVDISC
+     && !gBattleMons[battler].volatiles.transformed
+     && GetSpeciesBaseStat(SPECIES_ALOMOMOLA, stat) > GetSpeciesBaseStat(SPECIES_LUVDISC, stat))
+    {
+        value = CalculateMonStatFromBase(GetBattlerMon(battler), stat, GetSpeciesBaseStat(SPECIES_ALOMOMOLA, stat));
+    }
+    return value;
+}
+
 static inline u32 CalcAttackStat(struct DamageContext *ctx)
 {
     u8 atkStage;
@@ -7139,12 +7168,12 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     {
         if (IsBattleMovePhysical(move))
         {
-            atkStat = gBattleMons[battlerDef].attack;
+            atkStat = GetBattlerStatValue(battlerDef, STAT_ATK, ctx->abilities[battlerDef]);
             atkStage = gBattleMons[battlerDef].statStages[STAT_ATK];
         }
         else
         {
-            atkStat = gBattleMons[battlerDef].spAttack;
+            atkStat = GetBattlerStatValue(battlerDef, STAT_SPATK, ctx->abilities[battlerDef]);
             atkStage = gBattleMons[battlerDef].statStages[STAT_SPATK];
         }
     }
@@ -7152,7 +7181,7 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     {
         if (IsBattleMovePhysical(move))
         {
-            atkStat = gBattleMons[battlerAtk].defense;
+            atkStat = GetBattlerStatValue(battlerAtk, STAT_DEF, ctx->abilities[battlerAtk]);
             // Edge case: Body Press used during Wonder Room. For some reason, it still uses Defense over Sp.Def, but uses Sp.Def stat changes
             if (ctx->fieldStatuses & STATUS_FIELD_WONDER_ROOM)
                 atkStage = gBattleMons[battlerAtk].statStages[STAT_SPDEF];
@@ -7161,7 +7190,7 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         }
         else
         {
-            atkStat = gBattleMons[battlerAtk].spDefense;
+            atkStat = GetBattlerStatValue(battlerAtk, STAT_SPDEF, ctx->abilities[battlerAtk]);
             atkStage = gBattleMons[battlerAtk].statStages[STAT_SPDEF];
         }
     }
@@ -7170,29 +7199,29 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         // Yeux Dorés : la plus faible des deux stats offensives, crans compris
         u8 spStage = gBattleMons[battlerAtk].statStages[STAT_SPATK];
         atkStage = gBattleMons[battlerAtk].statStages[STAT_ATK];
-        u32 physique = gBattleMons[battlerAtk].attack * gStatStageRatios[atkStage][0] / gStatStageRatios[atkStage][1];
-        u32 speciale = gBattleMons[battlerAtk].spAttack * gStatStageRatios[spStage][0] / gStatStageRatios[spStage][1];
+        u32 physique = GetBattlerStatValue(battlerAtk, STAT_ATK, ctx->abilities[battlerAtk]) * gStatStageRatios[atkStage][0] / gStatStageRatios[atkStage][1];
+        u32 speciale = GetBattlerStatValue(battlerAtk, STAT_SPATK, ctx->abilities[battlerAtk]) * gStatStageRatios[spStage][0] / gStatStageRatios[spStage][1];
 
         if (speciale < physique)
         {
-            atkStat = gBattleMons[battlerAtk].spAttack;
+            atkStat = GetBattlerStatValue(battlerAtk, STAT_SPATK, ctx->abilities[battlerAtk]);
             atkStage = spStage;
         }
         else
         {
-            atkStat = gBattleMons[battlerAtk].attack;
+            atkStat = GetBattlerStatValue(battlerAtk, STAT_ATK, ctx->abilities[battlerAtk]);
         }
     }
     else
     {
         if (IsBattleMovePhysical(move))
         {
-            atkStat = gBattleMons[battlerAtk].attack;
+            atkStat = GetBattlerStatValue(battlerAtk, STAT_ATK, ctx->abilities[battlerAtk]);
             atkStage = gBattleMons[battlerAtk].statStages[STAT_ATK];
         }
         else
         {
-            atkStat = gBattleMons[battlerAtk].spAttack;
+            atkStat = GetBattlerStatValue(battlerAtk, STAT_SPATK, ctx->abilities[battlerAtk]);
             atkStage = gBattleMons[battlerAtk].statStages[STAT_SPATK];
         }
     }
@@ -7470,8 +7499,8 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     enum BattlerId battlerDef = ctx->battlerDef;
     enum Move move = ctx->move;
     enum BattleMoveEffects moveEffect = GetMoveEffect(move);
-    def = gBattleMons[battlerDef].defense;
-    spDef = gBattleMons[battlerDef].spDefense;
+    def = GetBattlerStatValue(battlerDef, STAT_DEF, ctx->abilities[battlerDef]);
+    spDef = GetBattlerStatValue(battlerDef, STAT_SPDEF, ctx->abilities[battlerDef]);
 
     if (moveEffect == EFFECT_PSYSHOCK || IsBattleMovePhysical(move)) // uses defense stat instead of sp.def
     {

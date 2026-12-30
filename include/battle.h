@@ -710,6 +710,7 @@ struct BattleStruct
     u16 additionalEffectsCounter:4; // A counter for the additionalEffects applied by the current move in Cmd_setadditionaleffects
     u8 pursuitStoredSwitch; // Stored id for the Pursuit target's switch
     s32 battlerExpReward;
+    bool8 coeurTendrePending[MAX_BATTLERS_COUNT]; // Cœur Tendre : le porteur vivant vient de sortir, son remplaçant direct sera soigné
     enum Ability eclipseOutgoingAbility[MAX_BATTLERS_COUNT]; // Éclipse : talent Astre du Pokémon qui vient de sortir (pas après un K.O.)
     enum Species prevTurnSpecies[MAX_BATTLERS_COUNT]; // Stores species the AI has in play at start of turn
     s16 passiveHpUpdate[MAX_BATTLERS_COUNT]; // non-move damage and healing
