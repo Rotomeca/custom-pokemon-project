@@ -92,7 +92,7 @@
       "x": 2,
       "y": 6,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -170,87 +170,6 @@
     },
     {
       "type": "trigger",
-      "x": 3,
-      "y": 6,
-      "elevation": 3,
-      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
-      "var_value": "0",
-      "script": "Professeur_EventScript_Pshit"
-    },
-    {
-      "type": "trigger",
-      "x": 8,
-      "y": 6,
-      "elevation": 3,
-      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
-      "var_value": "0",
-      "script": "Professeur_EventScript_Pshit"
-    },
-    {
-      "type": "trigger",
-      "x": 9,
-      "y": 6,
-      "elevation": 3,
-      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
-      "var_value": "0",
-      "script": "Professeur_EventScript_Pshit"
-    },
-    {
-      "type": "trigger",
-      "x": 10,
-      "y": 6,
-      "elevation": 3,
-      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
-      "var_value": "0",
-      "script": "Professeur_EventScript_Pshit"
-    },
-    {
-      "type": "trigger",
-      "x": 11,
-      "y": 6,
-      "elevation": 3,
-      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
-      "var_value": "0",
-      "script": "Professeur_EventScript_Pshit"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 6,
-      "elevation": 3,
-      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
-      "var_value": "0",
-      "script": "Professeur_EventScript_Pshit"
-    },
-    {
-      "type": "trigger",
-      "x": 17,
-      "y": 6,
-      "elevation": 3,
-      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
-      "var_value": "0",
-      "script": "Professeur_EventScript_Pshit"
-    },
-    {
-      "type": "trigger",
-      "x": 0,
-      "y": 10,
-      "elevation": 3,
-      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
-      "var_value": "0",
-      "script": "Professeur_EventScript_Pshit"
-    },
-    {
-      "type": "trigger",
-      "x": 0,
-      "y": 11,
-      "elevation": 3,
-      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
-      "var_value": "0",
-      "script": "Professeur_EventScript_Pshit"
-    },
-    {
-      "type": "trigger",
       "x": 8,
       "y": 0,
       "elevation": 3,
@@ -428,6 +347,87 @@
       "var": "VAR_PROFESSEUR_OBSCURS_STATE",
       "var_value": "2",
       "script": "Professeur_EventScript_BloqueSudRetour"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
+      "var_value": "0",
+      "script": "Professeur_EventScript_Pshit"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
+      "var_value": "0",
+      "script": "Professeur_EventScript_Pshit"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
+      "var_value": "0",
+      "script": "Professeur_EventScript_Pshit"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
+      "var_value": "0",
+      "script": "Professeur_EventScript_Pshit"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
+      "var_value": "0",
+      "script": "Professeur_EventScript_Pshit"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
+      "var_value": "0",
+      "script": "Professeur_EventScript_Pshit"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
+      "var_value": "0",
+      "script": "Professeur_EventScript_Pshit"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 14,
+      "elevation": 3,
+      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
+      "var_value": "0",
+      "script": "Professeur_EventScript_Pshit"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 15,
+      "elevation": 3,
+      "var": "VAR_PROFESSEUR_OBSCURS_STATE",
+      "var_value": "0",
+      "script": "Professeur_EventScript_Pshit"
     }
   ],
   "bg_events": [

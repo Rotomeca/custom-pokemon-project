@@ -273,6 +273,15 @@
       "var": "VAR_PROFESSEUR_OBSCURS_STATE",
       "var_value": "3",
       "script": "Professeur_EventScript_BloqueLittleroot"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "1",
+      "script": "Professeur_EventScript_Escalier"
     }
   ],
   "bg_events": [

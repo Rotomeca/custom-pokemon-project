@@ -9,7 +9,7 @@
 @
 @ La scène démarre quand le joueur a le Pokédex (FLAG_ADVENTURE_STARTED).
 @ À rattacher dans Porymap :
-@   Rosyères        : l'objet du Professeur (case 2, 6), les déclencheurs de la ligne 6 et les blocages de sortie
+@   Rosyères        : l'objet du Professeur (case 2, 6, il regarde vers le bas), les déclencheurs sur sa colonne (2, 7 à 15) et les blocages de sortie
 @   Bourg-en-Vol    : l'objet du Professeur (case 2, 14) et les blocages de sortie
 
 @ ---------- Rosyères ----------
@@ -22,7 +22,7 @@ Professeur_EventScript_OldaleTransition::
 Professeur_EventScript_Rien::
 	return
 
-@ Le joueur arrive sur la ligne du Professeur (ligne 6) : il l'appelle
+@ Le joueur entre dans le champ de vision du Professeur (sa colonne, vers le bas) : il l'appelle
 Professeur_EventScript_Pshit::
 	lockall
 	playse SE_PIN
@@ -125,7 +125,17 @@ Professeur_EventScript_LittlerootAttend::
 
 Professeur_EventScript_LittlerootEscalier::
 	setmetatile 2, 16, METATILE_General_CaveEntrance_Bottom, FALSE
+	setvar VAR_TEMP_1, 1
 	return
+
+@ Le joueur marche sur l'escalier ouvert (VAR_TEMP_1 = 1) : il descend au labo secret
+Professeur_EventScript_Escalier::
+	lockall
+	playse SE_EXIT
+	warp MAP_LITTLEROOT_INDOOR_SECRET_LAB, 0
+	waitstate
+	releaseall
+	end
 
 @ On lui parle devant le labo : il ouvre l'interrupteur caché et descend
 Professeur_EventScript_LittlerootParle::
@@ -149,6 +159,7 @@ Professeur_EventScript_LittlerootParle::
 	special ShakeCamera
 	waitstate
 	setmetatile 2, 16, METATILE_General_CaveEntrance_Bottom, FALSE
+	setvar VAR_TEMP_1, 1
 	special DrawWholeMapView
 	playse SE_BANG
 	delay 30
