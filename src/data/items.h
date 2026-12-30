@@ -702,9 +702,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = 5000,
         .description = COMPOUND_STRING(
             "Une Ball conçue pour les\n"
-            "Pokémon Obscur. Peu efficace\n"
-            "sur les autres Pokémon\n"
-            "sauvages."
+            "Pokémon Obscur. Peu\n"
+            "efficace sur les autres\n"
+            "Pokémon sauvages."
         ),
         .pocket = POCKET_POKE_BALLS,
         .type = ITEM_USE_BAG_MENU,
@@ -1857,10 +1857,10 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_BAROMETRE,
         .description = COMPOUND_STRING(
             "Objet unique de Morphéo.\n"
-            "Transformé, son Atq. Spé. et\n"
-            "sa Vitesse montent. Sa météo\n"
-            "dure 8 tours. Impossible à\n"
-            "retirer."
+            "Transformé, Atq. Spé. et\n"
+            "Vitesse montent. Sa météo\n"
+            "dure 8 tours. Impossible\n"
+            "à retirer."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
@@ -1877,7 +1877,7 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_TOUPIE,
         .description = COMPOUND_STRING(
             "Objet de Spinda. À chaque\n"
-            "entrée, toutes ses stats de\n"
+            "entrée, ses stats de\n"
             "combat montent, sauf une,\n"
             "tirée au hasard."
         ),
@@ -4898,8 +4898,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Dragon. Encore plus\n"
-            "fort pour Hyporoi."
+            "de type Dragon. Plus fort\n"
+            "pour Hyporoi."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
@@ -4921,8 +4921,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Normal. Encore plus\n"
-            "fort pour Porygon2."
+            "de type Normal. Plus fort\n"
+            "pour Porygon2."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
@@ -4944,8 +4944,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Roche. Encore plus\n"
-            "fort pour Rhinastoc."
+            "de type Roche. Plus fort\n"
+            "pour Rhinastoc."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
@@ -4967,8 +4967,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Électrik. Encore plus\n"
-            "fort pour Élekable."
+            "de type Électrik. Plus fort\n"
+            "pour Élekable."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
@@ -4990,8 +4990,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Feu. Encore plus\n"
-            "fort pour Maganon."
+            "de type Feu. Plus fort\n"
+            "pour Maganon."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
@@ -5013,8 +5013,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Normal. Encore plus\n"
-            "fort pour Porygon-Z."
+            "de type Normal. Plus fort\n"
+            "pour Porygon-Z."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
@@ -5036,8 +5036,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Spectre. Encore plus\n"
-            "fort pour Noctunoir."
+            "de type Spectre. Plus fort\n"
+            "pour Noctunoir."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
@@ -5065,8 +5065,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Eau. Encore plus\n"
-            "fort pour Milobellus."
+            "de type Eau. Plus fort\n"
+            "pour Milobellus."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
@@ -5088,8 +5088,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Fée. Encore plus\n"
-            "fort pour Cupcanaille."
+            "de type Fée. Plus fort\n"
+            "pour Cupcanaille."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
@@ -5111,8 +5111,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Fée. Encore plus\n"
-            "fort pour Cocotine."
+            "de type Fée. Plus fort\n"
+            "pour Cocotine."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
@@ -10398,8 +10398,8 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Objet à tenir. Monte la\n"
             "puissance des capacités\n"
-            "de type Acier. Encore plus\n"
-            "fort pour Steelix et Cizayox."
+            "de type Acier. Plus fort\n"
+            "pour Steelix et Cizayox."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
