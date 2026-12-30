@@ -140,6 +140,14 @@ Méga-gemmes données par Voltère :
 | Gardiens du Sceau | +1 Défense et Déf. Spé. à l'entrée si un Regi est dans l'équipe. Seul talent des formes Gardien de Relicanth et Wailord, dont les petits sont des Relicanth et Wailmer de forme de base. Nom affiché « Gardiens Sceau » (limite de 16 caractères) |
 | Jambes Cassées | À l'entrée, en simple : Vitesse -2. En double (allié en vie) : Vitesse -1 et +1 Défense pour l'allié. Talent normal de Meloetta Gloire Passée |
 | Voix Cassée | Les attaques sonores deviennent de type Combat, sans bonus de puissance. Talent caché de Meloetta Gloire Passée |
+| Prototype | Aucun type tant que ses types sont ceux de l'espèce : ni STAB, ni faiblesse, ni immunité de type. Détrempage et les changements de type le remplacent ; la Téracristallisation aussi. Talent caché de Type:0 |
+| Système Alpha+ | Comme Système Alpha (type selon la ROM), avec -25 % de dégâts reçus des Ultra-Chimères. Talent caché de Silvallié ; un Type:0 Prototype évolue en Silvallié Système Alpha+ |
+| Alphabet Ancien | Puissance Cachée à 120, toujours avec le STAB, du type le plus efficace contre la cible (types seuls ; égalité : Psy). Talent caché de Zarbi, qui garde Lévitation en normal |
+| Présage | À l'entrée, révèle l'attaque adverse la plus dangereuse (même choix que Prédiction) ; la première fois qu'elle touche, elle est subie à moitié. Perdu si Absol méga-évolue avant. Deuxième talent d'Absol (remplace Chanceux) |
+| Artiste | Seul talent de Queulorior Artiste. À chaque entrée, tire un talent : Tableau Neutre 50 %, Tableau Raté 30 %, Tableau Parfait 10 %, Défaitiste 5 %, Calque 5 %. Ni copiable, ni échangeable |
+| Tableau Neutre | Via Artiste. +1 Déf **ou** Déf. Spé. au hasard (les deux en double). « Queulorior peint un joli tableau. » |
+| Tableau Raté | Via Artiste. Atq. et Atq. Spé. -1, Vitesse +1. « Oups… Queulorior a renversé sa peinture ! » |
+| Tableau Parfait | Via Artiste. Vitesse, Défense et Déf. Spé. +1. « Un chef-d'œuvre ! » |
 
 Meloetta Gloire Passée existe en deux apparences, deux espèces liées : Danseuse (Jambes Cassées, talent normal) et Chanteuse (Voix Cassée, talent caché). Le Patch Talent change le talent et l'apparence. La Partition Oubliée (objet clé, réutilisable) alterne entre Forme Chant et Gloire Passée (l'apparence suit le slot de talent) ; sans effet sur une Meloetta Obscure.
 
@@ -167,6 +175,9 @@ Les talents Début simple et Teratype sont décrits dans [la section 8](#8-autre
 | Screameur | Spectre | Spé. | 200 | - | 1 | Capacité Z de Sanscorps. Maudit la cible sans coûter de PV |
 | Terror G-Max | Normal | - | - | - | - | Attaque G-Max de Sanscorps, super efficace contre les Spectre |
 | Sceau Ancien | Roche | Statut | - | - | 5 | Défense et Déf. Spé. +1 pour le lanceur et son allié. Une seule fois par combat et par équipe (si un Pokémon l'a utilisée, aucun autre ne peut). Apprise au niveau 1 par les formes Gardien de Relicanth et Wailord |
+| Anti-Chimère | Normal | Phys. | 80 | 100 | 10 | Contre une Ultra-Chimère : puissance doublée (160), ignore résistances et immunités de type. Apprise par Silvallié à l'évolution |
+
+**Queulorior Artiste** : forme à part (n° 1607, mêmes stats et attaques que Queulorior), seul porteur d'Artiste. Ses petits sont des Queulorior normaux (comme les formes Gardien). Pas encore distribué : le don du musée (Ruban Artiste, quatre Gribouille) reste à faire. Sprites : ceux de Queulorior pour l'instant.
 
 **Movepool des formes Gardien** : base inchangée, plus Sceau Ancien (niv. 1). Relicanth : Garde Large et Vif Roc (1), Par Ici (50), Soin (55), Bouclier Royal (60). Wailord : Fontaine de Vie et Aria de l'Écume (1), Vibra Soin (50), Requiem (55), Onde Originelle (60).
 

@@ -728,6 +728,7 @@ extern const u8 BattleScript_MoveEffectSaltCure[];
 extern const u8 BattleScript_MoveEffectCurse[];
 extern const u8 BattleScript_EffectEspritDragon[];
 extern const u8 BattleScript_EffectSceauAncien[];
+extern const u8 BattleScript_ArtisteActivates[];
 
 extern const u8 BattleScript_ChillyReceptionMessage[];
 extern const u8 BattleScript_EffectWeatherAndSwitch[];

@@ -3810,4 +3810,121 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         ),
         .aiRating = 2,
     },
+
+    // Prototype : le porteur n'a aucun type (ni STAB, ni faiblesses, ni immunités de type)
+    [ABILITY_PROTOTYPE] =
+    {
+        .name = _("Prototype"),
+        .description = COMPOUND_STRING(
+            "Le Pokémon n'a aucun type, donc ni\n"
+            "STAB, ni faiblesse, ni immunité."
+        ),
+        .aiRating = 3,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+
+    // Système Alpha+ : comme Système Alpha, avec -25 % de dégâts reçus des Ultra-Chimères
+    [ABILITY_SYSTEME_ALPHA_PLUS] =
+    {
+        .name = _("Système Alpha+"),
+        .description = COMPOUND_STRING(
+            "Type selon la ROM équipée. Subit 25 %\n"
+            "de dégâts en moins des Ultra-Chimères."
+        ),
+        .aiRating = 8,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+
+    // Alphabet Ancien : Puissance Cachée à 120, toujours STAB, du type le plus efficace sur la cible
+    [ABILITY_ALPHABET_ANCIEN] =
+    {
+        .name = _("Alphabet Ancien"),
+        .description = COMPOUND_STRING(
+            "Puissance Cachée a 120 de puissance,\n"
+            "STAB, et le meilleur type contre la cible."
+        ),
+        .aiRating = 6,
+    },
+
+    // Présage : à l'entrée, révèle l'attaque adverse la plus dangereuse et la subit à moitié la première fois
+    [ABILITY_PRESAGE] =
+    {
+        .name = _("Présage"),
+        .description = COMPOUND_STRING(
+            "Révèle l'attaque adverse la plus forte\n"
+            "et la subit à moitié la 1re fois."
+        ),
+        .aiRating = 6,
+    },
+
+    // Artiste : à chaque entrée, prend au hasard l'un des talents Tableau, Défaitiste ou Calque
+    [ABILITY_ARTISTE] =
+    {
+        .name = _("Artiste"),
+        .description = COMPOUND_STRING(
+            "À chaque entrée, prend un talent au\n"
+            "hasard : Tableau, Défaitiste ou Calque."
+        ),
+        .aiRating = 4,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+
+    // Tableau Neutre (via Artiste) : +1 Déf ou Déf. Spé (les deux en double)
+    [ABILITY_TABLEAU_NEUTRE] =
+    {
+        .name = _("Tableau Neutre"),
+        .description = COMPOUND_STRING(
+            "Monte la Déf. ou la Déf. Spé. (les deux\n"
+            "en combat double). Vient d'Artiste."
+        ),
+        .aiRating = 3,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+
+    // Tableau Raté (via Artiste) : -1 Atq et Atq. Spé, +1 Vitesse
+    [ABILITY_TABLEAU_RATE] =
+    {
+        .name = _("Tableau Raté"),
+        .description = COMPOUND_STRING(
+            "Baisse Atq. et Atq. Spé., monte la\n"
+            "Vitesse. Vient d'Artiste."
+        ),
+        .aiRating = 0,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
+
+    // Tableau Parfait (via Artiste) : +1 Vitesse, Défense et Déf. Spé.
+    [ABILITY_TABLEAU_PARFAIT] =
+    {
+        .name = _("Tableau Parfait"),
+        .description = COMPOUND_STRING(
+            "Monte Vitesse, Défense et Déf. Spé.\n"
+            "Vient d'Artiste."
+        ),
+        .aiRating = 5,
+        .cantBeCopied = TRUE,
+        .cantBeSwapped = TRUE,
+        .cantBeTraced = TRUE,
+        .cantBeSuppressed = TRUE,
+        .cantBeOverwritten = TRUE,
+    },
 };

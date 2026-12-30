@@ -202,6 +202,17 @@ TEST("(Daycare) A Guardian-form Relicanth or Wailord gives base-form offspring")
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), expected);
 }
 
+TEST("(Daycare) An Artiste Smeargle gives normal Smeargle offspring")
+{
+    ZeroPlayerPartyMons();
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_DITTO, 100; givemon SPECIES_SMEARGLE_ARTISTE, 100;
+    );
+    STORE_IN_DAYCARE_AND_GET_EGG();
+
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_SMEARGLE);
+}
+
 TEST("(Daycare) A Rotomeca Ball parent gives an Honor Ball to its offspring")
 {
     ASSUME(P_BALL_INHERITING >= GEN_6);

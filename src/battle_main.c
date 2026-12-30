@@ -6011,6 +6011,9 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
     case EFFECT_HIDDEN_POWER:
         {
             u32 typeBits = 0;
+            // Alphabet Ancien : meilleur type contre la cible
+            if (state == MON_IN_BATTLE && ability == ABILITY_ALPHABET_ANCIEN)
+                return GetAlphabetAncienType(battler);
             if (state == MON_IN_BATTLE)
             {
                 typeBits = ((gBattleMons[battler].hpIV & 1) << 0)

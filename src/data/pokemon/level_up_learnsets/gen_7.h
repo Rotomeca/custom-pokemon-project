@@ -18289,6 +18289,7 @@ static const struct LevelUpMove sTypeNullLevelUpLearnset[] = {
 
 static const struct LevelUpMove sSilvallyLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 0, MOVE_MULTI_ATTACK),
+    LEVEL_UP_MOVE( 0, MOVE_ANTI_CHIMERE),
     LEVEL_UP_MOVE( 1, MOVE_MULTI_ATTACK),
     LEVEL_UP_MOVE( 1, MOVE_HEAL_BLOCK),
     LEVEL_UP_MOVE( 1, MOVE_IMPRISON),

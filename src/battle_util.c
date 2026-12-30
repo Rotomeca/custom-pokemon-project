@@ -2170,7 +2170,7 @@ bool32 TryChangeBattleTerrain(enum BattlerId battler, u32 statusFlag)
     return FALSE;
 }
 
-static void ForewarnChooseMove(enum BattlerId battler)
+static enum Move ForewarnChooseMove(enum BattlerId battler)
 {
     struct Forewarn {
         enum BattlerId battler;
@@ -2217,7 +2217,7 @@ static void ForewarnChooseMove(enum BattlerId battler)
     if (count == 0)
     {
         Free(data);
-        return;
+        return MOVE_NONE;
     }
 
     u32 tieCount = 1;
@@ -2257,7 +2257,9 @@ static void ForewarnChooseMove(enum BattlerId battler)
     PREPARE_MOVE_BUFFER(gBattleTextBuff1, data[bestId].moveId)
     RecordKnownMove(data[bestId].battler, data[bestId].moveId);
 
+    enum Move chosenMove = data[bestId].moveId;
     Free(data);
+    return chosenMove;
 }
 
 bool32 ChangeTypeBasedOnTerrain(enum BattlerId battler)
@@ -3392,6 +3394,96 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 ForewarnChooseMove(battler);
                 gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_FOREWARN;
                 BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                effect++;
+            }
+            break;
+        case ABILITY_PRESAGE:
+            // Comme Prémonition, mais la première fois que l'attaque révélée touche, elle est subie à moitié
+            if (shouldAbilityTrigger && !IsOpposingSideEmpty(battler))
+            {
+                enum Move foreseenMove = ForewarnChooseMove(battler);
+
+                if (foreseenMove != MOVE_NONE)
+                {
+                    gBattleStruct->presageMove[battler] = foreseenMove;
+                    gBattleStruct->presagePending[battler] = TRUE;
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_PRESAGE;
+                    BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                    effect++;
+                }
+            }
+            break;
+        case ABILITY_ARTISTE:
+            // Tire un talent au hasard, l'affiche avec son message, puis le fait agir (comme Calque)
+            if (shouldAbilityTrigger)
+            {
+                u32 roll = RandomUniform(RNG_ARTISTE, 0, 99);
+
+                if (roll < 50)
+                {
+                    gBattleStruct->tracedAbility[battler] = ABILITY_TABLEAU_NEUTRE;
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_ARTISTE_NEUTRE;
+                }
+                else if (roll < 80)
+                {
+                    gBattleStruct->tracedAbility[battler] = ABILITY_TABLEAU_RATE;
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_ARTISTE_RATE;
+                }
+                else if (roll < 90)
+                {
+                    gBattleStruct->tracedAbility[battler] = ABILITY_TABLEAU_PARFAIT;
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_ARTISTE_PARFAIT;
+                }
+                else if (roll < 95)
+                {
+                    gBattleStruct->tracedAbility[battler] = ABILITY_DEFEATIST;
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_ARTISTE_DEFAITISTE;
+                }
+                else
+                {
+                    gBattleStruct->tracedAbility[battler] = ABILITY_TRACE;
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_ARTISTE_CALQUE;
+                }
+                BattleScriptCall(BattleScript_ArtisteActivates);
+                effect++;
+            }
+            break;
+        case ABILITY_TABLEAU_NEUTRE:
+            if (shouldAbilityTrigger)
+            {
+                gEffectBattler = gBattlerAbility = battler;
+                if (IsDoubleBattle())
+                {
+                    SetStatChange(battler, STAT_DEF, 1);
+                    SetStatChange(battler, STAT_SPDEF, 1);
+                }
+                else
+                {
+                    SetStatChange(battler, RandomPercentage(RNG_TABLEAU_NEUTRE, 50) ? STAT_DEF : STAT_SPDEF, 1);
+                }
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect++;
+            }
+            break;
+        case ABILITY_TABLEAU_RATE:
+            if (shouldAbilityTrigger)
+            {
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_ATK, -1);
+                SetStatChange(battler, STAT_SPATK, -1);
+                SetStatChange(battler, STAT_SPEED, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect++;
+            }
+            break;
+        case ABILITY_TABLEAU_PARFAIT:
+            if (shouldAbilityTrigger)
+            {
+                gEffectBattler = gBattlerAbility = battler;
+                SetStatChange(battler, STAT_SPEED, 1);
+                SetStatChange(battler, STAT_DEF, 1);
+                SetStatChange(battler, STAT_SPDEF, 1);
+                BattleScriptCall(BattleScript_AbilityStatChange);
                 effect++;
             }
             break;
@@ -6580,6 +6672,9 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
     enum BattlerId battlerDef = ctx->battlerDef;
     enum Move move = ctx->move;
 
+    // Anti-Chimère : puissance doublée contre une Ultra-Chimère
+    if (move == MOVE_ANTI_CHIMERE)
+        return IsUltraBeastBattler(battlerDef) ? 160 : 80;
     if (move == MOVE_HAUTE_PRESSION)
         return gBattleMons[battlerAtk].level < 50 ? 50 : 80;
     if (move == MOVE_COLOPLANTE)
@@ -6810,6 +6905,9 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
 
             basePower = (40 * powerBits) / 63 + 30;
         }
+        // Alphabet Ancien : Puissance Cachée à 120
+        if (ctx->abilities[battlerAtk] == ABILITY_ALPHABET_ANCIEN)
+            basePower = 120;
         break;
     }
     case EFFECT_GRAV_APPLE:
@@ -7802,8 +7900,10 @@ static inline uq4_12_t GetSameTypeAttackBonusModifier(struct DamageContext *ctx)
     else if (ctx->move == MOVE_STRUGGLE || ctx->move == MOVE_NONE)
         return UQ_4_12(1.0);
     // Ball'Météo sous la Pleine Lune : STAB si le lanceur est Spectre ou Ténèbres, compté une seule fois
+    // Alphabet Ancien : Puissance Cachée a toujours le STAB
     else if (!IS_BATTLER_OF_TYPE(ctx->battlerAtk, ctx->moveType)
-          && !(IsFullMoonWeatherBall(ctx) && IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_DARK)))
+          && !(IsFullMoonWeatherBall(ctx) && IS_BATTLER_OF_TYPE(ctx->battlerAtk, TYPE_DARK))
+          && !(ctx->abilities[ctx->battlerAtk] == ABILITY_ALPHABET_ANCIEN && GetMoveEffect(ctx->move) == EFFECT_HIDDEN_POWER))
         return UQ_4_12(1.0);
     return (ctx->abilities[ctx->battlerAtk] == ABILITY_ADAPTABILITY) ? UQ_4_12(2.0) : UQ_4_12(1.5);
 }
@@ -8029,6 +8129,24 @@ static inline uq4_12_t GetDefenderAbilitiesModifier(struct DamageContext *ctx)
 
     switch (ctx->abilities[ctx->battlerDef])
     {
+    case ABILITY_SYSTEME_ALPHA_PLUS:
+        if (IsUltraBeastBattler(ctx->battlerAtk))
+        {
+            modifier = UQ_4_12(0.75);
+            recordAbility = TRUE;
+        }
+        break;
+    case ABILITY_PRESAGE:
+        // Première attaque annoncée : subie à moitié (consommée seulement par un vrai coup, pas par l'IA)
+        if (ctx->move == gBattleStruct->presageMove[ctx->battlerDef]
+         && gBattleStruct->presagePending[ctx->battlerDef])
+        {
+            modifier = UQ_4_12(0.5);
+            recordAbility = TRUE;
+            if (ctx->updateFlags)
+                gBattleStruct->presagePending[ctx->battlerDef] = FALSE;
+        }
+        break;
     case ABILITY_MULTISCALE:
     case ABILITY_SHADOW_SHIELD:
         if (IsBattlerAtMaxHp(ctx->battlerDef))
@@ -8879,6 +8997,11 @@ uq4_12_t CalcTypeEffectivenessMultiplier(struct DamageContext *ctx)
     {
         if (!IsBattleMoveStatus(ctx->move))
             modifier = IsBattlerShadow(ctx->battlerDef) ? UQ_4_12(0.5) : UQ_4_12(2.0);
+    }
+    // Anti-Chimère : contre une Ultra-Chimère, ignore résistances et immunités de type
+    else if (ctx->move == MOVE_ANTI_CHIMERE && IsUltraBeastBattler(ctx->battlerDef))
+    {
+        modifier = UQ_4_12(1.0);
     }
     else if (ctx->move != MOVE_STRUGGLE && ctx->moveType != TYPE_MYSTERY)
     {
@@ -10303,6 +10426,46 @@ bool32 CanMonParticipateInSkyBattle(struct Pokemon *mon)
     return FALSE;
 }
 
+bool32 IsUltraBeastBattler(enum BattlerId battler)
+{
+    return gSpeciesInfo[gBattleMons[battler].species].isUltraBeast;
+}
+
+// Alphabet Ancien : type de Puissance Cachée le plus efficace contre la cible (types seuls, sans talents).
+// En cas d'égalité : Psy s'il en fait partie, sinon le premier type dans l'ordre.
+enum Type GetAlphabetAncienType(enum BattlerId battlerAtk)
+{
+    enum BattlerId battlerDef = gBattlerTarget;
+    enum Type defTypes[3];
+    enum Type bestType = TYPE_PSYCHIC;
+    uq4_12_t bestMod = 0;
+
+    if (battlerDef >= gBattlersCount || GetBattlerSide(battlerDef) == GetBattlerSide(battlerAtk))
+        battlerDef = GetOppositeBattler(battlerAtk);
+    GetBattlerTypes(battlerDef, FALSE, defTypes);
+
+    for (enum Type atkType = TYPE_NORMAL; atkType <= TYPE_FAIRY; atkType++)
+    {
+        uq4_12_t mod = UQ_4_12(1.0);
+
+        if (atkType == TYPE_MYSTERY)
+            continue;
+        for (u32 i = 0; i < 3; i++)
+        {
+            if (defTypes[i] == TYPE_MYSTERY
+             || (i > 0 && (defTypes[i] == defTypes[0] || (i > 1 && defTypes[i] == defTypes[1]))))
+                continue;
+            mod = uq4_12_multiply(mod, GetTypeModifier(atkType, defTypes[i]));
+        }
+        if (mod > bestMod || (mod == bestMod && atkType == TYPE_PSYCHIC))
+        {
+            bestMod = mod;
+            bestType = atkType;
+        }
+    }
+    return bestType;
+}
+
 void GetBattlerTypes(enum BattlerId battler, bool32 ignoreTera, enum Type types[static 3])
 {
     // Terastallization.
@@ -10320,6 +10483,12 @@ void GetBattlerTypes(enum BattlerId battler, bool32 ignoreTera, enum Type types[
     types[0] = gBattleMons[battler].types[0];
     types[1] = gBattleMons[battler].types[1];
     types[2] = gBattleMons[battler].types[2];
+
+    // Prototype : sans type tant que ses types sont ceux de l'espèce (Détrempage et cie les remplacent)
+    if (gBattleMons[battler].ability == ABILITY_PROTOTYPE
+     && types[0] == GetSpeciesType(gBattleMons[battler].species, 0)
+     && types[1] == GetSpeciesType(gBattleMons[battler].species, 1))
+        types[0] = types[1] = TYPE_MYSTERY;
 
     // Roost.
     if (!isTera && gBattleMons[battler].volatiles.roostActive)

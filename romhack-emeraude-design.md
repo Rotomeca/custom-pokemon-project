@@ -1340,13 +1340,13 @@ Un seul effet chacun, sans gros changement du moteur.
 
 ### Étape 4. Talents et attaques moyens
 
-- [ ] 4.1 **Prototype** (Type:0, caché) : sans type. Tester avec la Téracristallisation et Détrempage.
-- [ ] 4.2 **Système Alpha+** (Silvallié, caché) : type selon la ROM, -25 % de dégâts des Ultra-Chimères.
-- [ ] 4.3 **Anti-Chimère** : x2 contre une Ultra-Chimère, ignore résistances et immunités. Apprise à l'évolution en Silvallié.
-- [ ] 4.4 **Alphabet Ancien** (Zarbi, caché) : Puissance Cachée à 120, STAB, meilleur type contre la cible.
-- [ ] 4.5 **Présage** (Absol, normal 2) : révèle l'attaque la plus dangereuse, la subit à moitié la première fois.
-- [ ] 4.6 **Artiste** (Queulorior du musée) et ses trois Tableaux, avec les chances de la section 4.
-- [ ] 4.7 **Jambes Cassées et Voix Cassée** (Meloetta Gloire Passée), avec l'apparence qui suit le talent.
+- [x] ~~4.1 **Prototype** (Type:0, caché) : sans type. Tester avec la Téracristallisation et Détrempage.~~
+- [x] ~~4.2 **Système Alpha+** (Silvallié, caché) : type selon la ROM, -25 % de dégâts des Ultra-Chimères.~~
+- [x] ~~4.3 **Anti-Chimère** : x2 contre une Ultra-Chimère, ignore résistances et immunités. Apprise à l'évolution en Silvallié.~~
+- [x] ~~4.4 **Alphabet Ancien** (Zarbi, caché) : Puissance Cachée à 120, STAB, meilleur type contre la cible.~~
+- [x] ~~4.5 **Présage** (Absol, normal 2) : révèle l'attaque la plus dangereuse, la subit à moitié la première fois.~~
+- [x] ~~4.6 **Artiste** (Queulorior du musée) et ses trois Tableaux, avec les chances de la section 4.~~ *(don du musée non fait)*
+- [x] ~~4.7 **Jambes Cassées et Voix Cassée** (Meloetta Gloire Passée), avec l'apparence qui suit le talent.~~
 - [ ] 4.8 **Test** : Type:0 évolue bien en Silvallié avec le bon talent, et chaque Tableau peut sortir.
 
 ### Étape 5. Pleine Lune et duo céleste
