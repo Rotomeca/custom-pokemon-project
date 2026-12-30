@@ -393,7 +393,7 @@ Artiste ne peut être ni copié, ni échangé.
 
 | Objet | Pour | Effet | Obtention |
 |---|---|---|---|
-| **Baromètre** | Morphéo | Transformé : Atq. Spé et Vitesse x1,5. La météo qu'il pose dure 8 tours. Ne peut pas être retiré | Centre Météo, après la crise de Groudon et Kyogre, avec Morphéo dans l'équipe |
+| **Baromètre** | Morphéo | Transformé : Atq. Spé et Vitesse x1,5. La météo qu'il pose dure 8 tours. Aucune capacité ne peut le retirer (Sabotage, Larcin…) | Centre Météo, après la crise de Groudon et Kyogre, avec Morphéo dans l'équipe |
 | **Lunettes de Pépé** | Lignée aux yeux dorés | Objet tenu. À sa première entrée, une fois par combat, le porteur lance Esprit Dragon tout seul : +1 Atq. Spé, +1 Vitesse, Dragon pur et Mystique | Battre le Voyageur au combat 10 (ou en revanche) avec Libégon doré encore debout |
 | **Rotomeca Ball** (nouvelle) | Tous | Capture garantie, comme une Master Ball. Marche avec le Snatcheur | Tous les Pokémon donnés par le Voyageur sont dedans. **Une vide se trouve à Là-Bas**, posée par terre au fond de La Faille, près de Necrozma. Une deuxième est donnée après le combat 11 |
 | **Shadow Ball** (nouvelle) | Pokémon Obscurs | Capture **x4** sur un Obscur, **x0,1** sur un Pokémon normal | Rare : 5 données par le professeur avec le Snatcheur, puis une par badge. Après la Ligue : **5000 Pokédollars l'unité**, vendue par un assistant du professeur, au labo |
@@ -1478,7 +1478,7 @@ Un seul effet chacun, sans gros changement du moteur.
 - [x] ~~6.3 **Coquiperl** : doit tenir Dent Océan ou Écaille Océan.~~
 - [x] ~~6.4 **Exceptions** : Meltan (Voyageur) et Mordudor (999 pièces) n'utilisent pas la pierre.~~
 - [x] ~~6.5 **Anciens objets d'évolution** : x1,2 sur un type, x1,3 pour le Pokémon associé.~~
-- [x] ~~6.6 **Baromètre** (Morphéo) : effet, objet impossible à retirer.~~ *(bloqué en combat et dans le menu de l'équipe, pas encore depuis le PC ; pas encore distribué ; icône provisoire)*
+- [x] ~~6.6 **Baromètre** (Morphéo) : effet, objet impossible à retirer.~~ *(objet normal dans les menus ; seules les capacités adverses ne peuvent pas le retirer ; pas encore distribué ; icône provisoire)*
 - [x] ~~6.7 **Toupie** (Spinda) : cinq stats x1,5 sauf une, tirée au hasard à chaque entrée. Le message d'entrée indique laquelle. Sans effet sur un autre Pokémon. Portée par certains Spinda sauvages.~~ *(5 % des Spinda sauvages ; icône provisoire)*
 - [x] ~~6.8 **Test** : Sepiatop, Kadabra et Coquiperl évoluent au bon niveau, et pas avant.~~
 - [x] ~~6.9 **Rotomeca Ball** : objet, visuel, animation, capture garantie. Tous les dons du Voyageur l'utilisent.~~ *(l'objet existait déjà ; les dons du Voyageur sont à l'étape 7)*
@@ -1493,10 +1493,10 @@ Un seul effet chacun, sans gros changement du moteur.
 - [ ] 7.2 **Combat 1** (Roxanne) : cadeau Sepiatop et une Pierre Dimensionnelle. Premier indice sur les Obscurs.
 - [ ] 7.3 **Combat 2** (Bastien) : cadeau Zarbi, Alphabet Ancien.
 - [ ] 7.4 **Combat 3** (Voltère) : cadeau Phione.
-- [ ] 7.5 **Combat 4** (Adriane) : cadeau Hexagel.
+- [ ] 7.5 **Combat 4** (Adriane) : cadeau Hexagel et méga gemme de sepiatroce.
 - [ ] 7.6 **Combat 5** (Norman) : cadeau Type:0, Armurbaston. Premier combat avec Méga-Empiflor et Tera Shift.
 - [ ] 7.7 **Combat 6** (Alizée) : cadeau Zorua de Hisui.
-- [ ] 7.8 **Combat 7** (Lévy et Tatia) : cadeau Cosmog.
+- [ ] 7.8 **Combat 7** (Lévy et Tatia) : cadeau Cosmog et des cristal z de lunala et solgaleo.
 - [ ] 7.9 **Combat 8** (Juan) : cadeau Type:0, Prototype.
 - [ ] 7.13 **Ruban Voyageur** : ruban (réutiliser un des trois jamais distribués, par exemple `marineRibbon`), texte, éclat doré à l'entrée en combat, après l'éclat chromatique s'il y en a un. Même éclat pour l'équipe du Voyageur. Donné avec chaque cadeau, gardé à l'évolution, pas transmis aux œufs.
 - [ ] 7.10 **Attaques des Pokémon donnés** : vérifier qu'ils peuvent vraiment les apprendre.
