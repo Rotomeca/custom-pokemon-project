@@ -36,6 +36,7 @@ void RaiseObscursDexState(u32 shadowId, u32 state);
 u32 GetObscursDexPlace(u32 shadowId);
 void SetObscursDexPlace(u32 shadowId, u32 place);
 u32 CountObscursDexPurified(void);
+void NoteMonInObscursDex(struct Pokemon *mon, u32 state);
 bool32 IsShadowMissed(u32 shadowId);
 void RegisterMissedShadows(void);
 

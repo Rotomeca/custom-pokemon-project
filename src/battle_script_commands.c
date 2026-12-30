@@ -14180,6 +14180,7 @@ void BS_SnagRemoveTarget(void)
     enum BattlerId battler = gBattlerTarget;
     struct Pokemon *mon = GetBattlerMon(battler);
 
+    NoteMonInObscursDex(mon, OBSCURS_DEX_SHADOW);
     SetShadowSnagged(GetMonData(mon, MON_DATA_SHADOW_ID));
     gBattleStruct->givenExpMons[GetBattlerTrainer(battler) & BIT_FLANK] |= 1u << gBattlerPartyIndexes[battler];
     ZeroMonData(mon);

@@ -780,6 +780,7 @@ u16 GiveMordudorObscur(void)
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
         SetMonMoveSlot(&mon, sMoves[i], i);
     MakeMonShadow(&mon, SHADOW_ID_MORDUDOR);
+    NoteMonInObscursDex(&mon, OBSCURS_DEX_SHADOW);
     CalculateMonStats(&mon);
 
     return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);

@@ -156,6 +156,18 @@ u32 CountObscursDexPurified(void)
     return count;
 }
 
+// Fait monter l'entrée du Dex et note le lieu de la première rencontre.
+void NoteMonInObscursDex(struct Pokemon *mon, u32 state)
+{
+    u32 id = GetMonData(mon, MON_DATA_SHADOW_ID);
+
+    if (id == 0 || id > MAX_SHADOW_ID)
+        return;
+    if (GetObscursDexPlace(id) == 0)
+        SetObscursDexPlace(id, gMapHeader.regionMapSectionId);
+    RaiseObscursDexState(id, state);
+}
+
 bool32 IsShadowMissed(u32 shadowId)
 {
     return GetObscursDexState(shadowId) == OBSCURS_DEX_MISSED;
@@ -328,6 +340,7 @@ void PurifyMon(struct Pokemon *mon)
     CalculateMonStats(mon); // Met à jour le niveau et rend les EV
     ReplaceShadowMoves(mon, shadowId);
     SetMonData(mon, MON_DATA_NATIONAL_RIBBON, &ribbon);
+    RaiseObscursDexState(shadowId, OBSCURS_DEX_PURIFIED);
 }
 
 // gSpecialVar_0x8004 : emplacement choisi avec ChoosePartyMon.

@@ -3,6 +3,7 @@
 #include "battle_hold_effects.h"
 #include "battle_stat_change.h"
 #include "battle_util.h"
+#include "shadow.h"
 #include "battle_scripts.h"
 #include "battle_switch_in.h"
 #include "battle_controllers.h"
@@ -44,6 +45,9 @@ bool32 DoSwitchInEvents(void)
         while (gBattleStruct->switchInBattlerCounter < gBattlersCount)
         {
             battler = gBattlersByRawSpeed[gBattleStruct->switchInBattlerCounter++];
+            if (gBattleStruct->battlerState[battler].switchIn && IsBattlerAlive(battler)
+             && GetBattlerTrainer(battler) != B_TRAINER_PLAYER && IsBattlerShadow(battler))
+                NoteMonInObscursDex(GetBattlerMon(battler), OBSCURS_DEX_SEEN);
             if (gBattleStruct->battlerState[battler].switchIn
              && IsBattlerAlive(battler)
              && IsBattlerShadowRevealed(battler))
