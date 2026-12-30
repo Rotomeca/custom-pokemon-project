@@ -11117,6 +11117,15 @@ void BS_ExifeuSetFlashFire(void)
     gBattlescriptCurrInstr = cmd->nextInstr;
 }
 
+// Souvenir d'une Mère : consomme le talent (une fois par combat) et prépare +1 Attaque
+void BS_SouvenirMereBoost(void)
+{
+    NATIVE_ARGS();
+    GetBattlerPartyState(gBattlerTarget)->souvenirUsed = TRUE;
+    SetStatChange(gBattlerTarget, STAT_ATK, 1);
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 void BS_ExifeuRaiseDefense(void)
 {
     NATIVE_ARGS();

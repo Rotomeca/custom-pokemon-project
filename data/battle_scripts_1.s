@@ -3944,6 +3944,12 @@ BattleScript_SturdiedMsg::
 	call BattleScript_AbilityPopUpTarget
 	printstring STRINGID_PKMNENDUREDHIT
 	waitmessage B_WAIT_TIME_LONG
+	jumpifability BS_TARGET, ABILITY_SOUVENIR_D_UNE_MERE, BattleScript_SouvenirMereBoost
+	return
+
+BattleScript_SouvenirMereBoost::
+	callnative BS_SouvenirMereBoost
+	trybattlerstatchange BS_TARGET, STAT_CHANGE_NO_FLAGS
 	return
 
 BattleScript_OneHitKOMsg::

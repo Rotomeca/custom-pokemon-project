@@ -8545,6 +8545,14 @@ s32 GetAdjustedDamage(struct DamageContext *ctx, s32 damage)
     {
         enduredHit = TRUE;
     }
+    else if (ctx->abilities[ctx->battlerDef] == ABILITY_SOUVENIR_D_UNE_MERE && !GetBattlerPartyState(ctx->battlerDef)->souvenirUsed)
+    {
+        // Souvenir d'une Mère : survit à 1 PV, quels que soient ses PV (consommé par BS_SouvenirMereBoost)
+        enduredHit = TRUE;
+        RecordAbilityBattle(ctx->battlerDef, ABILITY_SOUVENIR_D_UNE_MERE);
+        gLastUsedAbility = ABILITY_SOUVENIR_D_UNE_MERE;
+        gBattleStruct->moveResultFlags[ctx->battlerDef] |= MOVE_RESULT_STURDIED;
+    }
     else if (GetConfig(B_STURDY) >= GEN_5 && ctx->abilities[ctx->battlerDef] == ABILITY_STURDY && IsBattlerAtMaxHp(ctx->battlerDef))
     {
         enduredHit = TRUE;

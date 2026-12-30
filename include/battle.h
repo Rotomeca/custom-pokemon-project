@@ -551,7 +551,8 @@ struct PartyState
     u32 isKnockedOff:1;
     u32 shadowChecked:1;
     u32 isShadow:1;
-    u32 padding:3;
+    u32 souvenirUsed:1; // Souvenir d'une Mère : déjà déclenché ce combat
+    u32 padding:2;
     u16 usedHeldItem;
     u8 rancuneTarget; // Rancune Tenace : 0 = aucun, sinon 1 + (dresseur << 3 | slot) du dernier Pokémon qui a blessé celui-ci avec une attaque
 };

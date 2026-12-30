@@ -3741,4 +3741,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 4,
         .breakable = TRUE,
     },
+
+    // Souvenir d'une Mère : une fois par combat, survit à une attaque fatale avec 1 PV et gagne +1 Attaque
+    [ABILITY_SOUVENIR_D_UNE_MERE] =
+    {
+        .name = _("Souvenir Mère"),
+        .description = COMPOUND_STRING(
+            "Survit une fois à un coup fatal\n"
+            "avec 1 PV et gagne +1 Attaque."
+        ),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
 };
