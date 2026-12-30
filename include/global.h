@@ -275,6 +275,8 @@ struct SaveBlock3
     u8 snaggedShadows[(MAX_SHADOW_ID + 7) / 8]; // Pokémon obscurs déjà capturés
     u8 shadowSteps;                       // Pas avant la prochaine baisse de jauge
     u8 detectedShadows[(MAX_SHADOW_ID + 7) / 8]; // Pokémon obscurs déjà détectés
+    u8 obscursDexState[(MAX_SHADOW_ID + 1) / 2]; // Obscurs Dex : un état (4 bits) par Pokémon obscur
+    u8 obscursDexPlace[MAX_SHADOW_ID];           // Obscurs Dex : lieu où chaque Pokémon obscur a été rencontré
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

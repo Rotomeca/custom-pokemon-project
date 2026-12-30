@@ -109,6 +109,53 @@ void SetShadowSnagged(u32 shadowId)
     gSaveBlock3Ptr->snaggedShadows[shadowId / 8] |= 1 << (shadowId % 8);
 }
 
+u32 GetObscursDexState(u32 shadowId)
+{
+    if (shadowId == 0 || shadowId > MAX_SHADOW_ID)
+        return OBSCURS_DEX_UNKNOWN;
+    shadowId--;
+    return (gSaveBlock3Ptr->obscursDexState[shadowId / 2] >> ((shadowId % 2) * 4)) & 0xF;
+}
+
+// L'état ne peut jamais redescendre.
+void RaiseObscursDexState(u32 shadowId, u32 state)
+{
+    u32 shift;
+
+    if (shadowId == 0 || shadowId > MAX_SHADOW_ID || state <= GetObscursDexState(shadowId))
+        return;
+    shadowId--;
+    shift = (shadowId % 2) * 4;
+    gSaveBlock3Ptr->obscursDexState[shadowId / 2] &= ~(0xF << shift);
+    gSaveBlock3Ptr->obscursDexState[shadowId / 2] |= state << shift;
+}
+
+u32 GetObscursDexPlace(u32 shadowId)
+{
+    if (shadowId == 0 || shadowId > MAX_SHADOW_ID)
+        return 0;
+    return gSaveBlock3Ptr->obscursDexPlace[shadowId - 1];
+}
+
+void SetObscursDexPlace(u32 shadowId, u32 place)
+{
+    if (shadowId == 0 || shadowId > MAX_SHADOW_ID)
+        return;
+    gSaveBlock3Ptr->obscursDexPlace[shadowId - 1] = place;
+}
+
+u32 CountObscursDexPurified(void)
+{
+    u32 count = 0;
+
+    for (u32 id = 1; id <= MAX_SHADOW_ID; id++)
+    {
+        if (GetObscursDexState(id) == OBSCURS_DEX_PURIFIED)
+            count++;
+    }
+    return count;
+}
+
 // Seuls les yeux dorés de la lignée dorée de Kraknoix voient l'aura obscure.
 static bool32 PlayerHasGoldenEyes(void)
 {

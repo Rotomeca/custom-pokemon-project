@@ -21,6 +21,22 @@ bool32 TryDetectShadowMon(struct Pokemon *mon);
 bool32 CanPurifyMon(struct Pokemon *mon);
 void PurifyMon(struct Pokemon *mon);
 
+// Obscurs Dex : l'état ne fait que monter (?, Vu, Raté, Obscur, Purifié)
+enum ObscursDexState
+{
+    OBSCURS_DEX_UNKNOWN,
+    OBSCURS_DEX_SEEN,
+    OBSCURS_DEX_MISSED, // Raté : chez le professeur, à retenter
+    OBSCURS_DEX_SHADOW,
+    OBSCURS_DEX_PURIFIED,
+};
+
+u32 GetObscursDexState(u32 shadowId);
+void RaiseObscursDexState(u32 shadowId, u32 state);
+u32 GetObscursDexPlace(u32 shadowId);
+void SetObscursDexPlace(u32 shadowId, u32 place);
+u32 CountObscursDexPurified(void);
+
 // Specials (data/specials.inc)
 void CanPurifyChosenMon(void);
 void PurifyChosenMon(void);
