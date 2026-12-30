@@ -81,3 +81,20 @@ TEST("Célébi : Rayquaza et Sylveroy demandent un Kraknoix aux yeux dorés")
     CreateMon(&gParties[B_TRAINER_PLAYER][1], SPECIES_TRAPINCH_GOLD, 10, 0, OTID_STRUCT_PLAYER_ID);
     EXPECT_EQ(GetPurifyBlockReason(), PURIFY_OK);
 }
+
+TEST("Appel du Prof. If : le premier Obscur autre que Mordudor le déclenche")
+{
+    FlagClear(FLAG_CELEBI_CALL_PENDING);
+    FlagClear(FLAG_CELEBI_CALL_DONE);
+    ZeroPlayerPartyMons();
+    GiveMordudorObscur();
+    EXPECT(!FlagGet(FLAG_CELEBI_CALL_PENDING));
+
+    NoteMonInObscursDex(&gParties[B_TRAINER_PLAYER][0], OBSCURS_DEX_SHADOW);
+    EXPECT(!FlagGet(FLAG_CELEBI_CALL_PENDING));
+
+    u32 id = 5;
+    SetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SHADOW_ID, &id);
+    NoteMonInObscursDex(&gParties[B_TRAINER_PLAYER][0], OBSCURS_DEX_SHADOW);
+    EXPECT(FlagGet(FLAG_CELEBI_CALL_PENDING));
+}

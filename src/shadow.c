@@ -168,6 +168,9 @@ void NoteMonInObscursDex(struct Pokemon *mon, u32 state)
     if (GetObscursDexPlace(id) == 0)
         SetObscursDexPlace(id, gMapHeader.regionMapSectionId + 1);
     RaiseObscursDexState(id, state);
+    // Le premier Obscur autre que Mordudor déclenche l'appel du Prof. If (Célébi a trouvé comment purifier)
+    if (state == OBSCURS_DEX_SHADOW && id != SHADOW_ID_MORDUDOR && !FlagGet(FLAG_CELEBI_CALL_DONE))
+        FlagSet(FLAG_CELEBI_CALL_PENDING);
 }
 
 bool32 IsShadowMissed(u32 shadowId)

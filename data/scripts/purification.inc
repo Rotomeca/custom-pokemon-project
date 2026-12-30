@@ -120,3 +120,39 @@ Purification_Text_YeuxDores:
 	.string "Il me faut un KRAKNOIX, un VIBRANINF\n"
 	.string "ou un LIBÉGON aux yeux dorés dans\l"
 	.string "ton équipe.$"
+
+@ Appel du Prof. If après le premier Obscur autre que Mordudor (même sans être jamais allé au labo).
+Purification_EventScript_AppelCelebi::
+	lockall
+	setflag FLAG_CELEBI_CALL_DONE
+	clearflag FLAG_CELEBI_CALL_PENDING
+	clearflag FLAG_HIDE_SECRET_LAB_CELEBI
+	playse SE_PIN
+	msgbox Purification_Text_AppelDebut, MSGBOX_DEFAULT
+	goto_if_set FLAG_RECEIVED_MORDUDOR_OBSCUR, Purification_EventScript_AppelDejaVenu
+	msgbox Purification_Text_AppelJamaisVenu, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Purification_EventScript_AppelDejaVenu::
+	msgbox Purification_Text_AppelDejaVenu, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Purification_Text_AppelDebut:
+	.string "…Allô? C'est le PROF. IF!\p"
+	.string "J'ai enfin trouvé! Un CÉLÉBI peut\n"
+	.string "purifier les POKéMON OBSCURS.\p"
+	.string "Il est dans mon labo, à BOURG-EN-VOL.$"
+
+Purification_Text_AppelDejaVenu:
+	.string "Amène-lui un POKéMON OBSCUR dont le\n"
+	.string "cœur est ouvert, dans ton équipe ou\l"
+	.string "ton PC.$"
+
+Purification_Text_AppelJamaisVenu:
+	.string "Tu n'es encore jamais venu? Viens\n"
+	.string "me voir, j'ai aussi un POKéMON à te\l"
+	.string "confier.\p"
+	.string "Le cœur de ses semblables s'ouvre\n"
+	.string "peu à peu. Dépêche-toi!$"

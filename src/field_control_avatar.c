@@ -767,6 +767,11 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             return TRUE;
         }
     #endif
+        if (FlagGet(FLAG_CELEBI_CALL_PENDING) && !FlagGet(FLAG_CELEBI_CALL_DONE))
+        {
+            ScriptContext_SetupScript(Purification_EventScript_AppelCelebi);
+            return TRUE;
+        }
         if (ShouldEggHatch())
         {
             IncrementGameStat(GAME_STAT_HATCHED_EGGS);
