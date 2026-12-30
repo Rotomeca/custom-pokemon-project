@@ -154,6 +154,23 @@ SINGLE_BATTLE_TEST("Shadow snag: taking the Trainer's last Pokémon wins the bat
     }
 }
 
+SINGLE_BATTLE_TEST("Shadow snag: the Rotomeca Ball captures a Trainer's Shadow Pokémon")
+{
+    GIVEN {
+        GIVE_PLAYER_ITEM(ITEM_SNAG_MACHINE, 1);
+        GIVE_PLAYER_ITEM(ITEM_ROTOMECA_BALL, 1);
+        PLAYER(SPECIES_WOBBUFFET);
+        PLAYER(SPECIES_TRAPINCH_GOLD);
+        OPPONENT(SPECIES_MEWTWO) { Shadow(TRUE); }
+    } WHEN {
+        TURN { USE_ITEM(player, ITEM_ROTOMECA_BALL); }
+    } THEN {
+        EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_SPECIES), SPECIES_MEWTWO);
+        EXPECT(GetMonData(&gParties[B_TRAINER_PLAYER][2], MON_DATA_IS_SHADOW));
+        EXPECT_EQ(gBattleOutcome, B_OUTCOME_WON);
+    }
+}
+
 SINGLE_BATTLE_TEST("Shadow snag: the Obscur Ball is x4 on a Trainer's Shadow Pokémon")
 {
     u32 poke, obscur;
