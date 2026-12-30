@@ -640,6 +640,9 @@ const u16 gObjectEventPic_ClefairyOld[] = INCGFX_U16("graphics/object_events/pic
 
 // Sprite RFVF du scientifique, disponible hors de la version FRLG
 #if !IS_FRLG
+// Palette blanche des PNJ RFVF (scientifique, Voyageur) : sinon elle n'est pas chargée hors FRLG
+const u16 gObjectEventPal_NpcWhite[] = INCGFX_U16("graphics/object_events/palettes/npc_white.pal", ".gbapal");
+const u16 gObjectEventPal_NpcWhiteReflection[] = INCGFX_U16("graphics/object_events/palettes/npc_white_reflection.pal", ".gbapal");
 const u16 gObjectEventPic_Scientist[] = INCGFX_U16("graphics/object_events/pics/people/scientist.png", ".4bpp", "-mwidth 2 -mheight 4");
 #endif // !IS_FRLG
 
