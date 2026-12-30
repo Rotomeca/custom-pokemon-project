@@ -10473,7 +10473,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .friendship = STANDARD_FRIENDSHIP,
         .growthRate = GROWTH_FAST,
         .eggGroups = MON_EGG_GROUPS(EGG_GROUP_AMORPHOUS),
-        .abilities = { ABILITY_LEVITATE, ABILITY_LEVITATE, ABILITY_LEVITATE },
+        .abilities = { ABILITY_CARILLON, ABILITY_CARILLON, ABILITY_CARILLON },
         .bodyColor = BODY_COLOR_BLUE,
         .speciesName = _("Éoko"),
     #if P_MODIFIED_MEGA_CRIES

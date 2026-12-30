@@ -3765,4 +3765,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .aiRating = 8,
         .breakable = TRUE,
     },
+
+    // Carillon : Lévitation et attaques sonores x1,3
+    [ABILITY_CARILLON] =
+    {
+        .name = _("Carillon"),
+        .description = COMPOUND_STRING(
+            "Lévite. Les attaques sonores\n"
+            "gagnent 30 % de puissance."
+        ),
+        .aiRating = 7,
+        .breakable = TRUE,
+    },
 };

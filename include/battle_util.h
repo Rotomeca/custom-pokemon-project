@@ -259,7 +259,8 @@ static inline bool32 IsLevitateAbility(enum Ability ability)
     return ability == ABILITY_LEVITATE
         || ability == ABILITY_ESPRIT_DU_DESERT
         || ability == ABILITY_ASTRE_SOLAIRE
-        || ability == ABILITY_ASTRE_LUNAIRE;
+        || ability == ABILITY_ASTRE_LUNAIRE
+        || ability == ABILITY_CARILLON;
 }
 
 // Régé-Force et Admiration : soignent 1/3 des PV max du porteur quand il quitte le terrain

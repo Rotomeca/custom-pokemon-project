@@ -136,6 +136,7 @@ Méga-gemmes données par Voltère :
 | Pas Titubant | 30 % de chances d'esquiver une attaque, jamais deux fois de suite. Remplace Tempo Perso chez Spinda |
 | Souvenir d'une Mère | Une fois par combat, survit à une attaque fatale avec 1 PV et gagne +1 Attaque (pas contre les dégâts indirects ; un multi-coups peut l'achever). Talent caché d'Osselait et d'Ossatueur. Nom affiché « Souvenir Mère » (limite de 16 caractères) |
 | Auréole | Ignore la première attaque offensive reçue (tout type), une fois par combat ; le premier coup d'un multi-coups l'use. Immunité à tous les dégâts indirects (comme Garde Magik). Talent caché de Munja, qui garde Garde Mystik en talent normal |
+| Carillon | Effet de Lévitation et attaques sonores x1,3. Talent de Méga-Éoko |
 
 Les talents Début simple et Teratype sont décrits dans [la section 8](#8-autres-modifications).
 
