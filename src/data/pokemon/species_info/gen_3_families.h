@@ -11462,10 +11462,9 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
         .levelUpLearnset = sClamperlLevelUpLearnset,
         .teachableLearnset = sClamperlTeachableLearnset,
         .eggMoveLearnset = sClamperlEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_HUNTAIL, CONDITIONS({IF_HOLD_ITEM, ITEM_DEEP_SEA_TOOTH})},
-                                {EVO_TRADE, 0, SPECIES_GOREBYSS, CONDITIONS({IF_HOLD_ITEM, ITEM_DEEP_SEA_SCALE})},
-                                {EVO_ITEM, ITEM_DEEP_SEA_TOOTH, SPECIES_HUNTAIL},
-                                {EVO_ITEM, ITEM_DEEP_SEA_SCALE, SPECIES_GOREBYSS}),
+        // Niveau 30 avec la Pierre Dimensionnelle, et l'objet d'origine tenu (consommé avec la pierre).
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_PIERRE_DIMENSIONNELLE, SPECIES_HUNTAIL, CONDITIONS({IF_MIN_LEVEL, 30}, {IF_HOLD_ITEM, ITEM_DEEP_SEA_TOOTH})},
+                                {EVO_ITEM, ITEM_PIERRE_DIMENSIONNELLE, SPECIES_GOREBYSS, CONDITIONS({IF_MIN_LEVEL, 30}, {IF_HOLD_ITEM, ITEM_DEEP_SEA_SCALE})}),
     },
 
     [SPECIES_HUNTAIL] =

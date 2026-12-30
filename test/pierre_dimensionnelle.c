@@ -71,3 +71,50 @@ TEST("Pierre Dimensionnelle: Feebas only evolves with Beauty, not with Prism Sca
     EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_USE, ITEM_PRISM_SCALE, NULL, NULL, CHECK_EVO), SPECIES_NONE);
     EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_USE, ITEM_PIERRE_DIMENSIONNELLE, NULL, NULL, CHECK_EVO), SPECIES_NONE);
 }
+
+TEST("Pierre Dimensionnelle: no evolution by trade is left")
+{
+    enum Species species;
+    for (species = SPECIES_NONE + 1; species < NUM_SPECIES; species++)
+    {
+        if (!IsSpeciesEnabled(species))
+            continue;
+        const struct Evolution *evolutions = GetSpeciesEvolutions(species);
+        if (evolutions == NULL)
+            continue;
+        for (u32 i = 0; evolutions[i].method != EVOLUTIONS_END; i++)
+            EXPECT_NE(evolutions[i].method, EVO_TRADE);
+    }
+}
+
+static enum Species ClamperlTarget(enum Item held, u32 level, bool32 doEvolution, u32 *heldAfter)
+{
+    struct Pokemon mon;
+    enum Species target;
+    CreateMon(&mon, SPECIES_CLAMPERL, level, 0, OTID_STRUCT_PLAYER_ID);
+    SetMonData(&mon, MON_DATA_HELD_ITEM, &held);
+    target = GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_USE, ITEM_PIERRE_DIMENSIONNELLE, NULL, NULL, CHECK_EVO);
+    if (doEvolution && target != SPECIES_NONE)
+        GetEvolutionTargetSpecies(&mon, EVO_MODE_ITEM_USE, ITEM_PIERRE_DIMENSIONNELLE, NULL, NULL, DO_EVO);
+    *heldAfter = GetMonData(&mon, MON_DATA_HELD_ITEM);
+    return target;
+}
+
+TEST("Pierre Dimensionnelle: Clamperl needs its Deep Sea item and level 30")
+{
+    u32 heldAfter;
+    EXPECT_EQ(ClamperlTarget(ITEM_DEEP_SEA_TOOTH, 30, FALSE, &heldAfter), SPECIES_HUNTAIL);
+    EXPECT_EQ(ClamperlTarget(ITEM_DEEP_SEA_SCALE, 30, FALSE, &heldAfter), SPECIES_GOREBYSS);
+    EXPECT_EQ(ClamperlTarget(ITEM_DEEP_SEA_TOOTH, 29, FALSE, &heldAfter), SPECIES_NONE);
+    EXPECT_EQ(ClamperlTarget(ITEM_NONE, 30, FALSE, &heldAfter), SPECIES_NONE);
+    EXPECT_EQ(ClamperlTarget(ITEM_MOON_STONE, 30, FALSE, &heldAfter), SPECIES_NONE);
+}
+
+TEST("Pierre Dimensionnelle: Clamperl's item is consumed only when it evolves")
+{
+    u32 heldAfter;
+    EXPECT_EQ(ClamperlTarget(ITEM_DEEP_SEA_TOOTH, 30, TRUE, &heldAfter), SPECIES_HUNTAIL);
+    EXPECT_EQ(heldAfter, ITEM_NONE);
+    EXPECT_EQ(ClamperlTarget(ITEM_DEEP_SEA_TOOTH, 29, TRUE, &heldAfter), SPECIES_NONE);
+    EXPECT_EQ(heldAfter, ITEM_DEEP_SEA_TOOTH);
+}

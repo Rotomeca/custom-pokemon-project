@@ -207,6 +207,7 @@ Elle remplace l'échange. Comme une pierre d'évolution, elle s'utilise depuis l
 | 45 (déjà évolué une fois) | Têtarte → Tarpaud ; Hypocéan → Hyporoi ; Rhinoféros → Rhinastoc ; Élektek → Élekable ; Magmar → Maganon ; Porygon2 → Porygon-Z ; Téraclope → Noctunoir ; Kadabra → Alakazam ; Machopeur → Mackogneur ; Gravalanch (et d'Alola) → Grolem (et d'Alola) ; Spectrum → Ectoplasma ; Géolithe → Gigalithe ; Ouvrifier → Bétochef |
 
 - La pierre seule suffit, même quand l'évolution d'origine demandait un objet tenu.
+- **Coquiperl** : niveau 30, et il doit **tenir son objet d'origine**. Dent Océan → Serpang, Écaille Océan → Rosabyss. L'objet tenu est consommé avec la pierre. Sans l'un des deux (ou sous le niveau 30), la pierre n'a aucun effet et n'est pas consommée.
 - Le Fil de Liaison, les anciens objets d'évolution (Peau Métal, Écaille Draco, Électiriseur, Magmariseur, Tissu Fauche, Protecteur, Améliorator, CD Douteux, Sachet Senteur, Chantibonbon, Roche Royale) et la Bel'Écaille ne font plus évoluer personne. Barpau évolue donc seulement par beauté (170).
 - Il ne reste aucune évolution par échange dans les données.
 
