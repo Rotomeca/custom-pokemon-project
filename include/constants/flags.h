@@ -67,7 +67,7 @@
 #define FLAG_HIDE_SECRET_LAB_METAMORPH 0x2D // Faux assistant (Métamorph) du labo secret
 #define FLAG_HIDE_SECRET_LAB_ASSISTANT 0x2E // Vrai assistant du labo secret (prend la place du Métamorph)
 #define FLAG_RECEIVED_OBSCUR_BALLS_LAB 0x2F // 5 Obscur Balls reçues du Professeur au labo secret
-#define FLAG_UNUSED_0x030    0x30 // Unused Flag
+#define FLAG_RECEIVED_MORDUDOR_OBSCUR 0x30 // Mordudor Obscur reçu du Professeur au labo secret
 #define FLAG_UNUSED_0x031    0x31 // Unused Flag
 #define FLAG_UNUSED_0x032    0x32 // Unused Flag
 #define FLAG_UNUSED_0x033    0x33 // Unused Flag

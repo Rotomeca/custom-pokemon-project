@@ -17693,6 +17693,33 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_Slash,
     },
 
+    [MOVE_PIECES_NOIRES] =
+    {
+        .name = COMPOUND_STRING("Pièces Noires"),
+        .description = COMPOUND_STRING(
+            "Des pièces obscures sont lancées.\n"
+            "Rapporte de l'argent après le combat."),
+        .effect = EFFECT_HIT,
+        .power = 40,
+        .type = TYPE_SHADOW,
+        .accuracy = 100,
+        .pp = 5, // Jamais décompté
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_PAYDAY,
+        }),
+        .mimicBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .copycatBanned = TRUE,
+        .assistBanned = TRUE,
+        .sleepTalkBanned = TRUE,
+        .meFirstBanned = TRUE,
+        .sketchBanned = TRUE,
+        .battleAnimScript = gBattleAnimMove_PayDay,
+    },
+
     [MOVE_FLYING_PRESS] =
     {
         .name = COMPOUND_STRING(

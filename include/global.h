@@ -272,9 +272,9 @@ struct SaveBlock3
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
-    u8 snaggedShadows[MAX_SHADOW_ID / 8]; // Pokémon obscurs déjà capturés
+    u8 snaggedShadows[(MAX_SHADOW_ID + 7) / 8]; // Pokémon obscurs déjà capturés
     u8 shadowSteps;                       // Pas avant la prochaine baisse de jauge
-    u8 detectedShadows[MAX_SHADOW_ID / 8]; // Pokémon obscurs déjà détectés
+    u8 detectedShadows[(MAX_SHADOW_ID + 7) / 8]; // Pokémon obscurs déjà détectés
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

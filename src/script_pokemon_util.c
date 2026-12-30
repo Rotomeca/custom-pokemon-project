@@ -25,6 +25,7 @@
 #include "script.h"
 #include "sprite.h"
 #include "script_pokemon_util.h"
+#include "shadow.h"
 #include "string_util.h"
 #include "tv.h"
 #include "wild_encounter.h"
@@ -760,6 +761,25 @@ u16 GiveVoyageurSepiatop(void)
         SetMonData(&mon, MON_DATA_HP_IV + i, &ivs);
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
         SetMonMoveSlot(&mon, sMoves[i], i);
+    CalculateMonStats(&mon);
+
+    return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
+}
+
+// Le Mordudor Obscur du Professeur (130e Obscur) : niveau 5, Obscur Ball.
+// Trois attaques Obscures et Ruée d'Or, bloquée jusqu'à 40 % de jauge.
+u16 GiveMordudorObscur(void)
+{
+    static const enum Move sMoves[MAX_MON_MOVES] = {MOVE_PIECES_NOIRES, MOVE_BLOCAGE_NOIR, MOVE_ONDE_NOIRE, MOVE_MAKE_IT_RAIN};
+    struct Pokemon mon;
+    enum PokeBall ball = BALL_OBSCUR;
+    u32 personality = GetMonPersonality(SPECIES_GIMMIGHOUL_CHEST, MON_GENDER_RANDOM, NATURE_RANDOM, RANDOM_UNOWN_LETTER);
+
+    CreateMon(&mon, SPECIES_GIMMIGHOUL_CHEST, 5, personality, OTID_STRUCT_PLAYER_ID);
+    SetMonData(&mon, MON_DATA_POKEBALL, &ball);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(&mon, sMoves[i], i);
+    MakeMonShadow(&mon, SHADOW_ID_MORDUDOR);
     CalculateMonStats(&mon);
 
     return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);

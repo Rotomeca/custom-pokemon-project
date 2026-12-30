@@ -22,7 +22,7 @@ LittlerootIndoorSecretLab_EventScript_Arrivee::
 	msgbox LittlerootIndoorSecretLab_Text_Discours3, MSGBOX_DEFAULT
 	msgbox LittlerootIndoorSecretLab_Text_Discours5, MSGBOX_DEFAULT
 	msgbox LittlerootIndoorSecretLab_Text_Discours6, MSGBOX_DEFAULT
-	@ TODO 8.22 : donner ici Mordudor Obscur (niveau 5)
+	call LittlerootIndoorSecretLab_EventScript_DonnerMordudor
 	call LittlerootIndoorSecretLab_EventScript_DonnerBalls
 	closemessage
 	setvar VAR_PROFESSEUR_OBSCURS_STATE, 4
@@ -32,12 +32,34 @@ LittlerootIndoorSecretLab_EventScript_Arrivee::
 LittlerootIndoorSecretLab_EventScript_Professeur::
 	lock
 	faceplayer
+	call_if_unset FLAG_RECEIVED_MORDUDOR_OBSCUR, LittlerootIndoorSecretLab_EventScript_DonnerMordudor
 	call_if_unset FLAG_RECEIVED_OBSCUR_BALLS_LAB, LittlerootIndoorSecretLab_EventScript_DonnerBalls
 	msgbox LittlerootIndoorSecretLab_Text_ProfesseurRappel, MSGBOX_DEFAULT
 	applymovement LOCALID_SECRET_LAB_PROFESSEUR, Common_Movement_FaceDown
 	waitmovement 0
 	release
 	end
+
+@ Mordudor Obscur (niveau 5, dans une Obscur Ball). Si l'équipe et le PC sont pleins,
+@ le Professeur le redonnera à la prochaine discussion.
+LittlerootIndoorSecretLab_EventScript_DonnerMordudor::
+	specialvar VAR_RESULT, GiveMordudorObscur
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, LittlerootIndoorSecretLab_EventScript_PasDePlace
+	setflag FLAG_RECEIVED_MORDUDOR_OBSCUR
+	playfanfare MUS_OBTAIN_ITEM
+	message LittlerootIndoorSecretLab_Text_RecuMordudor
+	waitmessage
+	waitfanfare
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PC, LittlerootIndoorSecretLab_EventScript_EnvoyeAuPC
+	return
+
+LittlerootIndoorSecretLab_EventScript_EnvoyeAuPC::
+	msgbox LittlerootIndoorSecretLab_Text_EnvoyeAuPC, MSGBOX_DEFAULT
+	return
+
+LittlerootIndoorSecretLab_EventScript_PasDePlace::
+	msgbox LittlerootIndoorSecretLab_Text_PasDePlace, MSGBOX_DEFAULT
+	return
 
 @ Les 5 Obscur Balls : si le sac est plein, le Professeur les redonnera à la prochaine discussion
 LittlerootIndoorSecretLab_EventScript_DonnerBalls::
@@ -133,6 +155,18 @@ LittlerootIndoorSecretLab_Text_Discours6:
 	.string "Prends aussi ces BALLS.\p"
 	.string "Elles sont utiles pour capturer\n"
 	.string "les POKéMON OBSCURS!$"
+
+LittlerootIndoorSecretLab_Text_RecuMordudor:
+	.string "{PLAYER} reçoit MORDUDOR!$"
+
+LittlerootIndoorSecretLab_Text_EnvoyeAuPC:
+	.string "Ton équipe est pleine.\n"
+	.string "MORDUDOR a été envoyé au PC.$"
+
+LittlerootIndoorSecretLab_Text_PasDePlace:
+	.string "Ton équipe et ton PC sont pleins.\p"
+	.string "Fais de la place, puis reviens me\n"
+	.string "voir.$"
 
 LittlerootIndoorSecretLab_Text_ProfesseurRappel:
 	.string "Je cherche toujours comment purifier\n"

@@ -86,6 +86,10 @@ bool32 IsMonMoveSlotLocked(struct Pokemon *mon, u32 moveSlot)
     if (rank >= ARRAY_COUNT(sUnlockPercents))
         rank = ARRAY_COUNT(sUnlockPercents) - 1;
 
+    // Mordudor n'a qu'une attaque normale (Ruée d'Or) : elle se débloque plus tard que le palier habituel.
+    if (GetMonData(mon, MON_DATA_SHADOW_ID) == SHADOW_ID_MORDUDOR)
+        return GetMonHeartGaugePercent(mon) > SHADOW_MORDUDOR_UNLOCK_PERCENT;
+
     return GetMonHeartGaugePercent(mon) > sUnlockPercents[rank];
 }
 
@@ -177,17 +181,25 @@ static enum Move GetPurificationMove(struct Pokemon *mon)
     return found;
 }
 
-static void ReplaceShadowMoves(struct Pokemon *mon)
+// Les attaques de Mordudor à la purification, dans l'ordre de ses attaques Obscures.
+static const enum Move sMordudorPurifiedMoves[] = {MOVE_PAY_DAY, MOVE_MALIGNANT_CHAIN, MOVE_BITTER_MALICE};
+
+static void ReplaceShadowMoves(struct Pokemon *mon, u32 shadowId)
 {
     u32 ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
     u32 slot = 0;
+    u32 shadowRank = 0;
 
     for (u32 i = 0; i < MAX_MON_MOVES; i++)
     {
         if (!IsShadowMove(GetMonData(mon, MON_DATA_MOVE1 + i)))
             continue;
 
-        SetMonMoveSlot(mon, GetPurificationMove(mon), i);
+        if (shadowId == SHADOW_ID_MORDUDOR && shadowRank < ARRAY_COUNT(sMordudorPurifiedMoves))
+            SetMonMoveSlot(mon, sMordudorPurifiedMoves[shadowRank], i);
+        else
+            SetMonMoveSlot(mon, GetPurificationMove(mon), i);
+        shadowRank++;
         ppBonuses &= ~(3 << (i * 2));
     }
     SetMonData(mon, MON_DATA_PP_BONUSES, &ppBonuses);
@@ -223,6 +235,7 @@ void PurifyMon(struct Pokemon *mon)
     u32 exp = GetMonData(mon, MON_DATA_EXP);
     u32 stored = GetMonData(mon, MON_DATA_SHADOW_EXP);
     u32 maxExp = gExperienceTables[gSpeciesInfo[species].growthRate][MAX_LEVEL];
+    u32 shadowId = GetMonData(mon, MON_DATA_SHADOW_ID);
     u32 zero = 0;
     u32 ribbon = TRUE;
 
@@ -237,7 +250,7 @@ void PurifyMon(struct Pokemon *mon)
 
     SetMonData(mon, MON_DATA_EXP, &exp);
     CalculateMonStats(mon); // Met à jour le niveau et rend les EV
-    ReplaceShadowMoves(mon);
+    ReplaceShadowMoves(mon, shadowId);
     SetMonData(mon, MON_DATA_NATIONAL_RIBBON, &ribbon);
 }
 

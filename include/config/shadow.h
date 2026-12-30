@@ -27,6 +27,8 @@
 #define SHADOW_TINT_COEFF               6              // 0 à 16
 #define SHADOW_PURIFY_EXP_PERCENT       80   // Part de l'EXP en réserve rendue à la purification
 
-#define MAX_SHADOW_ID                   128
+#define MAX_SHADOW_ID                   130  // Les 130 Pokémon Obscurs
+#define SHADOW_ID_MORDUDOR              1    // Donné par le Professeur
+#define SHADOW_MORDUDOR_UNLOCK_PERCENT  40   // Pourcentage de jauge sous lequel Ruée d'Or se débloque
 
 #endif // GUARD_CONFIG_SHADOW_H
