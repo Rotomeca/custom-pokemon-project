@@ -1,6 +1,6 @@
 # Changements du hack
 
-Base : pokeemerald-expansion (commit `1b077e5cb4`, version 1.16.4). Ce document couvre les commits jusqu'à `09ded588f2` et les modifications non commitées au 28/12/2026.
+Base : pokeemerald-expansion (commit `1b077e5cb4`, version 1.16.4). Ce document couvre les commits jusqu'à `cc2dbe94f3` (30/12/2026).
 
 ## Sommaire
 
@@ -11,7 +11,7 @@ Base : pokeemerald-expansion (commit `1b077e5cb4`, version 1.16.4). Ce document 
 5. [Objets](#5-objets)
 6. [Équilibrage de Pokémon existants](#6-équilibrage-de-pokémon-existants)
 7. [Confort et technique](#7-confort-et-technique)
-8. [Modifications non commitées](#8-modifications-non-commitées)
+8. [Autres modifications](#8-autres-modifications)
 9. [Points à vérifier](#9-points-à-vérifier)
 10. [Historique des commits](#10-historique-des-commits)
 - [Annexe A : rencontres sauvages](#annexe-a--rencontres-sauvages)
@@ -128,9 +128,10 @@ Méga-gemmes données par Voltère :
 | Vide | Les attaques offensives échouent contre lui tant qu'il n'a pas agi dans le tour |
 | Mystique | Les attaques physiques deviennent spéciales, avec une puissance x1,25 |
 | Esprit du Désert | Lévitation, lève une tempête de sable à l'entrée et n'en subit pas les dégâts |
+| Ennemis Jurés | Talent de Mangriffe et de Séviper, en deux versions (chacune cible l'autre espèce). Dégâts x1,5 contre l'espèce rivale. Après un K.O., augmente de 1 cran la stat offensive la plus haute (2 crans si la victime est l'espèce rivale, cumulable en double). Ne peut être ni copié, ni échangé, ni tracé |
 | Yeux Dorés | Attaque avec la plus faible des deux stats offensives, multipliée par 1,2. Ignore aussi les hausses de Déf/Déf. Spé de la cible et les murs (Protection, Mur Lumière, Voile Aurore) |
 
-Les talents Début simple et Teratype sont décrits dans [la section 8](#8-modifications-non-commitées).
+Les talents Début simple et Teratype sont décrits dans [la section 8](#8-autres-modifications).
 
 ## 4. Attaques
 
@@ -171,6 +172,14 @@ Les talents Début simple et Teratype sont décrits dans [la section 8](#8-modif
 | Méga-Sépiatroce | Stats : Att 60, Déf 101, AtqS 121, DéfS 101, Vit 113. Talent Hypnotiseur |
 | Hypnomade | Talent caché Hypnotiseur |
 | Méga-Draïeul | Talent Crachin |
+| Mangriffe | Att 115 → 125, Vit 90 → 110, AtqS 60 → 40. Talent Ennemis Jurés |
+| Séviper | Att 100 → 110, Déf 60 → 63, Vit 65 → 70, AtqS 100 → 110, DéfS 60 → 63. Talent Ennemis Jurés |
+| Séléroc | Vit 70 → 80, AtqS 95 → 115 |
+| Solaroc | Att 95 → 115, Vit 70 → 80 |
+| Kecleon | Att 90 → 95, Vit 40 → 35 |
+| Morphéo (forme Soleil) | Att 70 → 60, Déf 70 → 65, AtqS 70 → 75, DéfS 70 → 75, Vit 70 → 75 |
+| Morphéo (forme Pluie) | Att 70 → 60, Déf 70 → 75, AtqS 70 → 75, DéfS 70 → 65, Vit 70 → 75 |
+| Morphéo (forme Neige) | Att 70 → 50, Déf 70 → 75, AtqS 70 → 70, DéfS 70 → 75, Vit 70 → 75 |
 
 Les nouveaux Pokémon sont détaillés dans [l'annexe B](#annexe-b--fakedex). Souriverte et Sourifier ont une apparence tirée au hasard.
 
@@ -180,11 +189,12 @@ Les nouveaux Pokémon sont détaillés dans [l'annexe B](#annexe-b--fakedex). So
 - Animations de combat jouées à vitesse x2, pauses de combat réduites de moitié.
 - Glissade d'introduction des combats supprimée.
 - L'éclosion conserve le talent de l'œuf.
+- Un Pokémon capturé chez un Dresseur ne devient plus un mauvais œuf : son ID de Dresseur sert de clé de chiffrement, donc le changer impose de rechiffrer le Pokémon (test dans `test/pokemon.c`).
 - Sprites sans transparence partielle pour Sourifier, Garmissile et Poirme.
 - Taux de capture et bonheur de Garmissile et Poirme corrigés.
 - Tests ajoutés pour les nouveaux talents, attaques et mécaniques (dossier `test/`).
 
-## 8. Modifications non commitées
+## 8. Autres modifications
 
 ### Terapagos
 
@@ -237,6 +247,18 @@ Ces points viennent de la lecture du code. Rien n'a été compilé ni testé pou
 | `f3ba30899a` | 23/12/2026 | Ajout de Sanscorps, mécaniques de combat par badge et équipes des champions |
 | `ed9593998c` | 23/12/2026 | Ajout du Kraknoix du grand-père, d'Esprit Dragon et du talent Mystique |
 | `09ded588f2` | 23/12/2026 | Multi Exp après le premier badge, cristal Z de M. Rochard et correction du Kraknoix |
+| `bbf7a837c8` | 28/12/2026 | Lignée dorée de Kraknoix, nouveaux talents et refonte d'Esprit Dragon |
+| `426e90b75c` | 28/12/2026 | Ajout des Pokémon Obscurs de XD et de leur détection par les yeux dorés |
+| `718c4add91` | 29/12/2026 | Modification des stats de base de certains Pokémon |
+| `7331f52af5` | 29/12/2026 | Ajout du talent Ennemis Jurés |
+| `d1015022b7` | 29/12/2026 | Ajout de la pleine lune |
+| `b7948a188c` | 29/12/2026 | Ajout de nouveaux talents (Astre Solaire, Astre Lunaire, Éclipse) |
+| `b3f2705f52` | 29/12/2026 | Les Pokémon capturés chez un Dresseur ne deviennent plus des mauvais œufs |
+| `87bcb9f7be` | 29/12/2026 | Modification des stats de Morphéo |
+| `41171afe12` | 30/12/2026 | Ajout des talents Cœur Tendre et Admiration |
+| `ee7ec64790` | 30/12/2026 | Correction des tests IA (Pleine Lune, temps de réflexion) |
+| `e88feb862c` | 30/12/2026 | Correction des tests Pleine Lune (jet de dégâts fixé, débordement Q_4_12) |
+| `cc2dbe94f3` | 30/12/2026 | Amélioration du talent Yeux Dorés |
 
 ## Annexe A : rencontres sauvages
 
