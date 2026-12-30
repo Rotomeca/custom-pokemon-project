@@ -2096,6 +2096,19 @@ bool32 HasNoMonsToSwitch(enum BattlerId battler, u8 partyIdBattlerOn1, u8 partyI
     }
 }
 
+// Baromètre (objet unique de Morphéo) : transformé, Atq. Spé. et Vitesse x1,5 ; la météo qu'il pose dure 8 tours ;
+// il ne peut pas être retiré à Morphéo.
+bool32 IsMorpheoTransformed(enum Species species)
+{
+    return species == SPECIES_CASTFORM_SUNNY || species == SPECIES_CASTFORM_RAINY || species == SPECIES_CASTFORM_SNOWY;
+}
+
+bool32 IsBarometreHolder(enum BattlerId battler)
+{
+    return GetBattlerHoldEffect(battler) == HOLD_EFFECT_BAROMETRE
+        && GET_BASE_SPECIES_ID(gBattleMons[battler].species) == SPECIES_CASTFORM;
+}
+
 bool32 TryChangeBattleWeather(enum BattlerId battler, u32 battleWeatherId, enum Ability ability)
 {
     if (gBattleWeather & sBattleWeatherInfo[battleWeatherId].flag)
@@ -2120,7 +2133,7 @@ bool32 TryChangeBattleWeather(enum BattlerId battler, u32 battleWeatherId, enum 
 
         if (gBattleWeather & B_WEATHER_PRIMAL_ANY)
             gBattleStruct->weatherDuration = 0;
-        else if (rock != 0 && GetBattlerHoldEffect(battler) == rock)
+        else if ((rock != 0 && GetBattlerHoldEffect(battler) == rock) || IsBarometreHolder(battler))
             gBattleStruct->weatherDuration = 8;
         else
             gBattleStruct->weatherDuration = 5;
@@ -7681,6 +7694,10 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
         if (IsBattleMoveSpecial(move) && GetActiveGimmick(battlerAtk) != GIMMICK_DYNAMAX)
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
         break;
+    case HOLD_EFFECT_BAROMETRE:
+        if (IsBattleMoveSpecial(move) && IsMorpheoTransformed(gBattleMons[battlerAtk].species))
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+        break;
     default:
         break;
     }
@@ -9590,6 +9607,8 @@ bool32 CanBattlerGetOrLoseItem(enum BattlerId fromBattler, enum BattlerId battle
          && (gSpeciesInfo[fromSpecies].isParadox || gSpeciesInfo[otherSpecies].isParadox))
         return FALSE;
     else if (holdEffect == HOLD_EFFECT_OGERPON_MASK && GET_BASE_SPECIES_ID(fromSpecies) == SPECIES_OGERPON)
+        return FALSE;
+    else if (holdEffect == HOLD_EFFECT_BAROMETRE && GET_BASE_SPECIES_ID(fromSpecies) == SPECIES_CASTFORM)
         return FALSE;
     else
         return TRUE;

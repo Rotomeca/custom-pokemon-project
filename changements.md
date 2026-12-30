@@ -189,6 +189,7 @@ Les talents Début simple et Teratype sont décrits dans [la section 8](#8-autre
 | Sanscorpsozélite | Cristal Z : toute attaque Spectre offensive de Sanscorps devient Screameur |
 | Multi Exp | Objet rare activable et désactivable (fonctionnement des générations récentes) |
 | Pierre Dimensionnelle | Fait évoluer les Pokémon qui évoluaient par échange, à partir d'un niveau (voir ci-dessous). Nom affiché « Pierre Dimension » (limite de 20 caractères). Prix provisoire : 5000 ; icône provisoire (celle du Fil de Liaison) |
+| Baromètre | Objet unique de Morphéo (voir ci-dessous). Icône provisoire. Pas encore distribué en jeu (Centre Météo, plus tard) |
 
 ### Pierre Dimensionnelle
 
@@ -211,6 +212,13 @@ Elle remplace l'échange. Comme une pierre d'évolution, elle s'utilise depuis l
 - Le Fil de Liaison, les anciens objets d'évolution (Peau Métal, Écaille Draco, Électiriseur, Magmariseur, Tissu Fauche, Protecteur, Améliorator, CD Douteux, Sachet Senteur, Chantibonbon, Roche Royale) et la Bel'Écaille ne font plus évoluer personne. Barpau évolue donc seulement par beauté (170).
 - Il ne reste aucune évolution par échange dans les données.
 - **Exceptions** : Meltan (le Voyageur le fera évoluer) n'a aucune évolution par pierre. Mordudor (les deux formes) évolue seulement avec 999 pièces de Mordudor dans le sac (déjà le cas dans les données, vérifié par un test ; le sac accepte bien 999 exemplaires).
+
+### Baromètre (Morphéo)
+
+- Transformé (formes Soleil, Pluie, Neige) : Atq. Spé. (attaques spéciales) et Vitesse x1,5.
+- La météo posée par le porteur dure 8 tours, quelle que soit sa forme.
+- Ne peut pas être retiré à Morphéo : ni en combat (Sabotage, Larcin, Tour de Magie…), ni depuis le menu de l'équipe (reprendre, jeter, échanger). Sur un autre Pokémon, il n'a aucun effet et se retire normalement.
+- **Pas encore bloqué** depuis le PC (retrait d'objet dans les boîtes).
 
 ### Anciens objets d'évolution
 

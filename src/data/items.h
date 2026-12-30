@@ -1850,6 +1850,26 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_LinkingCord,
     },
 
+    [ITEM_BAROMETRE] =
+    {
+        .name = ITEM_NAME("Baromètre"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_BAROMETRE,
+        .description = COMPOUND_STRING(
+            "Objet unique de Morphéo.\n"
+            "Transformé, son Atq. Spé. et\n"
+            "sa Vitesse montent. Sa météo\n"
+            "dure 8 tours. Impossible à\n"
+            "retirer."
+        ),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_RotomCatalog, // TODO : icône dédiée
+        .iconPalette = gItemIconPalette_RotomCatalog,
+    },
+
     [ITEM_ABILITY_PATCH] =
     {
         .name = ITEM_NAME("Patch Talent"),
