@@ -3985,6 +3985,12 @@ bool32 ShouldSetScreen(enum BattlerId battlerAtk, enum BattlerId battlerDef, enu
     if (HasMoveWithAIEffect(battlerDef, AI_EFFECT_BREAK_SCREENS))
         return FALSE;
 
+    // Don't waste a turn if the foes ignore screens
+    if (AI_IsAbilityOnSide(battlerDef, ABILITY_INFILTRATOR)
+     || AI_IsAbilityOnSide(battlerDef, ABILITY_IL_TE_FIXE)
+     || AI_IsAbilityOnSide(battlerDef, ABILITY_YEUX_DORES))
+        return FALSE;
+
     switch (moveEffect)
     {
     case EFFECT_AURORA_VEIL:

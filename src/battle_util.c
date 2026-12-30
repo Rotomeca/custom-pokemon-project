@@ -7545,6 +7545,10 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
     if (MoveIgnoresDefenseEvasionStages(move))
         defStage = DEFAULT_STAT_STAGE;
 
+    // Yeux Dorés ignorent les augmentations de défense de la cible
+    if (ctx->abilities[ctx->battlerAtk] == ABILITY_YEUX_DORES && !ctx->isSelfInflicted && defStage > DEFAULT_STAT_STAGE)
+        defStage = DEFAULT_STAT_STAGE;
+
     defStat *= gStatStageRatios[defStage][0];
     defStat /= gStatStageRatios[defStage][1];
 
@@ -7879,7 +7883,9 @@ static inline uq4_12_t GetScreensModifier(struct DamageContext *ctx)
     {
         return UQ_4_12(1.0);
     }
-    if ((ctx->abilities[ctx->battlerAtk] == ABILITY_INFILTRATOR || ctx->abilities[ctx->battlerAtk] == ABILITY_IL_TE_FIXE)
+    if ((ctx->abilities[ctx->battlerAtk] == ABILITY_INFILTRATOR
+     || ctx->abilities[ctx->battlerAtk] == ABILITY_IL_TE_FIXE
+     || ctx->abilities[ctx->battlerAtk] == ABILITY_YEUX_DORES)
      && !IsBattlerAlly(ctx->battlerAtk, ctx->battlerDef))
     {
         if (ctx->updateFlags)

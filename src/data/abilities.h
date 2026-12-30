@@ -1995,7 +1995,8 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
     {
         .name = _("Yeux Dorés"),
         .description = COMPOUND_STRING(
-            "Frappe de son point faible."
+            "Frappe de son point faible. Ignore\n"
+            "les murs et la Déf. augmentée."
         ),
         .aiRating = 5,
     },

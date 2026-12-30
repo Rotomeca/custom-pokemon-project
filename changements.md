@@ -128,7 +128,7 @@ Méga-gemmes données par Voltère :
 | Vide | Les attaques offensives échouent contre lui tant qu'il n'a pas agi dans le tour |
 | Mystique | Les attaques physiques deviennent spéciales, avec une puissance x1,25 |
 | Esprit du Désert | Lévitation, lève une tempête de sable à l'entrée et n'en subit pas les dégâts |
-| Yeux Dorés | Attaque avec la plus faible des deux stats offensives, multipliée par 1,2 |
+| Yeux Dorés | Attaque avec la plus faible des deux stats offensives, multipliée par 1,2. Ignore aussi les hausses de Déf/Déf. Spé de la cible et les murs (Protection, Mur Lumière, Voile Aurore) |
 
 Les talents Début simple et Teratype sont décrits dans [la section 8](#8-modifications-non-commitées).
 
