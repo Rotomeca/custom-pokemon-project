@@ -35,6 +35,7 @@ LittlerootIndoorSecretLab_EventScript_Professeur::
 	faceplayer
 	call_if_unset FLAG_RECEIVED_MORDUDOR_OBSCUR, LittlerootIndoorSecretLab_EventScript_DonnerMordudor
 	call_if_unset FLAG_RECEIVED_OBSCUR_BALLS_LAB, LittlerootIndoorSecretLab_EventScript_DonnerBalls
+	call_if_unset FLAG_RECEIVED_PARFUMS_LAB, LittlerootIndoorSecretLab_EventScript_DonnerParfums
 	msgbox LittlerootIndoorSecretLab_Text_ProfesseurRappel, MSGBOX_DEFAULT
 	specialvar VAR_RESULT, GetMissedShadowCount
 	goto_if_eq VAR_RESULT, 0, LittlerootIndoorSecretLab_EventScript_ProfesseurFin
@@ -95,6 +96,14 @@ LittlerootIndoorSecretLab_EventScript_DonnerBalls::
 	giveitem ITEM_OBSCUR_BALL, 5
 	goto_if_eq VAR_RESULT, FALSE, LittlerootIndoorSecretLab_EventScript_SacPlein
 	setflag FLAG_RECEIVED_OBSCUR_BALLS_LAB
+	return
+
+@ 3 Parfums pour apaiser les Pokémon Obscurs (la jauge de conscience baisse, le mode Retour s'arrête)
+LittlerootIndoorSecretLab_EventScript_DonnerParfums::
+	msgbox LittlerootIndoorSecretLab_Text_Parfums, MSGBOX_DEFAULT
+	giveitem ITEM_PARFUM, 3
+	goto_if_eq VAR_RESULT, FALSE, LittlerootIndoorSecretLab_EventScript_SacPlein
+	setflag FLAG_RECEIVED_PARFUMS_LAB
 	return
 
 LittlerootIndoorSecretLab_EventScript_SacPlein::
@@ -210,6 +219,12 @@ LittlerootIndoorSecretLab_Text_ProfesseurRappel:
 
 LittlerootIndoorSecretLab_Text_Celebi:
 	.string "CÉLÉBI: Biii!$"
+
+LittlerootIndoorSecretLab_Text_Parfums:
+	.string "Tiens, quelques PARFUMS.\p"
+	.string "Sur un POKéMON OBSCUR, ils apaisent\n"
+	.string "son cœur et le sortent du mode\l"
+	.string "RETOUR.$"
 
 LittlerootIndoorSecretLab_Text_ProposeCombat:
 	.string "Des POKéMON OBSCURS t'ont échappé.\n"

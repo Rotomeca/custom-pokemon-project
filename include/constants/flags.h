@@ -71,7 +71,7 @@
 #define FLAG_HIDE_SECRET_LAB_CELEBI 0x31 // Célébi du labo secret, caché tant que le Prof. If ne l'a pas présenté
 #define FLAG_CELEBI_CALL_PENDING 0x32 // Un premier Obscur autre que Mordudor est obtenu : le Prof. If doit appeler
 #define FLAG_CELEBI_CALL_DONE 0x33 // Le Prof. If a appelé : Célébi est au labo
-#define FLAG_UNUSED_0x034    0x34 // Unused Flag
+#define FLAG_RECEIVED_PARFUMS_LAB 0x34 // 3 Parfums reçus du Prof. If au labo secret
 #define FLAG_UNUSED_0x035    0x35 // Unused Flag
 #define FLAG_UNUSED_0x036    0x36 // Unused Flag
 #define FLAG_UNUSED_0x037    0x37 // Unused Flag
