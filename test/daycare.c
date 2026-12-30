@@ -165,3 +165,21 @@ TEST("(Daycare) Pokémon with regional forms give the correct offspring")
 
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), offspring);
 }
+
+TEST("(Daycare) The golden Trapinch line gives normal Trapinch Eggs")
+{
+    u32 parentSpecies = 0;
+
+    ZeroPlayerPartyMons();
+    PARAMETRIZE { parentSpecies = SPECIES_TRAPINCH_GOLD; }
+    PARAMETRIZE { parentSpecies = SPECIES_VIBRAVA_GOLD; }
+    PARAMETRIZE { parentSpecies = SPECIES_FLYGON_GOLD; }
+    PARAMETRIZE { parentSpecies = SPECIES_TRAPINCH; }
+    VarSet(VAR_TEMP_C, parentSpecies);
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_DITTO, 100; givemon VAR_TEMP_C, 100;
+    );
+    STORE_IN_DAYCARE_AND_GET_EGG();
+
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_TRAPINCH);
+}
