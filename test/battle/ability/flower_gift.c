@@ -256,3 +256,22 @@ SINGLE_BATTLE_TEST("Flower Gift does not transform Cherrim back to normal when s
         EXPECT_EQ(player->species, SPECIES_CHERRIM_SUNSHINE);
     }
 }
+
+SINGLE_BATTLE_TEST("Flower Gift boosts Sp. Atk by 1.5x in harsh sunlight (Libégon Édition)", s16 damage)
+{
+    bool32 sun = FALSE;
+    PARAMETRIZE { sun = FALSE; }
+    PARAMETRIZE { sun = TRUE; }
+    GIVEN {
+        PLAYER(SPECIES_CHERRIM_SUNSHINE) { Ability(ABILITY_FLOWER_GIFT); }
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        if (sun)
+            TURN { MOVE(opponent, MOVE_SUNNY_DAY); }
+        TURN { MOVE(player, MOVE_MOONBLAST); }
+    } SCENE {
+        HP_BAR(opponent, captureDamage: &results[i].damage);
+    } FINALLY {
+        EXPECT_MUL_EQ(results[0].damage, Q_4_12(1.5), results[1].damage);
+    }
+}
