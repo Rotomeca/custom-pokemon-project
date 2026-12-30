@@ -839,6 +839,12 @@ static void PrintRibbonNameAndDescription(struct Pokenav_RibbonsSummaryMenu *men
         AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 1, color, TEXT_SKIP_DRAW, gGiftRibbonDescriptionPart1_Traveler);
         AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 17, color, TEXT_SKIP_DRAW, gGiftRibbonDescriptionPart2_Traveler);
     }
+    else if (ribbonId == NATIONAL_RIBBON)
+    {
+        // Ruban National : donné à la purification d'un Pokémon Obscur, comme dans Pokémon XD
+        AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 1, color, TEXT_SKIP_DRAW, gGiftRibbonDescriptionPart1_National);
+        AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 17, color, TEXT_SKIP_DRAW, gGiftRibbonDescriptionPart2_National);
+    }
     else
     {
         // ribbonId here is one of the 'gift' ribbon slots, used to read
