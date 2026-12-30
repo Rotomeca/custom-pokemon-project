@@ -11139,7 +11139,24 @@ bool32 DoesMoveMissTarget(struct BattleCalcValues *cv)
                         cv->holdEffects[cv->battlerAtk],
                         cv->holdEffects[cv->battlerDef]
                     );
-    return !RandomPercentage(RNG_ACCURACY, accuracy);
+    if (!RandomPercentage(RNG_ACCURACY, accuracy))
+        return TRUE;
+
+    // Pas Titubant : 30 % d'esquive, jamais deux fois de suite
+    if (cv->abilities[cv->battlerDef] == ABILITY_PAS_TITUBANT && cv->battlerAtk != cv->battlerDef)
+    {
+        if (gBattleStruct->pasTitubantDodged[cv->battlerDef])
+        {
+            gBattleStruct->pasTitubantDodged[cv->battlerDef] = FALSE;
+        }
+        else if (RandomPercentage(RNG_PAS_TITUBANT, 30))
+        {
+            gBattleStruct->pasTitubantDodged[cv->battlerDef] = TRUE;
+            return TRUE;
+        }
+    }
+
+    return FALSE;
 }
 
 bool32 IsSemiInvulnerable(enum BattlerId battler, enum SemiInvulnerableExclusion excludeCommander)

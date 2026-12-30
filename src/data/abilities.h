@@ -3729,4 +3729,16 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         ),
         .aiRating = 6,
     },
+
+    // Pas Titubant : 30 % d'esquive, jamais deux fois de suite
+    [ABILITY_PAS_TITUBANT] =
+    {
+        .name = _("Pas Titubant"),
+        .description = COMPOUND_STRING(
+            "30 % d'esquiver une attaque, mais\n"
+            "jamais deux fois de suite."
+        ),
+        .aiRating = 4,
+        .breakable = TRUE,
+    },
 };
