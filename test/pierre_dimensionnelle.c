@@ -138,3 +138,23 @@ TEST("Pierre Dimensionnelle: Gimmighoul still evolves with 999 coins, and only w
     EXPECT(AddBagItem(ITEM_GIMMIGHOUL_COIN, 1));
     EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, NULL, CHECK_EVO), SPECIES_GHOLDENGO);
 }
+
+TEST("Pierre Dimensionnelle (test 6.8): Sepiatop, Kadabra and Clamperl evolve at the right level, and not before")
+{
+    struct Pokemon mon;
+
+    // Sepiatop : par niveau (30), sans la pierre.
+    CreateMon(&mon, SPECIES_INKAY, 29, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, NULL, CHECK_EVO), SPECIES_NONE);
+    CreateMon(&mon, SPECIES_INKAY, 30, 0, OTID_STRUCT_PLAYER_ID);
+    EXPECT_EQ(GetEvolutionTargetSpecies(&mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, NULL, CHECK_EVO), SPECIES_MALAMAR);
+
+    // Kadabra : pierre au niveau 45.
+    EXPECT_EQ(StoneTarget(SPECIES_KADABRA, 44), SPECIES_NONE);
+    EXPECT_EQ(StoneTarget(SPECIES_KADABRA, 45), SPECIES_ALAKAZAM);
+
+    // Coquiperl : pierre au niveau 30 avec l'objet d'origine.
+    u32 heldAfter;
+    EXPECT_EQ(ClamperlTarget(ITEM_DEEP_SEA_SCALE, 29, FALSE, &heldAfter), SPECIES_NONE);
+    EXPECT_EQ(ClamperlTarget(ITEM_DEEP_SEA_SCALE, 30, FALSE, &heldAfter), SPECIES_GOREBYSS);
+}
