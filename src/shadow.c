@@ -164,7 +164,7 @@ void NoteMonInObscursDex(struct Pokemon *mon, u32 state)
     if (id == 0 || id > MAX_SHADOW_ID)
         return;
     if (GetObscursDexPlace(id) == 0)
-        SetObscursDexPlace(id, gMapHeader.regionMapSectionId);
+        SetObscursDexPlace(id, gMapHeader.regionMapSectionId + 1);
     RaiseObscursDexState(id, state);
 }
 

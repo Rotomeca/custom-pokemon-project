@@ -33,7 +33,7 @@ enum ObscursDexState
 
 u32 GetObscursDexState(u32 shadowId);
 void RaiseObscursDexState(u32 shadowId, u32 state);
-u32 GetObscursDexPlace(u32 shadowId);
+u32 GetObscursDexPlace(u32 shadowId); // MAPSEC + 1, 0 si inconnu
 void SetObscursDexPlace(u32 shadowId, u32 place);
 u32 CountObscursDexPurified(void);
 void NoteMonInObscursDex(struct Pokemon *mon, u32 state);
