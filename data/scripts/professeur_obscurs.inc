@@ -224,17 +224,27 @@ Professeur_EventScript_GrondeViensMeVoir::
 @ - état 3 : l'escalier est ouvert (les cases ne sont pas sauvegardées, on les redessine)
 Professeur_EventScript_LittlerootTransition::
 	goto_if_ge VAR_PROFESSEUR_OBSCURS_STATE, 3, Professeur_EventScript_LittlerootEscalier
-	@ Escalier fermé : la case est de l'herbe infranchissable (le warp est dessous)
-	setmetatile 2, 16, METATILE_General_Grass, TRUE
 	goto_if_eq VAR_PROFESSEUR_OBSCURS_STATE, 2, Professeur_EventScript_LittlerootAttend
 	return
+
+@ Au dessin de la carte (MAP_SCRIPT_ON_LOAD) : les cases ne sont pas sauvegardées, on les redessine.
+@ Un setmetatile dans OnTransition serait écrasé par le chargement de la carte, et l'escalier
+@ disparaîtrait après chaque sortie du labo.
+Professeur_EventScript_LittlerootOnLoad::
+	goto_if_ge VAR_PROFESSEUR_OBSCURS_STATE, 3, Professeur_EventScript_LittlerootOnLoadEscalier
+	@ Escalier fermé : la case est de l'herbe infranchissable (le warp est dessous)
+	setmetatile 2, 16, METATILE_General_Grass, TRUE
+	end
+
+Professeur_EventScript_LittlerootOnLoadEscalier::
+	setmetatile 2, 16, METATILE_General_CaveEntrance_Bottom, FALSE
+	end
 
 Professeur_EventScript_LittlerootAttend::
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_PROFESSEUR
 	return
 
 Professeur_EventScript_LittlerootEscalier::
-	setmetatile 2, 16, METATILE_General_CaveEntrance_Bottom, FALSE
 	setvar VAR_TEMP_1, 1
 	return
 
