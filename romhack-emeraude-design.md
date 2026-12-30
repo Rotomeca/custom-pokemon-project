@@ -284,6 +284,30 @@ Vérifier dans cet ordre :
 - Les deux exemplaires du gardien sont une **forme à part**, avec ce seul talent.
 - **Reproduction** : leurs petits sont des Relicanth et Wailmer de **forme de base**, avec les talents normaux. Le talent ne se transmet donc jamais, et Wailmer reste disponible pour le Pokédex.
 
+**Leurs attaques** : celles de leur espèce, plus celles-ci. Relicanth est le mur de pierre, Wailord est la voix du temple.
+
+| Relicanth Gardien | Niveau | Rôle |
+|---|---|---|
+| **Sceau Ancien** | 1 | Voir section 5 |
+| Garde Large | 1 | Protège l'équipe des attaques de zone |
+| Vif Roc | 1 | Priorité, pour compenser sa lenteur |
+| Par Ici | 50 | Prend les coups à la place de son allié |
+| Soin | 55 | Lui permet de tenir |
+| Bouclier Royal | 60 | Le gardien de la porte |
+
+| Wailord Gardien | Niveau | Rôle |
+|---|---|---|
+| **Sceau Ancien** | 1 | Voir section 5 |
+| Fontaine de Vie | 1 | Se soigne et soigne son allié |
+| Aria de l'Écume | 1 | Attaque Eau stable quand Giclédo faiblit |
+| Vibra Soin | 50 | Soigne un allié |
+| Requiem | 55 | Le chant qui scelle |
+| Onde Originelle | 60 | L'océan d'avant les Regi |
+
+- **Quand on les reçoit** : les deux connaissent déjà **Sceau Ancien**. Relicanth a Sceau Ancien, Fracass'Tête, Vif Roc et Garde Large. Wailord a Sceau Ancien, Giclédo, Aria de l'Écume et Fontaine de Vie.
+- Ils sont donnés aux niveaux 45 et 46 : les attaques de niveau 1 passent par le Maître des Capacités.
+- **Combo** : Garde Large de Relicanth doit aussi bloquer l'Aria de l'Écume de Wailord, qui le touche en neutre.
+
 ### Morphéo
 
 - Garde Météo.
@@ -341,6 +365,8 @@ Artiste ne peut être ni copié, ni échangé.
 |---|---|---|---|---|---|---|---|
 | **Anti-Chimère** (nouvelle) | Silvallié | Normal | Physique | 80 | 100 | 10 | Contre une Ultra-Chimère : puissance doublée, ignore résistances et immunités |
 | **Esprit Dragon** (nouvelle) | Lignée aux yeux dorés | Dragon | Statut | - | - | 20 | +1 Atq. Spé et +1 Vitesse. Sans Mystique, transforme en plus le lanceur jusqu'à sa sortie : type Dragon pur et talent Mystique |
+| **Sceau Ancien** (nouvelle) | Relicanth et Wailord Gardien | Roche | Statut | - | - | 5 (proposé) | +1 Déf et +1 Déf. Spé pour le lanceur et son allié. **Une seule fois par combat pour toute l'équipe**. Se cumule avec Gardiens du Sceau |
+| **Coup du Voyageur** (nouvelle) | Les six cadeaux du combat 11 | Normal, devient le **premier type** du lanceur | Celle de sa meilleure stat offensive | Égale à celle de **la plus forte de ses autres attaques**, Coup Victoire compris (180) | 100 | 5 | Ignore les hausses de défenses et d'esquive de la cible, les murs, les abris et les clones |
 | Ère Glaciaire | Kyurem | Glace | Spéciale | 65 → **80** | 95 | - | -1 Vitesse, et pose la **neige** 5 tours si elle touche |
 | Hurle-Temps | Dialga | Dragon | Spéciale | 150 → **130** sous Temporalité | - | - | Sans recharge sous Temporalité |
 | Trou Noir | Darkrai | Ténèbres | Statut | - | 50 → **80** | - | Inchangé |
@@ -369,11 +395,11 @@ Artiste ne peut être ni copié, ni échangé.
 |---|---|---|---|
 | **Baromètre** | Morphéo | Transformé : Atq. Spé et Vitesse x1,5. La météo qu'il pose dure 8 tours. Ne peut pas être retiré | Centre Météo, après la crise de Groudon et Kyogre, avec Morphéo dans l'équipe |
 | **Lunettes de Pépé** | Lignée aux yeux dorés | Objet tenu. À sa première entrée, une fois par combat, le porteur lance Esprit Dragon tout seul : +1 Atq. Spé, +1 Vitesse, Dragon pur et Mystique | Battre le Voyageur au combat 10 (ou en revanche) avec Libégon doré encore debout |
-| **Rotomeca Ball** (nouvelle) | Tous | Capture garantie, comme une Master Ball. Marche avec le Snatcheur | Tous les Pokémon donnés par le Voyageur sont dedans. **Une vide se trouve à Là-Bas**, posée par terre au fond de La Faille, près de Necrozma |
+| **Rotomeca Ball** (nouvelle) | Tous | Capture garantie, comme une Master Ball. Marche avec le Snatcheur | Tous les Pokémon donnés par le Voyageur sont dedans. **Une vide se trouve à Là-Bas**, posée par terre au fond de La Faille, près de Necrozma. Une deuxième est donnée après le combat 11 |
 | **Shadow Ball** (nouvelle) | Pokémon Obscurs | Capture **x4** sur un Obscur, **x0,1** sur un Pokémon normal | Rare : 5 données par le professeur avec le Snatcheur, puis une par badge. Après la Ligue : **5000 Pokédollars l'unité**, vendue par un assistant du professeur, au labo |
 | **Patch Talent** | Tous | Donne le talent caché | En jeu, lieu à choisir |
 | **Toupie** | Spinda | Objet tenu. Attaque, Défense, Atq. Spé, Déf. Spé et Vitesse x1,5, **sauf une, tirée au hasard** à chaque entrée | Certains Spinda sauvages la portent (Route 113). Proposition : 5 % de chances |
-| **Pierre Dimensionnelle** | Pokémon à évolution impossible sur ce support | Fait évoluer à partir d'un certain niveau (règle ci-dessous) | Proposition : une offerte par le Voyageur avec Sepiatop, puis en vente à Nénucrique |
+| **Pierre Dimensionnelle** (affichée « Pierre Dimension ») | Pokémon à évolution impossible sur ce support | Fait évoluer à partir d'un certain niveau (règle ci-dessous) | Proposition : une offerte par le Voyageur avec Sepiatop, puis en vente à Nénucrique |
 | **999 pièces de Mordudor** | Mordudor | Le font évoluer en Gromago | **À chaque victoire contre la Ligue** : une Poké Ball par terre dans la chambre du joueur, avec une lettre la première fois |
 | **Partition Oubliée** | Meloetta | Change entre Gloire Passée et Forme Chant. Réutilisable, hors combat. Sans effet sur une Meloetta Obscure | Ancien directeur de Vergazon, contre un Pokémon au Ruban Artiste |
 
@@ -438,7 +464,7 @@ Méga-Empiflor : ordre PV / Atq / Déf / Atq. Spé / Déf. Spé / Vit.
 
 ### Principe
 
-- **10 combats** : un après chaque arène (8), un devant la Ligue, un super-boss après la Ligue.
+- **11 combats** : un après chaque arène (8), un devant la Ligue, un super-boss après la Ligue, et un dernier à Là-Bas, une fois **tous les Obscurs purifiés**.
 - **Toujours en double**, toujours **6 Pokémon**, toujours un peu plus relevé que l'arène.
 - À chaque combat, il joue le Pokémon qu'il va donner. Exception au combat 9 : Manaphy prend cette place, puisque Terapagos fait déjà partie de l'équipe.
 - Il se trouve à la sortie de la ville, soigne l'équipe avant le combat, et une défaite ne bloque pas l'histoire.
@@ -446,6 +472,7 @@ Méga-Empiflor : ordre PV / Atq / Déf / Atq. Spé / Déf. Spé / Vit.
 ### Composition
 
 - **Quatre fidèles** : lignée de Monorpale, Terapagos, Meltan, lignée de Chétiflor.
+- **Exception, le combat 11** : une équipe entièrement différente, sans les fidèles.
 - **Un invité** : semi-légendaire, Ultra-Chimère ou Paradoxe.
 - **Le cadeau** du combat.
 
@@ -474,6 +501,7 @@ Tous les Pokémon donnés sont dans une **Rotomeca Ball** et portent le **Ruban 
 | 8 | Juan | 46 | Type:0 (Prototype) | Katagami |
 | 9 | Devant la Ligue | - | **Terapagos** (il joue Manaphy) | Rugit-Lune |
 | 10 | Après la Ligue | - | **Meltan shiny** | Garde-de-Fer |
+| 11 | À Là-Bas, tous les Obscurs purifiés | - | **Six Pokémon et une Rotomeca Ball** | - |
 
 ### Évolution des fidèles
 
@@ -488,16 +516,16 @@ Tous les Pokémon donnés sont dans une **Rotomeca Ball** et portent le **Ruban 
 
 - **Empiflor méga-évolue** à chaque combat dès qu'il est Empiflor (combats 5 à 10).
 - **Melmetal est toujours Gigamax** (combats 9 et 10).
-- Aux combats 9 et 10, il utilise **toutes les mécaniques**, une par Pokémon :
+- Aux combats 9, 10 et 11, il utilise **toutes les mécaniques**, une par Pokémon :
 
-| Mécanique | Combat 9 | Combat 10 |
-|---|---|---|
-| Méga | Empiflor | Empiflor |
-| Gigamax | Melmetal | Melmetal |
-| Téracristal | Terapagos Stellaire | Hoopa Déchaîné, Téra Poison |
-| Capacité Z | Exagide, cristal Combat (Lame Sainte, 175) | Exagide, cristal Combat (Lame Sainte, 175) |
+| Mécanique | Combat 9 | Combat 10 | Combat 11 |
+|---|---|---|---|
+| Méga | Empiflor | Empiflor | Nigirigon, après le K.O. d'Oyacata |
+| Gigamax | Melmetal | Melmetal | Charmilly |
+| Téracristal | Terapagos Stellaire | Hoopa Déchaîné, Téra Poison | Météno, Téra Dragon |
+| Capacité Z | Exagide, cristal Combat (Lame Sainte, 175) | Exagide, cristal Combat (Lame Sainte, 175) | Deusolourdo, cristal Normal (Hyperceuse) |
 
-Ordre : Méga dès l'entrée, Z au premier K.O. possible, Gigamax en milieu de combat, Téracristal en dernier.
+Ordre, aux combats 9 et 10 : Méga dès l'entrée, Z au premier K.O. possible, Gigamax en milieu de combat, Téracristal en dernier.
 
 ### Équipes
 
@@ -641,6 +669,36 @@ Les Pokémon sont listés dans leur ordre d'entrée : les deux premiers ouvrent 
 | Melmetal *(Gigamax)* | 100 | Restes | Poing de Fer | Brave | 252 PV / 252 Att / 4 Déf Spé | Écrous d'Poing, Éboulement, Poing Glace, Abri |
 | Hoopa Déchaîné *(Téra Poison)* | 100 | Orbe Vie | Magicien | Naïf | 252 Att / 252 Vit / 4 Att Spé | Furie Dimension, Psyko, Détricanon, Abri |
 
+**Combat 11, à Là-Bas, une fois tous les Pokémon Obscurs purifiés** (IV 31)
+
+**Stratégie (proposée) :** Théffroyable attire les coups avec Poudre Fureur pendant que Météno lance Exuviation. Charmilly renforce un allié avec Nappage, qui donne +2 Att et +2 Atq. Spé. **Oyacata et Nigirigon sortent ensemble, en dernier** : Nigirigon entre dans sa bouche (Commandant), et Oyacata gagne +2 dans toutes ses stats.
+
+| Pokémon | Niv. | Objet | Talent | Nature | EV | Attaques |
+|---|---|---|---|---|---|---|
+| Théffroyable Forme Exceptionnelle | 100 | Herbe Mental | Aux Petits Soins | Calme | 252 PV / 252 Déf / 4 Déf Spé | Mortier Matcha, Poudre Fureur, Fontaine de Vie, Abri |
+| Météno *(Téra Dragon)* | 100 | Herbe Blanche | Bouclier-Carcan | Rigide | 252 Att / 252 Vit / 4 PV | Exuviation, Acrobatie, Téra Explosion, Abri |
+| Charmilly *(Gigamax)* | 100 | Baie Sitrus | Gluco-Voile | Modeste | 252 PV / 252 Att Spé / 4 Déf Spé | Éclat Magique, Nappage, Feu Ensorcelé, Abri |
+| Deusolourdo Forme Triple *(Z)* | 100 | Normazélite | Sérénité | Rigide | 252 PV / 252 Att / 4 Déf Spé | Hyperceuse, Éboulement, Regard Médusant, Abri |
+| Oyacata | 100 | Restes | Inconscient | Rigide | 252 PV / 252 Att / 4 Déf Spé | Aquatacle, Tacle Lourd, Séisme, Abri |
+| Nigirigon *(Méga)* | 100 | Nigirigonite | Commandant | Modeste | 252 Att Spé / 252 Vit / 4 PV | Ocroupi, Draco-Choc, Vent Glace, Abri |
+
+- **Méga-Nigirigon seulement quand Oyacata est K.O.** : il ressort de sa bouche, puis méga-évolue. Son talent devient Lavabo.
+- L'équipe, les mécaniques et les niveaux sont de Tommy. Objets, talents, natures, EV et attaques sont proposés, comme la capacité Z de Deusolourdo.
+
+**Récompenses, une seule fois** (dans des Rotomeca Balls, avec le Ruban Voyageur)
+
+- Une **Rotomeca Ball** vide
+- **Poltchageist Forme Onéreuse**, niv. 5, qui tient un **Bol Exceptionnel** pour évoluer
+- **Deusolourdo Forme Triple**, niv. 5
+- **Nigirigon**, niv. 5, une de ses trois formes au hasard, avec la **Nigirigonite**
+- **Oyacata**, niv. 5
+- **Crèmy**, niv. 5, avec le **gène Gigamax**
+- **Météno**, niv. 5, Téra **Dragon**
+
+Tous les autres ont le type Téra **Stellaire**.
+
+Les six connaissent **Coup Victoire** et **Coup du Voyageur** (section 5). C'est voulu très fort : c'est la récompense ultime. Le Voyageur, lui, n'utilise **pas** Coup du Voyageur. Météno téracristallisé le lance en type Dragon.
+
 ### Le rival du grand-père (fil rouge de la Libégon Édition)
 
 Le grand-père du joueur a défié le Voyageur toute sa vie, sans jamais gagner. Le joueur reprend ce duel avec le même Kraknoix. L'histoire d'Émeraude ne change pas : ce sont seulement des répliques.
@@ -697,7 +755,7 @@ Le grand-père du joueur a défié le Voyageur toute sa vie, sans jamais gagner.
 2. **Nénucrique, voie normale.** Gagner les concours jusqu'au rang Master et obtenir le Ruban Artiste.
 3. **Nénucrique, raccourci caché.** Trouver le Queulorior du musée, qui a déjà le ruban. Indices : un tableau à la peinture fraîche, des traces de pas colorées, un visiteur qui se plaint qu'un tableau change chaque jour.
 4. **Retour à Vergazon.** Avec Meloetta et un Pokémon au ruban, le directeur donne la Partition Oubliée.
-5. **Purification.** Meloetta étant Obscure, il faut la purifier au labo avant de pouvoir utiliser la Partition. Elle peut l'être avant ou après avoir obtenu la Partition.
+5. **Purification.** Meloetta étant Obscure, il faut la faire purifier par Célébi, au labo, avant de pouvoir utiliser la Partition. Elle peut l'être avant ou après avoir obtenu la Partition.
 
 Le jeu doit vérifier le **ruban**, pas l'espèce. Queulorior ne se donne qu'une fois.
 
@@ -818,7 +876,7 @@ Exceptions : les cadeaux du Voyageur (Phione, Type:0, Cosmog, Terapagos) et Melo
 | Pokémon | Lieu |
 |---|---|
 | Mew | Faraway Island, carte déjà présente dans Émeraude |
-| Celebi | Bois Clémenti |
+| Célébi | Labo de Bourg-en-Vol, dès le premier Obscur autre que Mordudor. Il **rejoint le joueur** une fois tous les Obscurs purifiés |
 | Jirachi | Site Météore |
 | Deoxys | Île Aurore |
 | Manaphy | Fonds marins, en Plongée |
@@ -856,9 +914,9 @@ Exceptions : les cadeaux du Voyageur (Phione, Type:0, Cosmog, Terapagos) et Melo
 - Des expériences ont eu lieu près de **Bourg-en-Vol**, la première ville du jeu.
 - **Premières zones** (Routes 101 à 104 et Bois Clémenti, déjà dans le code) : c'est le seul endroit où les Pokémon sauvages changent. On y trouve des Pokémon des autres générations.
 - **Reste de Hoenn** : les Pokémon sauvages d'Émeraude, sans Relicanth, Wailmer ni Wailord.
-- **Dresseurs aux Pokémon Obscurs** : de nouveaux dresseurs, répartis dans Hoenn, en utilisent. On les **capture pendant le combat**, comme dans Pokémon XD.
+- **Dresseurs aux Pokémon Obscurs** : des dresseurs déjà présents dans Émeraude et quelques nouveaux membres du Groupe Ombre, répartis dans Hoenn, en utilisent (voir le tableau). On les **capture pendant le combat**, comme dans Pokémon XD.
 - **Obscurs ratés** : ceux qu'on n'a pas réussi à capturer. **Un nouveau professeur**, dans le labo secret de Bourg-en-Vol, propose de l'affronter avec ces Pokémon pour retenter la capture.
-- **Rayquaza Obscur** : seul le **Libégon aux yeux dorés** permet de le purifier.
+- **Rayquaza et Sylveroy** : il faut un Kraknoix **aux yeux dorés**, ou une de ses évolutions, pour les purifier.
 
 **Déroulement**
 
@@ -904,20 +962,66 @@ Tant qu'il n'est pas purifié, un Pokémon Obscur :
 - Marcher avec lui dans l'équipe (un cran tous les 256 pas).
 - L'**appeler** quand il est en mode Retour.
 - Utiliser des **parfums**.
-- Le placer dans le **Purificateur**.
 
 **Mode Retour**
 
 - Sous le coup de l'émotion, l'Obscur se blesse à chaque fin de tour et peut désobéir si on lui demande une attaque non Obscure.
 - Il en sort quand on l'appelle, avec un parfum, ou tout seul.
 
-**Purificateur** (au labo du professeur)
+**La purification par Célébi** (comme dans Pokémon Colosseum)
 
-- Neuf chambres : un Obscur au centre, jusqu'à quatre Pokémon sains autour.
-- **Tempo** : vitesse à laquelle la jauge baisse pendant qu'on joue.
-- Il augmente si chaque Pokémon est super efficace sur le suivant, dans le sens horaire, et si celui qui fait face à l'Obscur l'est aussi sur lui.
-- Jauge vide : on revient au labo pour terminer la purification.
-- À la purification, les attaques Obscures sont remplacées, parfois par une attaque que le Pokémon n'apprend pas normalement.
+1. À la première visite au labo, le professeur donne Mordudor et **cherche encore un moyen de purifier** les Obscurs.
+2. Le joueur obtient un **premier autre Obscur**, n'importe lequel **sauf Mordudor**.
+3. Le professeur l'**appelle** : il a trouvé. C'est un **Célébi**, au labo, qui purifie les Pokémon Obscurs.
+4. On lui parle, on choisit un Pokémon de l'**équipe** ou du **PC**, et il le purifie.
+
+- **L'appel part même si le joueur n'est jamais allé au labo.** Il y découvre alors Mordudor et Célébi en même temps : prévoir un dialogue pour ce cas.
+- La jauge doit être **vide**, comme dans Colosseum. Sinon, Célébi refuse, avec un message.
+- À la purification, les attaques Obscures sont remplacées, et le Pokémon reçoit son attaque spéciale.
+- **Pas de Purificateur à la Pokémon XD** : ni chambres, ni Tempo.
+- **Célébi rejoint le joueur** une fois **tous les Pokémon Obscurs purifiés**.
+
+**Rayquaza et Sylveroy : il faut Kraknoix aux yeux dorés**
+
+- Célébi ne peut pas les purifier seul : un Kraknoix, Vibraninf ou Libégon **aux yeux dorés** doit être dans l'équipe.
+- **S'il a été relâché**, un autre peut être trouvé à **Là-Bas**. Il n'apparaît que dans ce cas, et on n'en a donc jamais deux.
+
+**L'Obscurs Dex** (comme le menu des Pokémon Obscurs de Colosseum)
+
+- Une entrée par Pokémon Obscur : **130** en tout (les 128 du tableau, plus Sylveroy et Mordudor).
+- Accessible depuis le **menu Start**, à tout moment.
+- Un Pokémon Obscur **ne peut jamais être relâché**, même Mordudor ou Meloetta.
+
+*Les états d'une entrée*
+
+| État | Affichage |
+|---|---|
+| **?** | Silhouette et « ? » : on ne sait rien |
+| **Vu** | Espèce, type et **lieu** où on l'a rencontré. Pas encore capturé |
+| **Raté** | Comme « Vu », avec la mention « chez le professeur » : il est à retenter au labo |
+| **Obscur** | Capturé et pas encore purifié : espèce, type, niveau, **lieu**, mention « Non purifié » |
+| **Purifié** | Comme « Obscur », avec la mention « Purifié » et l'**attaque spéciale** révélée |
+
+- Le **lieu** est un endroit (route, ville, bâtiment), jamais le nom d'un dresseur.
+- L'attaque spéciale reste cachée tant que le Pokémon n'est pas purifié : c'est une récompense.
+- Un compteur en haut de l'écran donne le **nombre de Pokémon purifiés sur 130**. C'est ce qui reste à faire avant le combat 11 et l'arrivée de Célébi.
+
+*Comment une entrée se débloque*
+
+- **Rencontre** : un Obscur croisé passe de « ? » à « Vu », **même sans l'aura** (sans Kraknoix aux yeux dorés, il devient alors « Raté » après le combat).
+- **Capture** : l'entrée passe à « Obscur », puis à « Purifié » à la purification.
+- **Le professeur** révèle les entrées manquantes (espèce et zone) par lots, **après chaque badge**. Ce sont les grosses révélations.
+- **Les planques des équipes adverses** contiennent des indices **bonus** : trouver un document révèle une ou plusieurs entrées.
+- **Mordudor** est débloqué à la première visite au labo, et **Meloetta** à sa réception à Vergazon.
+
+*Les exceptions*
+
+- **Rayquaza et Sylveroy** ne se débloquent **qu'à leur première apparition**, jamais par le professeur ni par les planques. Ça évite de spoiler l'intrigue.
+- Ils n'ont pas de lieu fixé d'avance : le dex affiche l'endroit où on les rencontre réellement.
+
+*Pour l'implémentation* (à vérifier)
+
+- Cinq états, donc **3 bits** par entrée, plus **1 octet** pour le lieu : environ **180 octets** de sauvegarde pour 130 entrées.
 
 **Type Obscur** : super efficace (x2) sur tout Pokémon non Obscur, peu efficace (x0,5) sur un Obscur.
 
@@ -989,8 +1093,7 @@ Noms et valeurs de Pokémon XD, d'après Pokébip et Poképédia.
 
 - Volé par le **Groupe Ombre** au Pilier Céleste, puis rendu Obscur.
 
-- Dans XD, il faut remplir les neuf chambres au Tempo maximum. Ici, **Libégon aux yeux dorés** remplace cette condition.
-- Proposition : le placer face à Rayquaza dans le Purificateur. Sans lui, la jauge ne bouge pas.
+- Célébi ne peut le purifier que si Kraknoix, Vibraninf ou Libégon **aux yeux dorés** est dans l'équipe.
 
 **Sylveroy Obscur, la source**
 
@@ -1020,6 +1123,7 @@ Noms et valeurs de Pokémon XD, d'après Pokébip et Poképédia.
 **Boost de boss (décidé)** : à son entrée, Attaque, Défense, Atq. Spé, Déf. Spé et Vitesse montent toutes d'un cran (x1,5), avec un message. Seulement pendant ce combat : le joueur ne l'a pas après la capture. Buée Noire, Bain de Smog et Inconscient permettent de le contrer.
 
 - **Explication** : Sylveroy crée des liens (il fait pousser les récoltes et s'unit à son destrier). Le Groupe Ombre a retourné ce pouvoir : il ferme les cœurs au lieu de les unir.
+- **Purification** : par Célébi, avec Kraknoix aux yeux dorés ou une de ses évolutions dans l'équipe.
 - **Après purification** : il redevient un Sylveroy normal et reçoit les **Rênes de l'Unité**, pour s'unir à Blizzeval ou Spectreval (680). Il remplace celui de la Route 123, où il ne reste que les deux chevaux.
 
 Les décisions encore à prendre sont dans la liste des tâches (section 14, étape D).
@@ -1105,6 +1209,9 @@ Comparaison avec `changements.md` (commit `cc2dbe94f3`, 30/12/2026).
 - Combat en double possible avec un seul Pokémon.
 - Rencontres des premières zones, avec des Pokémon d'autres générations.
 - Mystique, Esprit Dragon, Nectar Toxique, Kraknoix du grand-père.
+- Tous les talents et attaques des étapes 3 et 4, sauf leurs tests.
+- Les objets et évolutions de l'étape 6 (Pierre Dimensionnelle, anciens objets, Baromètre, Toupie, Obscur Ball, Rotomeca Ball), sauf leur distribution en jeu.
+- **Souvenir d'une Mère** s'affiche « Souvenir Mère » en jeu : 16 caractères au maximum.
 
 Le reste est dans la liste des tâches, en section 14.
 
@@ -1243,7 +1350,7 @@ La règle est donc déjà respectée partout. **Sans changement** : Bastien, Vol
 - Remplacer `[ ]` par `[x]` quand c'est fait.
 - Chaque étape finit par un **test** à passer avant de continuer.
 - Les tâches renvoient à la section qui contient les chiffres et les règles complètes.
-- Une tâche est rayée seulement si elle figure dans `changements.md` (commit `cc2dbe94f3`, 30/12/2026).
+- Une tâche est rayée seulement si elle est faite côté dev : `changements.md` (commit `cc2dbe94f3`, 30/12/2026), puis le document coché par Tommy le 30/12/2026.
 
 ### Étape 0. Déjà fait
 
@@ -1281,19 +1388,21 @@ La règle est donc déjà respectée partout. **Sans changement** : Bastien, Vol
 - [x] ~~D.14 **Sylveroy Obscur** (section 9) : types, talent, stats, lieu, purification, et celui de la Route 123.~~
 - [x] ~~D.15 **Revanches de la Ligue, version hardcore** : base validée (section 13). Équipes à faire.~~
 - [ ] D.16 **Patchs Talent** : où les trouver. Proposition : un vers le badge 5 ou 6, puis Zone de Combat et revanches de la Ligue. *Quand on veut*
+- [ ] D.17 **Obscurs avant le badge 5** : 18 prévus, mais presque seulement le désert et l'arène de Clémentiville pour les placer. Les garder tous, ou en décaler 9 après Norman, avec le Surf. *Avant l'étape 8*
+- [ ] D.18 **Marc et son Sylveroy** : il en a un normal, alors que Sylveroy est la source captive du Groupe Ombre. Même question que pour Aragon (D.6) : proposition, le remplacer par un autre restreint. *Avant l'étape 11*
 
 ### Étape 1. Fondations
 
 À faire tôt : ce qui touche à la sauvegarde casse les parties existantes si on le change plus tard.
 
 - [x] ~~1.1 **Sauvegarde des Pokémon** : prévoir la place pour l'état Obscur (oui ou non), la jauge de conscience, l'expérience et les EV mémorisés.~~
-- [ ] 1.2 **Sauvegarde de la partie** : prévoir la liste des Obscurs ratés, les neuf chambres du Purificateur, le nombre de combats de dresseurs gagnés, l'avancée du Voyageur.
+- [ ] 1.2 **Sauvegarde de la partie** : prévoir la liste des Obscurs ratés, les Obscurs **déjà purifiés** (130 cases oui ou non), le nombre de combats de dresseurs gagnés, l'avancée du Voyageur (11 combats), l'arrivée de Célébi et son don, et si le Kraknoix aux yeux dorés a été relâché.
 - [ ] 1.3 **Taille du sac** : vérifier qu'il accepte 999 exemplaires d'un objet. Sinon, prévoir un seul objet « Sac de 999 pièces ».
-- [ ] 1.4 **Formes à part**, à déclarer comme espèces ou formes :
+- [x] ~~1.4 **Formes à part**, à déclarer comme espèces ou formes :~~
   - ~~Kraknoix, Vibraninf et Libégon aux yeux dorés~~
-  - Meloetta Gloire Passée (deux apparences, selon le talent)
-  - Relicanth et Wailord, forme Gardien
-  - Queulorior du musée
+  - ~~Meloetta Gloire Passée (deux apparences, selon le talent)~~
+  - ~~Relicanth et Wailord, forme Gardien~~
+  - ~~Queulorior du musée~~
 - [ ] 1.5 **Points signalés dans `changements.md`** : `ITEM_BEAST_BALL` au Bois Clémenti, neige du premier combat liée à Heatran, `FLAG_DYNAMAX_BATTLE` activé dès le départ, descriptions d'Hydrotension, Trankiherb et Roussit.
 - [x] ~~1.6 **Stats** (section 7) : Mangriff, Séviper, Solaroc, Séléroc. Spinda garde les siennes.~~
 - [x] ~~1.7 **Attaques apprises** : Boutefeu pour Solaroc, Pouvoir Lunaire et Rayon Lune pour Séléroc.~~
@@ -1364,17 +1473,17 @@ Un seul effet chacun, sans gros changement du moteur.
 
 ### Étape 6. Objets et évolutions
 
-- [ ] 6.1 **Pierre Dimensionnelle** (section 6) : niveau d'origine s'il existe, sinon 30 pour un Pokémon de base et 45 s'il a déjà évolué une fois.
-- [ ] 6.2 **Liste complète** des Pokémon concernés, d'après ce que gère le moteur.
-- [ ] 6.3 **Coquiperl** : doit tenir Dent Océan ou Écaille Océan.
-- [ ] 6.4 **Exceptions** : Meltan (Voyageur) et Mordudor (999 pièces) n'utilisent pas la pierre.
-- [ ] 6.5 **Anciens objets d'évolution** : x1,2 sur un type, x1,3 pour le Pokémon associé.
-- [ ] 6.6 **Baromètre** (Morphéo) : effet, objet impossible à retirer.
-- [ ] 6.7 **Toupie** (Spinda) : cinq stats x1,5 sauf une, tirée au hasard à chaque entrée. Le message d'entrée indique laquelle. Sans effet sur un autre Pokémon. Portée par certains Spinda sauvages.
-- [ ] 6.8 **Test** : Sepiatop, Kadabra et Coquiperl évoluent au bon niveau, et pas avant.
-- [ ] 6.9 **Rotomeca Ball** : objet, visuel, animation, capture garantie. Tous les dons du Voyageur l'utilisent.
-- [ ] 6.10 **Shadow Ball** : x4 sur un Obscur, x0,1 sinon. Marche avec le Snatcheur en combat de dresseur, et chez le professeur. Don de 5, puis une par badge. Ne pas la confondre dans le code avec l'attaque Ball'Ombre (`MOVE_SHADOW_BALL`).
-- [ ] 6.11 **Master Ball et Rotomeca Ball** avec le Snatcheur : capture garantie d'un Obscur de dresseur.
+- [x] ~~6.1 **Pierre Dimensionnelle** (section 6) : niveau d'origine s'il existe, sinon 30 pour un Pokémon de base et 45 s'il a déjà évolué une fois.~~ *(nom affiché « Pierre Dimension » : limite de 20 caractères ; prix 5000 et icône provisoires ; nouvelle condition `IF_MIN_LEVEL`. Sepiatop et Dofin évoluent déjà par niveau dans le moteur, sans condition impossible : ils n'utilisent pas la pierre)*
+- [x] ~~6.2 **Liste complète** des Pokémon concernés, d'après ce que gère le moteur.~~ *(tout ce qui évoluait par échange ; Barpau n'évolue plus que par beauté ; voir `changements.md`)*
+- [x] ~~6.3 **Coquiperl** : doit tenir Dent Océan ou Écaille Océan.~~
+- [x] ~~6.4 **Exceptions** : Meltan (Voyageur) et Mordudor (999 pièces) n'utilisent pas la pierre.~~
+- [x] ~~6.5 **Anciens objets d'évolution** : x1,2 sur un type, x1,3 pour le Pokémon associé.~~
+- [x] ~~6.6 **Baromètre** (Morphéo) : effet, objet impossible à retirer.~~ *(bloqué en combat et dans le menu de l'équipe, pas encore depuis le PC ; pas encore distribué ; icône provisoire)*
+- [x] ~~6.7 **Toupie** (Spinda) : cinq stats x1,5 sauf une, tirée au hasard à chaque entrée. Le message d'entrée indique laquelle. Sans effet sur un autre Pokémon. Portée par certains Spinda sauvages.~~ *(5 % des Spinda sauvages ; icône provisoire)*
+- [x] ~~6.8 **Test** : Sepiatop, Kadabra et Coquiperl évoluent au bon niveau, et pas avant.~~
+- [x] ~~6.9 **Rotomeca Ball** : objet, visuel, animation, capture garantie. Tous les dons du Voyageur l'utilisent.~~ *(l'objet existait déjà ; les dons du Voyageur sont à l'étape 7)*
+- [x] ~~6.10 **Shadow Ball** : x4 sur un Obscur, x0,1 sinon. Marche avec le Snatcheur en combat de dresseur, et chez le professeur. Don de 5, puis une par badge. Ne pas la confondre dans le code avec l'attaque Ball'Ombre (`MOVE_SHADOW_BALL`).~~ *(dans le code : `ITEM_OBSCUR_BALL`. Les dons du professeur et la vente sont à l'étape 8)*
+- [x] ~~6.11 **Master Ball et Rotomeca Ball** avec le Snatcheur : capture garantie d'un Obscur de dresseur.~~
 
 ### Étape 7. Voyageur, combats 1 à 8
 
@@ -1410,11 +1519,11 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [ ] 8.10 **Parfums**.
 - [ ] 8.11 **Labo de Bourg-en-Vol** : carte, professeur. ~~Un PNJ provisoire le fait au Bois Clémenti (case 12, 34)~~ : le retirer ensuite.
 - [ ] 8.12 **Combat contre le professeur** : équipe créée à partir des ratés, aura toujours visible.
-- [ ] 8.13 **Purificateur** : neuf chambres, calcul du Tempo, interface.
+- [ ] 8.13 **Célébi au labo** : appel du professeur après le premier Obscur **autre que Mordudor** (capturé ou donné, Meloetta comprise), même sans être jamais allé au labo, choix d'un Pokémon de l'équipe ou du PC, purification si la jauge est vide. Rattacher le script de purification déjà écrit (`Purification_EventScript_Pierre`). Refus avec un message pour Rayquaza et Sylveroy sans Kraknoix aux yeux dorés.
 - [x] ~~8.14 **Purification** : expérience rendue, attaques remplacées, surnom possible.~~
 - [ ] 8.15 **Dresseurs Obscurs** placés dans Hoenn (`Shadow: N` dans `trainers.party`), d'après le tableau « Les 128 Pokémon Obscurs » : N est le numéro du tableau (2 à 128). Le Carvanha du Sbire, au Bois Clémenti, ne sert qu'aux tests : le retirer ensuite, avec le PNJ provisoire.
 - [ ] 8.16 **Premières zones** : compléter avec des Pokémon qu'aucun dresseur Obscur ne possède. Pas besoin de les avoir tous.
-- [ ] 8.17 **Test** : capturer un Obscur, en rater un autre, le récupérer chez le professeur, en purifier un du début à la fin.
+- [ ] 8.17 **Test** : capturer un Obscur, en rater un autre, le récupérer chez le professeur, en purifier un du début à la fin avec Célébi, depuis l'équipe puis depuis le PC.
 - [ ] 8.18 **Gène Gigamax** sur les douze Obscurs concernés (section 11). Attention : dans `trainers.party`, `Gigantamax: Yes` fait aussi Dynamaxer le Pokémon par le dresseur. Donner le gène sans déclencher le Dynamax, et vérifier qu'il reste après la capture, la purification et l'évolution.
 - [ ] 8.19 **130 Obscurs pour 128 numéros** : Meloetta et Mordudor sont donnés, Sylveroy est sauvage. Vérifier qu'ils n'ont pas besoin de `Shadow: N`. Il reste alors **127** Obscurs de dresseurs, donc un numéro libre.
 - [ ] 8.20 **Scène du « Pshit ! »** (Route 110) : professeur caché, deux appels, puis il vient vers le joueur. Don du Snatcheur et ouverture du labo. **Test** : répondre au 1er appel, au 2e, puis ignorer les deux ; vérifier aussi à vélo, et en faisant demi-tour vers Poivressel.
@@ -1447,9 +1556,11 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 **Vieux gardien et Regi**
 
 - [ ] 10.6 **Retirer** Relicanth, Wailmer et Wailord des rencontres sauvages, remplacer leurs places, mettre à jour les zones du Pokédex.
-- [ ] 10.7 **Combat du gardien** à Pacifiville, puis don des deux formes Gardien.
+- [ ] 10.7 **Combat du gardien** à Pacifiville, puis don des deux formes Gardien, avec Sceau Ancien déjà appris.
 - [ ] 10.8 **IA du gardien** : ne jamais relancer Distorsion, utiliser Coup d'Main sur Giclédo.
 - [ ] 10.9 **Œufs de secours** : Relicanth et Wailmer de base, si le joueur n'en a plus aucun.
+- [ ] 10.9 bis **Sceau Ancien** : l'attaque, sa limite d'une fois par combat pour l'équipe, et un message. **Test** : une deuxième utilisation par l'autre gardien échoue, et Garde Large bloque l'Aria de l'Écume de l'allié.
+- [ ] 10.9 ter **Attaques propres des deux Gardiens** (section 3), au niveau 1 et aux niveaux 50 à 60. Leur talent est déjà fait (3.11).
 - [ ] 10.10 **Salle scellée** : vérifie l'espèce, pas la forme.
 
 **Légendaires avant la Ligue**
@@ -1483,7 +1594,7 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [ ] 11.3 **Ère Glaciaire** : 80 de puissance, pose la neige.
 - [ ] 11.4 **Spectra** (section 13) : Noctunoir et Giratina Origine, gardés pour la fin par l'IA.
 - [ ] 11.5 **Glacia** (section 13) : nouveau Kyurem.
-- [ ] 11.6 **Aragon** : selon D.6.
+- [ ] 11.6 **Aragon** selon D.6, et **Marc** selon D.18.
 - [ ] 11.7 **Quatre mécaniques dans un même combat** : vérifier qu'un dresseur peut les utiliser une fois chacune, et pas toutes au premier tour.
 - [ ] 11.8 **Voyageur, combat 9** à Éternara : don de Terapagos. L'IA sort Exagide et Melmetal avant lui.
 - [ ] 11.9 **Teratype et Nectar Toxique** : Poison contre Acier reste à x2, table inversée ou non.
@@ -1516,7 +1627,7 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [ ] 12.13 **Les autres légendaires** du tableau « Après la Ligue », avec le script commun.
 - [ ] 12.14 **Fabuleux** du tableau de la section 9.
 - [ ] 12.15 **Fusions** : objets pour Kyurem et Necrozma.
-- [ ] 12.16 **Rayquaza Obscur** : récupération selon D.8, puis purification possible seulement avec Libégon doré dans le Purificateur.
+- [ ] 12.16 **Rayquaza Obscur** : récupération selon D.8, puis purification par Célébi, seulement avec un Kraknoix aux yeux dorés ou une de ses évolutions dans l'équipe.
 - [ ] 12.17 **Arceus**, en tout dernier.
 
 **Fin du Voyageur**
@@ -1536,8 +1647,14 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [ ] 12.27 **Sylveroy Obscur** : nouvelle forme (visuel, stats, talent), combat **sauvage**, à battre avant de le capturer, puis purification (retour en Sylveroy normal, don des Rênes de l'Unité). Attention au nom : `SPECIES_CALYREX_SHADOW` existe déjà, c'est sa forme avec Spectreval.
 - [ ] 12.28 **Aura Obscure** : x1,2 sur les attaques Obscures du porteur. **Règle du combat de boss** : Méga, Z, Dynamax et Téracristal bloqués pour le joueur et pour l'IA, seulement dans ce combat, avec un message au début. **Boost de boss** : +1 à toutes ses stats à l'entrée, une seule fois, avec `settotemboost` (Sylveroy envoyé en premier). Soigner l'équipe avant ce combat.
 - [ ] 12.29 **Revanches hardcore de la Ligue** (section 13) : deux équipes par dresseur, niveaux qui montent de 5 à chaque victoire, objets interdits en combat.
-- [ ] 12.30 **Rotomeca Ball** à placer à Là-Bas, au fond de La Faille, une seule.
+- [ ] 12.30 **Rotomeca Ball** à placer à Là-Bas, au fond de La Faille, une seule. L'autre vient du combat 11 (12.34).
 - [ ] 12.31 **Assistant du professeur** : vend la Shadow Ball 5000 Pokédollars, après la Ligue.
+- [ ] 12.32 **Combat 11 du Voyageur** à Là-Bas. Condition : les 130 Obscurs purifiés **au moins une fois** (compter les purifications, pas les Pokémon possédés, au cas où l'un d'eux serait relâché).
+- [ ] 12.33 **Nigirigon et Oyacata** : dernières places de l'équipe, sortis ensemble. Méga seulement après le K.O. d'Oyacata.
+- [ ] 12.34 **Récompenses du combat 11** : six Pokémon et une Rotomeca Ball, une seule fois, Téra Dragon pour Météno et Téra Stellaire pour les cinq autres, avec envoi au PC si l'équipe est pleine.
+- [ ] 12.35 **Coup du Voyageur** : puissance copiée sur la plus forte des autres attaques, type du lanceur, ignore hausses, murs, abris et clones. **Test** : avec Coup Victoire, sans lui, sans autre attaque offensive, et contre Abri, Protection, Clonage et Reflet.
+- [ ] 12.36 **Célébi rejoint le joueur** quand les 130 Obscurs sont purifiés, une seule fois.
+- [ ] 12.37 **Kraknoix aux yeux dorés de secours**, à Là-Bas : seulement si le premier a été relâché. **Test** : le relâcher, le retrouver, et vérifier qu'il n'apparaît pas quand on l'a encore dans l'équipe, au PC ou à la Pension.
 
 ### Étape 13. Finitions
 
