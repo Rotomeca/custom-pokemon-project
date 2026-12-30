@@ -134,7 +134,7 @@ struct
     {1, 1, VICTORY_RIBBON,       FALSE},
     {1, 1, ARTIST_RIBBON,        FALSE},
     {1, 1, EFFORT_RIBBON,        FALSE},
-    {1, 1, MARINE_RIBBON,        TRUE},
+    {1, 1, TRAVELER_RIBBON,        TRUE},
     {1, 1, LAND_RIBBON,          TRUE},
     {1, 1, SKY_RIBBON,           TRUE},
     {1, 1, COUNTRY_RIBBON,       TRUE},
@@ -833,6 +833,12 @@ static void PrintRibbonNameAndDescription(struct Pokenav_RibbonsSummaryMenu *men
         for (i = 0; i < 2; i++)
             AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, (i * 16) + 1, color, TEXT_SKIP_DRAW, gRibbonDescriptionPointers[ribbonId][i]);
     }
+    else if (ribbonId == TRAVELER_RIBBON)
+    {
+        // Ruban Voyageur : nom et description fixes, indépendants de giftRibbons
+        AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 1, color, TEXT_SKIP_DRAW, gGiftRibbonDescriptionPart1_Traveler);
+        AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 17, color, TEXT_SKIP_DRAW, gGiftRibbonDescriptionPart2_Traveler);
+    }
     else
     {
         // ribbonId here is one of the 'gift' ribbon slots, used to read
@@ -1122,7 +1128,7 @@ struct
     [VICTORY_RIBBON]       = { RIBBONGFX_VICTORY,        TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_1)},
     [ARTIST_RIBBON]        = { RIBBONGFX_ARTIST,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
     [EFFORT_RIBBON]        = { RIBBONGFX_EFFORT,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
-    [MARINE_RIBBON]        = { RIBBONGFX_GIFT_1,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
+    [TRAVELER_RIBBON]        = { RIBBONGFX_GIFT_1,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
     [LAND_RIBBON]          = { RIBBONGFX_GIFT_1,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
     [SKY_RIBBON]           = { RIBBONGFX_GIFT_1,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
     [COUNTRY_RIBBON]       = { RIBBONGFX_GIFT_2,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},

@@ -2280,6 +2280,41 @@ void AnimTask_SetTargetToEffectBattler(u8 taskId)
 #define sPhase  data[1] // For encircling stars
 #define sTimer  data[1] // For diagnoal stars
 
+#define TRAVELER_GLOW_COLOR RGB(31, 24, 0) // doré
+#define TRAVELER_GLOW_MAX   10                 // intensité max du mélange (0 à 16)
+#define TRAVELER_GLOW_STEP  4                  // 256 / 4 = 64 images, deux pulsations
+
+#define tGlowPhase data[2]
+
+// Lueur dorée à l'entrée d'un Pokémon portant le Ruban Voyageur.
+static void Task_TravelerGlow(u8 taskId)
+{
+    enum BattlerId battler = gTasks[taskId].tBattler;
+    u32 paletteOffset = OBJ_PLTT_ID(battler);
+
+    // Attend la fin des particules de la Ball
+    if (gBattleSpritesDataPtr->animationData->numBallParticles)
+        return;
+
+    if (gTasks[taskId].tGlowPhase < 256)
+    {
+        s32 coeff = Sin(gTasks[taskId].tGlowPhase, TRAVELER_GLOW_MAX);
+
+        if (coeff < 0)
+            coeff = -coeff;
+        BlendPalette(paletteOffset, 16, coeff, TRAVELER_GLOW_COLOR);
+        gTasks[taskId].tGlowPhase += TRAVELER_GLOW_STEP;
+        return;
+    }
+
+    // Restaure la palette d'origine
+    BlendPalette(paletteOffset, 16, 0, TRAVELER_GLOW_COLOR);
+    gBattleSpritesDataPtr->healthBoxesData[battler].finishedShinyMonAnim = TRUE;
+    DestroyTask(taskId);
+}
+
+#undef tGlowPhase
+
 void TryShinyAnimation(enum BattlerId battler, struct Pokemon *mon)
 {
     bool8 isShiny;
@@ -2308,6 +2343,14 @@ void TryShinyAnimation(enum BattlerId battler, struct Pokemon *mon)
             gTasks[taskDgnl].tBattler = battler;
             gTasks[taskCirc].tStarMove = SHINY_STAR_ENCIRCLE;
             gTasks[taskDgnl].tStarMove = SHINY_STAR_DIAGONAL;
+            return;
+        }
+        // Le scintillement shiny prime sur la lueur du Ruban Voyageur
+        else if (GetMonData(mon, MON_DATA_TRAVELER_RIBBON))
+        {
+            u8 taskGlow = CreateTask(Task_TravelerGlow, 10);
+
+            gTasks[taskGlow].tBattler = battler;
             return;
         }
     }

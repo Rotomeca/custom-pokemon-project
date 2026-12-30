@@ -130,7 +130,7 @@ enum __attribute__((packed)) Stat
 #define VICTORY_RIBBON       22
 #define ARTIST_RIBBON        23
 #define EFFORT_RIBBON        24
-#define MARINE_RIBBON        25
+#define TRAVELER_RIBBON        25
 #define LAND_RIBBON          26
 #define SKY_RIBBON           27
 #define COUNTRY_RIBBON       28
@@ -138,7 +138,7 @@ enum __attribute__((packed)) Stat
 #define EARTH_RIBBON         30
 #define WORLD_RIBBON         31
 
-#define FIRST_GIFT_RIBBON MARINE_RIBBON
+#define FIRST_GIFT_RIBBON TRAVELER_RIBBON
 #define LAST_GIFT_RIBBON  WORLD_RIBBON
 #define NUM_GIFT_RIBBONS  (1 + LAST_GIFT_RIBBON - FIRST_GIFT_RIBBON)
 
