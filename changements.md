@@ -212,6 +212,28 @@ Elle remplace l'échange. Comme une pierre d'évolution, elle s'utilise depuis l
 - Il ne reste aucune évolution par échange dans les données.
 - **Exceptions** : Meltan (le Voyageur le fera évoluer) n'a aucune évolution par pierre. Mordudor (les deux formes) évolue seulement avec 999 pièces de Mordudor dans le sac (déjà le cas dans les données, vérifié par un test ; le sac accepte bien 999 exemplaires).
 
+### Anciens objets d'évolution
+
+Ils ne servent plus à évoluer. Tenus, ils donnent **x1,2** à un type pour n'importe quel porteur, et **x1,3** au Pokémon qu'ils faisaient évoluer (même effet que les objets de type classiques, la puissance de la capacité est multipliée).
+
+| Objet | Type | x1,3 pour |
+|---|---|---|
+| Peau Métal | Acier | Steelix, Cizayox |
+| Écaille Draco | Dragon | Hyporoi |
+| Électriseur | Électrik | Élekable |
+| Magmariseur | Feu | Maganon |
+| Tissu Fauche | Spectre | Noctunoir |
+| Protecteur | Roche | Rhinastoc |
+| Améliorator | Normal | Porygon2 |
+| CD Douteux | Normal | Porygon-Z |
+| Sachet Senteur | Fée | Cocotine |
+| Chantibonbon | Fée | Cupcanaille |
+| Bel'Écaille | Eau | Milobellus |
+
+- **Roche Royale** garde son effet (peut apeurer).
+- **Dent Océan** et **Écaille Océan** gardent leur effet sur Coquiperl, plus **x1,3 sur l'Eau** pour Serpang (Dent) et Rosabyss (Écaille). Pas de bonus pour les autres Pokémon.
+- Les descriptions des objets sont mises à jour. Les objets ne sont plus utilisables pour évoluer (ils ne l'étaient déjà pas depuis le sac, `I_USE_EVO_HELD_ITEMS_FROM_BAG` est à FALSE).
+
 ## 6. Équilibrage de Pokémon existants
 
 | Pokémon | Changement |

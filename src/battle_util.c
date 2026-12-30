@@ -6949,6 +6949,28 @@ static inline u32 CalcMoveBasePower(struct DamageContext *ctx)
     return basePower;
 }
 
+// Anciens objets d'évolution : ils ne font plus évoluer. Tenus, ils donnent x1,2 à un type (effet de type
+// classique), et x1,3 au Pokémon qu'ils faisaient évoluer.
+static bool32 IsOldEvolutionItemFavorite(enum Item item, enum Species species)
+{
+    species = GET_BASE_SPECIES_ID(species);
+    switch (item)
+    {
+    case ITEM_METAL_COAT:    return species == SPECIES_STEELIX || species == SPECIES_SCIZOR;
+    case ITEM_DRAGON_SCALE:  return species == SPECIES_KINGDRA;
+    case ITEM_ELECTIRIZER:   return species == SPECIES_ELECTIVIRE;
+    case ITEM_MAGMARIZER:    return species == SPECIES_MAGMORTAR;
+    case ITEM_REAPER_CLOTH:  return species == SPECIES_DUSKNOIR;
+    case ITEM_PROTECTOR:     return species == SPECIES_RHYPERIOR;
+    case ITEM_UPGRADE:       return species == SPECIES_PORYGON2;
+    case ITEM_DUBIOUS_DISC:  return species == SPECIES_PORYGON_Z;
+    case ITEM_SACHET:        return species == SPECIES_AROMATISSE;
+    case ITEM_WHIPPED_DREAM: return species == SPECIES_SLURPUFF;
+    case ITEM_PRISM_SCALE:   return species == SPECIES_MILOTIC;
+    default:                 return FALSE;
+    }
+}
+
 static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
 {
     u32 holdEffectParamAtk;
@@ -7243,7 +7265,21 @@ static inline u32 CalcMoveBasePowerAfterModifiers(struct DamageContext *ctx)
     case HOLD_EFFECT_TYPE_POWER:
     case HOLD_EFFECT_PLATE:
         if (moveType == GetItemSecondaryId(gBattleMons[battlerAtk].item))
-            modifier = uq4_12_multiply(modifier, holdEffectModifier);
+        {
+            if (ctx->holdEffects[ctx->battlerAtk] == HOLD_EFFECT_TYPE_POWER
+             && IsOldEvolutionItemFavorite(gBattleMons[battlerAtk].item, gBattleMons[battlerAtk].species))
+                modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+            else
+                modifier = uq4_12_multiply(modifier, holdEffectModifier);
+        }
+        break;
+    case HOLD_EFFECT_DEEP_SEA_TOOTH:
+        if (GET_BASE_SPECIES_ID(gBattleMons[battlerAtk].species) == SPECIES_HUNTAIL && moveType == TYPE_WATER)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
+        break;
+    case HOLD_EFFECT_DEEP_SEA_SCALE:
+        if (GET_BASE_SPECIES_ID(gBattleMons[battlerAtk].species) == SPECIES_GOREBYSS && moveType == TYPE_WATER)
+            modifier = uq4_12_multiply(modifier, UQ_4_12(1.3));
         break;
     case HOLD_EFFECT_PUNCHING_GLOVE:
         if (IsPunchingMove(move))

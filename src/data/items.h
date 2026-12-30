@@ -4853,18 +4853,20 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Écaille Draco"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
-        .holdEffectParam = 10,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Une écaille épaisse et dure\n"
-            "tenue parfois par les\n"
-            "Pokémon de type Dragon\n"
-            "quand ils sont attrapés."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Dragon. Encore plus\n"
+            "fort pour Hyporoi."
         ),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
         .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
+        .secondaryId = TYPE_DRAGON,
         .flingPower = 30,
         .iconPic = gItemIcon_DragonScale,
         .iconPalette = gItemIconPalette_DragonScale,
@@ -4874,17 +4876,20 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Améliorator"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Un dispositif transparent\n"
-            "rempli de données diverses\n"
-            "et variées. Fabriqué par la\n"
-            "Sylphe SARL."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Normal. Encore plus\n"
+            "fort pour Porygon2."
         ),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
         .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
+        .secondaryId = TYPE_NORMAL,
         .flingPower = 30,
         .iconPic = gItemIcon_Upgrade,
         .iconPalette = gItemIconPalette_Upgrade,
@@ -4894,16 +4899,20 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Protecteur"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Objet protecteur très dur\n"
-            "et très lourd, apprécié d'un\n"
-            "certain Pokémon."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Roche. Encore plus\n"
+            "fort pour Rhinastoc."
         ),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
         .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
+        .secondaryId = TYPE_ROCK,
         .flingPower = 80,
         .iconPic = gItemIcon_Protector,
         .iconPalette = gItemIconPalette_Protector,
@@ -4913,17 +4922,20 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Électriseur"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Une boîte remplie d'une\n"
-            "énorme quantité d'énergie\n"
-            "électrique. Appréciée d'un\n"
-            "certain Pokémon."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Électrik. Encore plus\n"
+            "fort pour Élekable."
         ),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
         .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
+        .secondaryId = TYPE_ELECTRIC,
         .flingPower = 80,
         .iconPic = gItemIcon_Electirizer,
         .iconPalette = gItemIconPalette_Electirizer,
@@ -4933,17 +4945,20 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Magmariseur"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Une boîte remplie d'une\n"
-            "énorme quantité d'énergie\n"
-            "magmatique. Appréciée d'un\n"
-            "certain Pokémon."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Feu. Encore plus\n"
+            "fort pour Maganon."
         ),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
         .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
+        .secondaryId = TYPE_FIRE,
         .flingPower = 80,
         .iconPic = gItemIcon_Magmarizer,
         .iconPalette = gItemIconPalette_Magmarizer,
@@ -4953,16 +4968,20 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("CD Douteux"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Appareil transparent rempli\n"
-            "de données douteuses. Son\n"
-            "fabricant n'est pas connu."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Normal. Encore plus\n"
+            "fort pour Porygon-Z."
         ),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
         .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
+        .secondaryId = TYPE_NORMAL,
         .flingPower = 50,
         .iconPic = gItemIcon_DubiousDisc,
         .iconPalette = gItemIconPalette_DubiousDisc,
@@ -4972,18 +4991,20 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Tissu Fauche"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Un tissu imprégné d'une\n"
-            "énergie spirituelle\n"
-            "horriblement puissante.\n"
-            "Apprécié d'un certain\n"
-            "Pokémon."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Spectre. Encore plus\n"
+            "fort pour Noctunoir."
         ),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
         .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
+        .secondaryId = TYPE_GHOST,
         .flingPower = 10,
         .iconPic = gItemIcon_ReaperCloth,
         .iconPalette = gItemIconPalette_ReaperCloth,
@@ -4999,17 +5020,20 @@ const struct ItemInfo gItemsInfo[] =
     #else
         .price = 500,
     #endif
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Une écaille étrange qui fait\n"
-            "évoluer certaines espèces\n"
-            "de Pokémon. Elle a une\n"
-            "couleur arc-en-ciel."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Eau. Encore plus\n"
+            "fort pour Milobellus."
         ),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
         .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
+        .secondaryId = TYPE_WATER,
         .flingPower = 30,
         .iconPic = gItemIcon_PrismScale,
         .iconPalette = gItemIconPalette_PrismScale,
@@ -5019,17 +5043,20 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Chantibonbon"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Une crème sucrée qui fond\n"
-            "dans la bouche, légère comme\n"
-            "un nuage. Elle est appréciée\n"
-            "d'un certain Pokémon."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Fée. Encore plus\n"
+            "fort pour Cupcanaille."
         ),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
         .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
+        .secondaryId = TYPE_FAIRY,
         .flingPower = 80,
         .iconPic = gItemIcon_WhippedDream,
         .iconPalette = gItemIconPalette_WhippedDream,
@@ -5039,18 +5066,20 @@ const struct ItemInfo gItemsInfo[] =
     {
         .name = ITEM_NAME("Sachet Senteur"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
+        .holdEffect = HOLD_EFFECT_TYPE_POWER,
+        .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Un sachet d'herbes et\n"
-            "d'épices, au parfum trop\n"
-            "marqué pour beaucoup, mais\n"
-            "néanmoins apprécié d'un\n"
-            "certain Pokémon."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Fée. Encore plus\n"
+            "fort pour Cocotine."
         ),
         .pocket = POCKET_ITEMS,
-        .sortType = ITEM_TYPE_EVOLUTION_ITEM,
+        .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
         .fieldUseFunc = EVO_HELD_ITEM_FIELD_FUNC,
         .effect = gItemEffect_EvoItem,
+        .secondaryId = TYPE_FAIRY,
         .flingPower = 80,
         .iconPic = gItemIcon_Sachet,
         .iconPalette = gItemIconPalette_Sachet,
@@ -9367,9 +9396,10 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_DEEP_SEA_SCALE,
         .description = COMPOUND_STRING(
             "Objet à faire tenir à\n"
-            "Coquiperl. Écaille de couleur\n"
-            "rose montant sa Défense\n"
-            "Spéciale."
+            "Coquiperl. Écaille rose\n"
+            "montant sa Déf. Spé.\n"
+            "Les capacités Eau de\n"
+            "Rosabyss gagnent en force."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
@@ -9389,9 +9419,10 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_DEEP_SEA_TOOTH,
         .description = COMPOUND_STRING(
             "Objet à faire tenir à\n"
-            "Coquiperl. Dent de couleur\n"
-            "argent montant son Attaque\n"
-            "Spéciale."
+            "Coquiperl. Dent argentée\n"
+            "montant son Atq. Spé.\n"
+            "Les capacités Eau de\n"
+            "Serpang gagnent en force."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
@@ -10325,10 +10356,10 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Objet à tenir. Pellicule\n"
-            "métallique spéciale qui monte\n"
-            "la puissance des capacités\n"
-            "de type Acier."
+            "Objet à tenir. Monte la\n"
+            "puissance des capacités\n"
+            "de type Acier. Encore plus\n"
+            "fort pour Steelix et Cizayox."
         ),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
