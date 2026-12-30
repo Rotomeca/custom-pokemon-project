@@ -80,7 +80,7 @@ SINGLE_BATTLE_TEST("Full Moon boosts Ghost, Dark and Moonblast by 1.3x and weake
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, weatherMove); }
-        TURN { MOVE(player, move); }
+        TURN { MOVE(player, move, WITH_RNG(RNG_DAMAGE_MODIFIER, 0)); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, move, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
@@ -125,13 +125,17 @@ SINGLE_BATTLE_TEST("Full Moon Weather Ball is Ghost and Dark at once: 2x power, 
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(player, weatherMove); }
-        TURN { MOVE(player, MOVE_WEATHER_BALL); }
+        TURN { MOVE(player, MOVE_WEATHER_BALL, WITH_RNG(RNG_DAMAGE_MODIFIER, 0)); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_WEATHER_BALL, player);
         HP_BAR(opponent, captureDamage: &results[i].damage);
     } FINALLY {
-        // Double puissance x4 (Spectre et Ténèbres sur Psy) x1.3 (Pleine Lune, une seule fois)
-        EXPECT_MUL_EQ(results[0].damage, Q_4_12(10.4), results[1].damage);
+        // Double puissance x4 (Spectre et Ténèbres sur Psy) x1.3 (Pleine Lune, une seule fois).
+        // Q_4_12(10.4) déborde de EXPECT_MUL_EQ (max 7.999), et la puissance doublée n'est pas exactement
+        // un x2 sur les dégâts (arrondis). On encadre donc le rapport : sans Pleine Lune x1.3 il vaudrait 8,
+        // avec le bonus compté deux fois 13.5.
+        EXPECT_GE(results[1].damage, results[0].damage * 10);
+        EXPECT_LE(results[1].damage, results[0].damage * 105 / 10);
     }
 }
 
@@ -143,7 +147,7 @@ SINGLE_BATTLE_TEST("Full Moon Weather Ball doesn't affect Normal-type Pokémon")
         OPPONENT(SPECIES_SNORLAX);
     } WHEN {
         TURN { MOVE(player, MOVE_PLEINE_LUNE); }
-        TURN { MOVE(player, MOVE_WEATHER_BALL); }
+        TURN { MOVE(player, MOVE_WEATHER_BALL, WITH_RNG(RNG_DAMAGE_MODIFIER, 0)); }
     } SCENE {
         ANIMATION(ANIM_TYPE_MOVE, MOVE_PLEINE_LUNE, player);
         NOT ANIMATION(ANIM_TYPE_MOVE, MOVE_WEATHER_BALL, player);
@@ -196,7 +200,7 @@ SINGLE_BATTLE_TEST("Full Moon makes Synthesis and Morning Sun recover 1/4 of the
         OPPONENT(SPECIES_WOBBUFFET);
     } WHEN {
         TURN { MOVE(opponent, MOVE_PLEINE_LUNE); }
-        TURN { MOVE(player, move); }
+        TURN { MOVE(player, move, WITH_RNG(RNG_DAMAGE_MODIFIER, 0)); }
     } SCENE {
         HP_BAR(player, damage: -(400 / 4));
     }
