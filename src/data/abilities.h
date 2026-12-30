@@ -3696,4 +3696,15 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         ),
         .aiRating = 6,
     },
+
+    // Grâce Apaisante : à l'entrée, remet à zéro les stats de tous les Pokémon sur le terrain
+    [ABILITY_GRACE_APAISANTE] =
+    {
+        .name = _("Grâce Apaisante"),
+        .description = COMPOUND_STRING(
+            "À l'entrée, annule tous les\n"
+            "changements de stats du terrain."
+        ),
+        .aiRating = 5,
+    },
 };

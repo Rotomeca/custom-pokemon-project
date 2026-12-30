@@ -1329,7 +1329,7 @@ Un seul effet chacun, sans gros changement du moteur.
 - [ ] 3.4 **Pas Titubant** (Spinda) : 30 % d'esquive, jamais deux fois de suite.
 - [ ] 3.5 **Rancune Tenace** (Branette) : x1,5 contre le dernier Pokémon qui l'a blessée avec une attaque.
 - [ ] 3.6 **Passeur d'Âmes** (Noctunoir) : 25 % de PV à chaque K.O. sur le terrain.
-- [ ] 3.7 **Grâce Apaisante** (Milobellus, caché) : remet toutes les stats à zéro à l'entrée, alliés compris.
+- [x] ~~3.7 **Grâce Apaisante** (Milobellus, caché) : remet toutes les stats à zéro à l'entrée, alliés compris.~~
 - [ ] 3.8 **Souvenir d'une Mère** (Osselait et Ossatueur, caché) : survit une fois avec 1 PV, +1 Attaque.
 - [ ] 3.9 **Auréole** (Munja, caché) : bloque la première attaque, immunité aux dégâts indirects.
 - [x] ~~3.10 **Admiration et Cœur Tendre** (Lovdisc).~~

@@ -3238,6 +3238,25 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_GRACE_APAISANTE:
+            if (shouldAbilityTrigger)
+            {
+                bool32 anyReset = FALSE;
+
+                for (enum BattlerId i = 0; i < gBattlersCount; i++)
+                {
+                    if (IsBattlerAlive(i) && TryResetBattlerStatChanges(i))
+                        anyReset = TRUE;
+                }
+
+                if (anyReset)
+                {
+                    gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_SWITCHIN_GRACE_APAISANTE;
+                    BattleScriptCall(BattleScript_SwitchInAbilityMsg);
+                    effect++;
+                }
+            }
+            break;
         case ABILITY_PASTEL_VEIL:
             if (shouldAbilityTrigger)
             {
