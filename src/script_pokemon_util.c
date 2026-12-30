@@ -743,7 +743,7 @@ u16 GiveVoyageurSepiatop(void)
     static const enum Move sMoves[MAX_MON_MOVES] = {MOVE_PSYBEAM, MOVE_PECK, MOVE_HYPNOSIS, MOVE_PROTECT};
     struct Pokemon mon;
     enum PokeBall ball = BALL_ROTOMECA;
-    enum Item item = ITEM_ABILITY_PATCH;
+    enum Item item = ITEM_ABILITY_CAPSULE;
     u8 otGender = MALE;
     u8 abilityNum = 0; // Contestation
     u8 ribbon = TRUE;
