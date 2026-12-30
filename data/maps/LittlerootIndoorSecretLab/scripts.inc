@@ -53,6 +53,16 @@ LittlerootIndoorSecretLab_EventScript_CombatProfesseur::
 	msgbox LittlerootIndoorSecretLab_Text_ApresCombat, MSGBOX_DEFAULT
 	goto LittlerootIndoorSecretLab_EventScript_ProfesseurFin
 
+@ Célébi purifie les Pokémon Obscurs dont la jauge est vide (équipe ou PC).
+LittlerootIndoorSecretLab_EventScript_Celebi::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_CELEBI, CRY_MODE_NORMAL
+	msgbox LittlerootIndoorSecretLab_Text_Celebi, MSGBOX_DEFAULT
+	waitmoncry
+	goto Purification_EventScript_Choisir
+
 LittlerootIndoorSecretLab_EventScript_ProfesseurFin::
 	applymovement LOCALID_SECRET_LAB_PROFESSEUR, Common_Movement_FaceDown
 	waitmovement 0
@@ -197,6 +207,9 @@ LittlerootIndoorSecretLab_Text_ProfesseurRappel:
 	.string "Je cherche toujours comment purifier\n"
 	.string "les POKéMON OBSCURS.\p"
 	.string "Reviens me voir avec eux.$"
+
+LittlerootIndoorSecretLab_Text_Celebi:
+	.string "CÉLÉBI: Biii!$"
 
 LittlerootIndoorSecretLab_Text_ProposeCombat:
 	.string "Des POKéMON OBSCURS t'ont échappé.\n"

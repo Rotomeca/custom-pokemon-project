@@ -394,22 +394,52 @@ void PurifyMon(struct Pokemon *mon)
 }
 
 // gSpecialVar_0x8004 : emplacement choisi avec ChoosePartyMon.
+// Le Pokémon choisi par chooseboxmon : dans l'équipe, ou dans le PC.
+static bool32 IsChosenMonInParty(void)
+{
+    return gSpecialVar_0x8004 < PARTY_SIZE;
+}
+
+u16 GetPurifyBlockReason(void)
+{
+    struct BoxPokemon *boxMon = GetSelectedBoxMonFromPcOrParty();
+    u32 id = GetBoxMonData(boxMon, MON_DATA_SHADOW_ID);
+
+    if (!IsBoxMonShadow(boxMon) || GetBoxMonData(boxMon, MON_DATA_IS_EGG))
+        return PURIFY_NOT_SHADOW;
+    // La jauge se lit sur le Pokémon complet : la copie suffit pour une lecture.
+    struct Pokemon mon;
+    BoxMonToMon(boxMon, &mon);
+    if (GetMonHeartGauge(&mon) != 0)
+        return PURIFY_GAUGE_NOT_EMPTY;
+    if ((id == SHADOW_ID_RAYQUAZA || id == SHADOW_ID_SYLVEROY) && !PlayerHasGoldenEyes())
+        return PURIFY_NEEDS_GOLDEN_EYES;
+    return PURIFY_OK;
+}
+
 void CanPurifyChosenMon(void)
 {
-    gSpecialVar_Result = gSpecialVar_0x8004 < PARTY_SIZE
-                      && CanPurifyMon(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004]);
+    gSpecialVar_Result = GetPurifyBlockReason() == PURIFY_OK;
 }
 
 void PurifyChosenMon(void)
 {
-    struct Pokemon *mon;
+    struct BoxPokemon *boxMon;
+    struct Pokemon mon;
 
-    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+    if (GetPurifyBlockReason() != PURIFY_OK)
         return;
 
-    mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
-    if (CanPurifyMon(mon))
-        PurifyMon(mon);
+    if (IsChosenMonInParty())
+    {
+        PurifyMon(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004]);
+        return;
+    }
+    // Pokémon du PC : on purifie une copie, puis on la range à sa place.
+    boxMon = GetSelectedBoxMonFromPcOrParty();
+    BoxMonToMon(boxMon, &mon);
+    PurifyMon(&mon);
+    *boxMon = mon.box;
 }
 
 void AddMonShadowExp(struct Pokemon *mon, u32 exp)

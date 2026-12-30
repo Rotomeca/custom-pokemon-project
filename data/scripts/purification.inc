@@ -36,15 +36,20 @@ Purification_EventScript_Provisoire::
 	goto_if_eq VAR_RESULT, TRUE, Purification_EventScript_Choisir
 	goto Purification_EventScript_GardienDonne
 
+@ Célébi purifie un Pokémon Obscur de l'équipe ou du PC. Il faut que sa jauge soit vide.
+@ Rayquaza et Sylveroy demandent en plus un Kraknoix, Vibraninf ou Libégon aux yeux dorés dans l'équipe.
 Purification_EventScript_Choisir::
 	msgbox Purification_Text_Purifier, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Purification_EventScript_Fin
-	special ChoosePartyMon
+	chooseboxmon SELECT_PC_MON_PURIFY
 	waitstate
-	goto_if_ge VAR_0x8004, PARTY_SIZE, Purification_EventScript_Fin
-	special CanPurifyChosenMon
-	goto_if_eq VAR_RESULT, FALSE, Purification_EventScript_Impossible
-	bufferpartymonnick STR_VAR_1, VAR_0x8004
+	goto_if_eq VAR_0x8004, PARTY_NOTHING_CHOSEN, Purification_EventScript_Fin
+	special GetSelectedMonNicknameAndSpecies
+	specialvar VAR_RESULT, GetPurifyBlockReason
+	switch VAR_RESULT
+	case 1, Purification_EventScript_Impossible @ PURIFY_NOT_SHADOW
+	case 2, Purification_EventScript_JaugePleine @ PURIFY_GAUGE_NOT_EMPTY
+	case 3, Purification_EventScript_YeuxDores @ PURIFY_NEEDS_GOLDEN_EYES
 	msgbox Purification_Text_Commence, MSGBOX_DEFAULT
 	fadescreen FADE_TO_WHITE
 	playse SE_SHINY
@@ -62,6 +67,16 @@ Purification_EventScript_Fin::
 
 Purification_EventScript_Impossible::
 	msgbox Purification_Text_Impossible, MSGBOX_DEFAULT
+	release
+	end
+
+Purification_EventScript_JaugePleine::
+	msgbox Purification_Text_JaugePleine, MSGBOX_DEFAULT
+	release
+	end
+
+Purification_EventScript_YeuxDores::
+	msgbox Purification_Text_YeuxDores, MSGBOX_DEFAULT
 	release
 	end
 
@@ -92,3 +107,16 @@ Purification_Text_Impossible:
 	.string "Ce POKéMON ne peut pas être purifié.\p"
 	.string "Seul un POKéMON OBSCUR dont le cœur\n"
 	.string "s'est ouvert peut l'être.$"
+
+Purification_Text_JaugePleine:
+	.string "Le cœur de {STR_VAR_1} ne s'est pas\n"
+	.string "encore assez ouvert.\p"
+	.string "Fais-le combattre, marche avec lui\n"
+	.string "ou utilise des PARFUMS, puis reviens.$"
+
+Purification_Text_YeuxDores:
+	.string "Je ne peux pas purifier {STR_VAR_1}\n"
+	.string "tout seul.\p"
+	.string "Il me faut un KRAKNOIX, un VIBRANINF\n"
+	.string "ou un LIBÉGON aux yeux dorés dans\l"
+	.string "ton équipe.$"

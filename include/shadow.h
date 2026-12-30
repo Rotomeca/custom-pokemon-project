@@ -21,6 +21,15 @@ bool32 TryDetectShadowMon(struct Pokemon *mon);
 bool32 CanPurifyMon(struct Pokemon *mon);
 void PurifyMon(struct Pokemon *mon);
 
+// Pourquoi le Pokémon choisi (équipe ou PC) ne peut pas être purifié par Célébi
+enum PurifyBlockReason
+{
+    PURIFY_OK,
+    PURIFY_NOT_SHADOW,
+    PURIFY_GAUGE_NOT_EMPTY,
+    PURIFY_NEEDS_GOLDEN_EYES, // Rayquaza et Sylveroy
+};
+
 // Obscurs Dex : l'état ne fait que monter (?, Vu, Raté, Obscur, Purifié)
 enum ObscursDexState
 {
@@ -42,6 +51,7 @@ u32 CountMissedShadows(void);
 
 // Specials (data/specials.inc)
 u16 GetMissedShadowCount(void);
+u16 GetPurifyBlockReason(void);
 void RegisterMissedShadows(void);
 
 // Specials (data/specials.inc)
