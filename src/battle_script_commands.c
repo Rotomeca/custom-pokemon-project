@@ -13008,6 +13008,17 @@ void BS_TryActivateSoulheart(void)
             BattleScriptCall(BattleScript_AbilityStatChange);
             return;
         }
+        // Passeur d'Âmes : 25 % des PV max à chaque K.O. sur le terrain
+        if (ability == ABILITY_PASSEUR_D_AMES
+            && IsBattlerAlive(gBattlerAbility)
+            && !NoAliveMonsForEitherParty()
+            && !IsBattlerAtMaxHp(gBattlerAbility)
+            && !gBattleMons[gBattlerAbility].volatiles.healBlock)
+        {
+            SetHealAmount(gBattlerAbility, GetNonDynamaxMaxHP(gBattlerAbility) / 4);
+            BattleScriptCall(BattleScript_CheekPouchActivates);
+            return;
+        }
     }
     gBattleStruct->soulheartBattlerId = 0;
     gBattlescriptCurrInstr = cmd->nextInstr;

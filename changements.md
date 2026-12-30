@@ -131,6 +131,7 @@ Méga-gemmes données par Voltère :
 | Ennemis Jurés | Talent de Mangriffe et de Séviper, en deux versions (chacune cible l'autre espèce). Dégâts x1,5 contre l'espèce rivale. Après un K.O., augmente de 1 cran la stat offensive la plus haute (2 crans si la victime est l'espèce rivale, cumulable en double). Ne peut être ni copié, ni échangé, ni tracé |
 | Yeux Dorés | Attaque avec la plus faible des deux stats offensives, multipliée par 1,2. Ignore aussi les hausses de Déf/Déf. Spé de la cible et les murs (Protection, Mur Lumière, Voile Aurore) |
 | Grâce Apaisante | À l'entrée, remet à zéro les stats de tous les Pokémon sur le terrain, alliés compris. Talent caché de Milobellus |
+| Passeur d'Âmes | Récupère 25 % des PV max à chaque K.O. sur le terrain (allié, ennemi ou causé par lui). Deuxième talent de Noctunoir |
 
 Les talents Début simple et Teratype sont décrits dans [la section 8](#8-autres-modifications).
 

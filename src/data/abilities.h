@@ -3707,4 +3707,15 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         ),
         .aiRating = 5,
     },
+
+    // Passeur d'Âmes : soigne 25 % des PV max à chaque K.O. sur le terrain
+    [ABILITY_PASSEUR_D_AMES] =
+    {
+        .name = _("Passeur d'Âmes"),
+        .description = COMPOUND_STRING(
+            "Récupère 25 % des PV à chaque\n"
+            "K.O. sur le terrain."
+        ),
+        .aiRating = 7,
+    },
 };
