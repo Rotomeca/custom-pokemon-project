@@ -1498,8 +1498,8 @@ static bool parse_trainer(struct Parser *p, const struct Parsed *parsed, struct 
                 pokemon->shadow_line = value.location.line;
                 if (!token_int(p, &value, &pokemon->shadow))
                     any_error = !show_parse_error(p);
-                else if (pokemon->shadow < 1 || pokemon->shadow > 128)
-                    any_error = !set_show_parse_error(p, value.location, "'Shadow' must be between 1 and 128");
+                else if (pokemon->shadow < 1 || pokemon->shadow > 130)
+                    any_error = !set_show_parse_error(p, value.location, "'Shadow' must be between 1 and 130");
             }
             else if (is_literal_token(&key, "Dynamax Level"))
             {

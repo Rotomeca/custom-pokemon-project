@@ -906,7 +906,7 @@ Charge Noire, Assaut Noir, Bélier Noir, Retour Noir, Aéro Noir, Ardeur Noire, 
 
 ### Ajouter un Pokémon Obscur à un Dresseur
 
-Dans `src/data/trainers.party`, sous le Pokémon, ajouter `Shadow: N`, avec `N` unique de 1 à 128, et lister ses attaques.
+Dans `src/data/trainers.party`, sous le Pokémon, ajouter `Shadow: N`, avec `N` unique de 1 à 130 (le numéro du tableau, Mordudor = 1), et lister ses attaques.
 
 ### À faire
 

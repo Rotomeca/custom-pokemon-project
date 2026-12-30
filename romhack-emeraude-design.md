@@ -988,7 +988,7 @@ Tant qu'il n'est pas purifié, un Pokémon Obscur :
 
 **L'Obscurs Dex** (comme le menu des Pokémon Obscurs de Colosseum)
 
-- Une entrée par Pokémon Obscur : **130** en tout (les 128 du tableau, plus Sylveroy et Mordudor).
+- Une entrée par Pokémon Obscur : **130** en tout (tous dans le tableau, Mordudor = 1).
 - Accessible depuis le **menu Start**, à tout moment.
 - Un Pokémon Obscur **ne peut jamais être relâché**, même Mordudor ou Meloetta.
 
@@ -1055,7 +1055,7 @@ Noms et valeurs de Pokémon XD, d'après Pokébip et Poképédia.
 **L'attaque spéciale de la purification**
 
 - Comme dans Pokémon XD : à la purification, **chaque Obscur reçoit au moins une attaque que son espèce ne peut pas apprendre** par niveau, CT ou reproduction.
-- Elles sont dans le tableau « Les 128 Pokémon Obscurs », colonne « Attaque spéciale ».
+- Elles sont dans le tableau « Les 130 Pokémon Obscurs », colonne « Attaque spéciale ».
 - **Talents** : sauf ceux déjà notés dans le tableau, les Obscurs ont un talent normal. Les **Patchs Talent**, disponibles en jeu, donnent le talent caché une fois le Pokémon purifié.
 - Elles s'apprennent **à la purification seulement**. Celles des Fakemon ont été vérifiées avec leurs listes d'attaques.
 
@@ -1374,7 +1374,7 @@ La règle est donc déjà respectée partout. **Sans changement** : Bastien, Vol
 
 - [ ] D.1 **Professeur des Obscurs** : nom (proposition : Professeur If) et passé (proposition : ancien du Groupe Ombre, repenti). *Avant l'étape 8*
 - [x] ~~D.2 **Ouverture du labo** : après le 3e combat du rival, avec la scène du « Pshit ! » sur la Route 110.~~
-- [ ] D.3 **Dresseurs Obscurs** : ~~liste des 130 Pokémon~~, dans le tableau « Les 128 Pokémon Obscurs ». Reste : choisir les dresseurs et les lieux des paliers suivants. `Shadow: N` s'arrête à **128**, voir 8.19. *Avant l'étape 8*
+- [ ] D.3 **Dresseurs Obscurs** : ~~liste des 130 Pokémon~~, dans le tableau « Les 130 Pokémon Obscurs ». Reste : choisir les dresseurs et les lieux des paliers suivants. *Avant l'étape 8*
 - [ ] D.4 **Équipes du rival**, combats 2 à 5 : Tommy. *Avant l'étape 9*
 - [ ] D.5 **Rencontres hors des premières zones** avec des Pokémon absents d'Émeraude (Mangriff, Séléroc, Zarbi, petites scènes) : proposition, les garder comme rencontres uniques. *Avant l'étape 10*
 - [ ] D.6 **Aragon et son Rayquaza**, vu que le joueur vient de se faire voler le sien : proposition, le remplacer par Zekrom. *Avant l'étape 11*
@@ -1521,11 +1521,11 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [ ] 8.12 **Combat contre le professeur** : équipe créée à partir des ratés, aura toujours visible.
 - [ ] 8.13 **Célébi au labo** : appel du professeur après le premier Obscur **autre que Mordudor** (capturé ou donné, Meloetta comprise), même sans être jamais allé au labo, choix d'un Pokémon de l'équipe ou du PC, purification si la jauge est vide. Rattacher le script de purification déjà écrit (`Purification_EventScript_Pierre`). Refus avec un message pour Rayquaza et Sylveroy sans Kraknoix aux yeux dorés.
 - [x] ~~8.14 **Purification** : expérience rendue, attaques remplacées, surnom possible.~~
-- [ ] 8.15 **Dresseurs Obscurs** placés dans Hoenn (`Shadow: N` dans `trainers.party`), d'après le tableau « Les 128 Pokémon Obscurs » : N est le numéro du tableau (2 à 128). Le Carvanha du Sbire, au Bois Clémenti, ne sert qu'aux tests : le retirer ensuite, avec le PNJ provisoire.
+- [ ] 8.15 **Dresseurs Obscurs** placés dans Hoenn (`Shadow: N` dans `trainers.party`), d'après le tableau « Les 130 Pokémon Obscurs » : N est le numéro du tableau (1 à 130, Mordudor = 1). Le Carvanha du Sbire, au Bois Clémenti, ne sert qu'aux tests : le retirer ensuite, avec le PNJ provisoire.
 - [ ] 8.16 **Premières zones** : compléter avec des Pokémon qu'aucun dresseur Obscur ne possède. Pas besoin de les avoir tous.
 - [ ] 8.17 **Test** : capturer un Obscur, en rater un autre, le récupérer chez le professeur, en purifier un du début à la fin avec Célébi, depuis l'équipe puis depuis le PC.
 - [ ] 8.18 **Gène Gigamax** sur les douze Obscurs concernés (section 11). Attention : dans `trainers.party`, `Gigantamax: Yes` fait aussi Dynamaxer le Pokémon par le dresseur. Donner le gène sans déclencher le Dynamax, et vérifier qu'il reste après la capture, la purification et l'évolution.
-- [ ] 8.19 **130 Obscurs pour 128 numéros** : Meloetta et Mordudor sont donnés, Sylveroy est sauvage. Vérifier qu'ils n'ont pas besoin de `Shadow: N`. Il reste alors **127** Obscurs de dresseurs, donc un numéro libre.
+- [x] ~~8.19 **130 Obscurs, 130 numéros** : Mordudor = 1, Meloetta = 2, Sylveroy = 130. `Shadow: N` accepte 1 à 130.~~
 - [ ] 8.20 **Scène du « Pshit ! »** (Route 110) : professeur caché, deux appels, puis il vient vers le joueur. Don du Snatcheur et ouverture du labo. **Test** : répondre au 1er appel, au 2e, puis ignorer les deux ; vérifier aussi à vélo, et en faisant demi-tour vers Poivressel.
 - [ ] 8.21 **Rythme Noir et Pièces Noires** : deux nouvelles attaques Obscures.
 - [ ] 8.22 **Mordudor Obscur** : don à la première visite au labo, jauge normale (3000), quatre attaques fixées à la purification.
@@ -1537,7 +1537,7 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [ ] 9.1 **Starters et Fakemon** : le code redonne les starters d'origine à partir du 2e combat. À corriger.
 - [ ] 9.2 **Six versions** de chaque équipe : trois starters, pour Brice et pour Flora.
 - [ ] 9.3 **Combat 2** (Mérouville ou Route 104) : 6 Pokémon.
-- [ ] 9.4 **Combat 3** (Route 110) : 6 Pokémon, dont Riolu Obscur (n° 2), impossible à capturer.
+- [ ] 9.4 **Combat 3** (Route 110) : 6 Pokémon, dont Riolu Obscur (n° 3), impossible à capturer.
 - [ ] 9.5 **Combat 4** (Route 119) : 6 Pokémon, dont Riolu Obscur, toujours incapturable.
 - [ ] 9.6 **Combat 5** (Nénucrique) : 6 Pokémon, dont Riolu Obscur, encore incapturable. Après la victoire, le rival donne Riolu Obscur et la Lucarite Z (`ITEM_LUCARIONITE_Z`). Prévoir l'envoi au PC si l'équipe est pleine. À sa purification, mettre son amitié au maximum.
 - [ ] 9.7 **Milobellus** avec Grâce Apaisante, dans l'un de ces combats.
