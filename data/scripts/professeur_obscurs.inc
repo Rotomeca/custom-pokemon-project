@@ -34,6 +34,116 @@ Professeur_EventScript_Pshit::
 	releaseall
 	end
 
+@ Le joueur contourne sa colonne et passe sur la ligne 6 (vers la route 103) sans avoir été appelé :
+@ le Professeur sort de sa cachette, vient directement le voir, puis part devant comme d'habitude.
+Professeur_EventScript_Vient::
+	lockall
+	getplayerxy VAR_TEMP_2, VAR_TEMP_3
+	playse SE_PIN
+	applymovement LOCALID_OLDALE_PROFESSEUR, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox Professeur_Text_PshitVient, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_PROFESSEUR_OBSCURS_STATE, 1
+	@ Le joueur est juste à côté de lui (case 3) : il n'a pas à bouger
+	goto_if_eq VAR_TEMP_2, 3, Professeur_EventScript_VientAdjacent
+	switch VAR_TEMP_2
+	case 8, Professeur_EventScript_Vient8
+	case 9, Professeur_EventScript_Vient9
+	case 10, Professeur_EventScript_Vient10
+	case 11, Professeur_EventScript_Vient11
+	case 12, Professeur_EventScript_Vient12
+	end
+
+Professeur_EventScript_Vient8::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_Vient8
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurRegardeBas
+	waitmovement 0
+	goto Professeur_EventScript_VientParle
+
+Professeur_EventScript_Vient9::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_Vient9
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurRegardeBas
+	waitmovement 0
+	goto Professeur_EventScript_VientParle
+
+Professeur_EventScript_Vient10::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_Vient10
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurRegardeBas
+	waitmovement 0
+	goto Professeur_EventScript_VientParle
+
+Professeur_EventScript_Vient11::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_Vient11
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurRegardeBas
+	waitmovement 0
+	goto Professeur_EventScript_VientParle
+
+Professeur_EventScript_Vient12::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_Vient12
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Professeur_Movement_JoueurRegardeBas
+	waitmovement 0
+	goto Professeur_EventScript_VientParle
+
+Professeur_EventScript_VientAdjacent::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Common_Movement_FacePlayer
+	waitmovement 0
+	goto Professeur_EventScript_VientParle
+
+Professeur_EventScript_VientParle::
+	msgbox Professeur_Text_SuisMoi, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_PROFESSEUR_OBSCURS_STATE, 2
+	goto_if_eq VAR_TEMP_2, 3, Professeur_EventScript_Part3
+	switch VAR_TEMP_2
+	case 8, Professeur_EventScript_Part8
+	case 9, Professeur_EventScript_Part9
+	case 10, Professeur_EventScript_Part10
+	case 11, Professeur_EventScript_Part11
+	case 12, Professeur_EventScript_Part12
+	end
+
+Professeur_EventScript_Part3::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_VersBourgEnVol
+	waitmovement 0
+	goto Professeur_EventScript_VientFin
+
+Professeur_EventScript_Part8::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_Part8
+	waitmovement 0
+	goto Professeur_EventScript_VientFin
+
+Professeur_EventScript_Part9::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_Part9
+	waitmovement 0
+	goto Professeur_EventScript_VientFin
+
+Professeur_EventScript_Part10::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_Part10
+	waitmovement 0
+	goto Professeur_EventScript_VientFin
+
+Professeur_EventScript_Part11::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_Part11
+	waitmovement 0
+	goto Professeur_EventScript_VientFin
+
+Professeur_EventScript_Part12::
+	applymovement LOCALID_OLDALE_PROFESSEUR, Professeur_Movement_Part12
+	waitmovement 0
+	goto Professeur_EventScript_VientFin
+
+Professeur_EventScript_VientFin::
+	removeobject LOCALID_OLDALE_PROFESSEUR
+	setflag FLAG_HIDE_OLDALE_TOWN_PROFESSEUR
+	releaseall
+	end
+
 @ On lui parle : il part devant, vers Bourg-en-Vol
 Professeur_EventScript_OldaleParle::
 	lock
@@ -201,6 +311,10 @@ Professeur_Movement_JoueurDroite:
 	walk_right
 	step_end
 
+Professeur_Movement_JoueurRegardeBas:
+	walk_in_place_faster_down
+	step_end
+
 Professeur_Movement_JoueurGauche:
 	walk_left
 	step_end
@@ -235,11 +349,169 @@ Professeur_Movement_DansEscalier:
 	walk_down
 	step_end
 
+@ Du point (2, 6) au joueur sur la ligne 6, puis du joueur à la sortie sud (9, 19)
+Professeur_Movement_Vient8:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	step_end
+
+Professeur_Movement_Part8:
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+Professeur_Movement_Vient9:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	step_end
+
+Professeur_Movement_Part9:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+Professeur_Movement_Vient10:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	step_end
+
+Professeur_Movement_Part10:
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+Professeur_Movement_Vient11:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	step_end
+
+Professeur_Movement_Part11:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
+Professeur_Movement_Vient12:
+	walk_fast_down
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_up
+	step_end
+
+Professeur_Movement_Part12:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_left
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	walk_fast_down
+	step_end
+
 @ ---------- Textes ----------
 
 Professeur_Text_Pshit:
 	.string "Pshhhit, pshiiit!\p"
 	.string "Toi, là! Viens me voir!$"
+
+Professeur_Text_PshitVient:
+	.string "Pshhhit, pshiiit!\p"
+	.string "Toi, là! Tu ne m'as pas entendu?\n"
+	.string "Bon, j'arrive!$"
 
 Professeur_Text_SuisMoi:
 	.string "Toi, là! Suis-moi!\p"
