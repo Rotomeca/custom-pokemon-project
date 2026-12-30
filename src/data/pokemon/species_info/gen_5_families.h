@@ -8548,7 +8548,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sKarrablastLevelUpLearnset,
         .teachableLearnset = sKarrablastTeachableLearnset,
         .eggMoveLearnset = sKarrablastEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_ESCAVALIER, CONDITIONS({IF_TRADE_PARTNER_SPECIES, SPECIES_SHELMET})}),
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_PIERRE_DIMENSIONNELLE, SPECIES_ESCAVALIER, CONDITIONS({IF_MIN_LEVEL, 30})}),
     },
 
     [SPECIES_ESCAVALIER] =
@@ -10725,7 +10725,7 @@ const struct SpeciesInfo gSpeciesInfoGen5[] =
         .levelUpLearnset = sShelmetLevelUpLearnset,
         .teachableLearnset = sShelmetTeachableLearnset,
         .eggMoveLearnset = sShelmetEggMoveLearnset,
-        .evolutions = EVOLUTION({EVO_TRADE, 0, SPECIES_ACCELGOR, CONDITIONS({IF_TRADE_PARTNER_SPECIES, SPECIES_KARRABLAST})}),
+        .evolutions = EVOLUTION({EVO_ITEM, ITEM_PIERRE_DIMENSIONNELLE, SPECIES_ACCELGOR, CONDITIONS({IF_MIN_LEVEL, 30})}),
     },
 
     [SPECIES_ACCELGOR] =

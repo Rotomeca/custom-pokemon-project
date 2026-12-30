@@ -199,12 +199,16 @@ Elle remplace l'échange. Comme une pierre d'évolution, elle s'utilise depuis l
 | Pokémon de base (un bébé compte comme base) | 30 |
 | Pokémon déjà évolué une fois | 45 |
 
-Le Fil de Liaison ne fait plus évoluer personne : ses évolutions sont remplacées par celles de la pierre.
+**Liste complète** : tout ce que le moteur faisait évoluer par échange, avec ou sans objet tenu. Sepiatop (niv. 30) et Dofin (niv. 38) évoluent déjà par niveau dans le moteur, sans condition impossible : ils n'ont pas besoin de la pierre.
 
-| Pokémon | Niveau | Évolution |
-|---|---|---|
-| Kadabra, Machopeur, Gravalanch (et d'Alola), Spectrum, Géolithe, Ouvrifier | 45 | Alakazam, Mackogneur, Grolem (et d'Alola), Ectoplasma, Gigalithe, Bétochef |
-| Brocélôme, les quatre Pitrouille | 30 | Desséliande, les quatre Banshitrouye |
+| Niveau | Pokémon → évolution |
+|---|---|
+| 30 (base) | Onix → Steelix ; Insécateur → Cizayox ; Porygon → Porygon2 ; Ramoloss → Roigada ; Brocélôme → Desséliande ; les quatre Pitrouille → les quatre Banshitrouye ; Carabing → Lançargot ; Escargaume → Limaspeed ; Fluvetin → Cocotine ; Sucroquin → Cupcanaille |
+| 45 (déjà évolué une fois) | Têtarte → Tarpaud ; Hypocéan → Hyporoi ; Rhinoféros → Rhinastoc ; Élektek → Élekable ; Magmar → Maganon ; Porygon2 → Porygon-Z ; Téraclope → Noctunoir ; Kadabra → Alakazam ; Machopeur → Mackogneur ; Gravalanch (et d'Alola) → Grolem (et d'Alola) ; Spectrum → Ectoplasma ; Géolithe → Gigalithe ; Ouvrifier → Bétochef |
+
+- La pierre seule suffit, même quand l'évolution d'origine demandait un objet tenu.
+- Le Fil de Liaison, les anciens objets d'évolution (Peau Métal, Écaille Draco, Électiriseur, Magmariseur, Tissu Fauche, Protecteur, Améliorator, CD Douteux, Sachet Senteur, Chantibonbon, Roche Royale) et la Bel'Écaille ne font plus évoluer personne. Barpau évolue donc seulement par beauté (170).
+- Il ne reste aucune évolution par échange dans les données.
 
 ## 6. Équilibrage de Pokémon existants
 
