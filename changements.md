@@ -132,6 +132,7 @@ Méga-gemmes données par Voltère :
 | Yeux Dorés | Attaque avec la plus faible des deux stats offensives, multipliée par 1,2. Ignore aussi les hausses de Déf/Déf. Spé de la cible et les murs (Protection, Mur Lumière, Voile Aurore) |
 | Grâce Apaisante | À l'entrée, remet à zéro les stats de tous les Pokémon sur le terrain, alliés compris. Talent caché de Milobellus |
 | Passeur d'Âmes | Récupère 25 % des PV max à chaque K.O. sur le terrain (allié, ennemi ou causé par lui). Deuxième talent de Noctunoir |
+| Rancune Tenace | Dégâts x1,5 contre le dernier Pokémon qui a blessé le porteur avec une attaque (ni poison, ni météo, ni pièges). Souvenir effacé si la cible tombe K.O. ou si un autre Pokémon blesse le porteur. Talent de Branette |
 
 Les talents Début simple et Teratype sont décrits dans [la section 8](#8-autres-modifications).
 

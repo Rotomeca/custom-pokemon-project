@@ -1327,7 +1327,7 @@ Un seul effet chacun, sans gros changement du moteur.
 - [x] ~~3.2 **Don Floral** (Ceriflor) : ajoute Atq. Spé x1,5 sous le soleil, pour lui et son allié.~~
 - [x] ~~3.3 **Ennemis Jurés** (Mangriff, Séviper) : x1,5 contre le rival, +1 après un K.O., +2 si c'est le rival.~~
 - [ ] 3.4 **Pas Titubant** (Spinda) : 30 % d'esquive, jamais deux fois de suite.
-- [ ] 3.5 **Rancune Tenace** (Branette) : x1,5 contre le dernier Pokémon qui l'a blessée avec une attaque.
+- [x] ~~3.5 **Rancune Tenace** (Branette) : x1,5 contre le dernier Pokémon qui l'a blessée avec une attaque.~~
 - [x] ~~3.6 **Passeur d'Âmes** (Noctunoir) : 25 % de PV à chaque K.O. sur le terrain.~~
 - [x] ~~3.7 **Grâce Apaisante** (Milobellus, caché) : remet toutes les stats à zéro à l'entrée, alliés compris.~~
 - [ ] 3.8 **Souvenir d'une Mère** (Osselait et Ossatueur, caché) : survit une fois avec 1 PV, +1 Attaque.

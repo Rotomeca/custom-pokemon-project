@@ -553,6 +553,7 @@ struct PartyState
     u32 isShadow:1;
     u32 padding:3;
     u16 usedHeldItem;
+    u8 rancuneTarget; // Rancune Tenace : 0 = aucun, sinon 1 + (dresseur << 3 | slot) du dernier Pokémon qui a blessé celui-ci avec une attaque
 };
 
 struct EventStates

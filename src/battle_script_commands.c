@@ -1687,6 +1687,8 @@ static void MoveDamageDataHpUpdate(enum BattlerId battler, u32 scriptBattler, co
     }
 
     GetBattlerPartyState(battler)->timesGotHit++;
+    if (battler != gBattlerAttacker)
+        GetBattlerPartyState(battler)->rancuneTarget = 1 + ((GetBattlerTrainer(gBattlerAttacker) << 3) | gBattlerPartyIndexes[gBattlerAttacker]);
     gSpecialStatuses[battler].damagedByAttack = TRUE;
 }
 

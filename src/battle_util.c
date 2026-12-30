@@ -7832,6 +7832,17 @@ static inline uq4_12_t GetEnnemisJureeModifier(struct DamageContext *ctx) {
     return UQ_4_12(1.0);
 }
 
+// Rancune Tenace : x1,5 contre le dernier Pokémon qui a blessé le porteur avec une attaque
+static inline uq4_12_t GetRancuneTenaceModifier(struct DamageContext *ctx)
+{
+    if (ctx->abilities[ctx->battlerAtk] != ABILITY_RANCUNE_TENACE)
+        return UQ_4_12(1.0);
+
+    u8 stored = GetBattlerPartyState(ctx->battlerAtk)->rancuneTarget;
+    u8 defId = 1 + ((GetBattlerTrainer(ctx->battlerDef) << 3) | gBattlerPartyIndexes[ctx->battlerDef]);
+    return (stored != 0 && stored == defId) ? UQ_4_12(1.5) : UQ_4_12(1.0);
+}
+
 // Éclipse : en double, un porteur actif d'Astre Solaire et un porteur actif d'Astre Lunaire
 // dans le même camp font x1.3 avec leurs attaques Roche et Psy. Air Lock et Ciel Gris n'y changent rien.
 static inline uq4_12_t GetEclipseModifier(struct DamageContext *ctx)
@@ -8145,6 +8156,7 @@ static inline s32 DoMoveDamageCalcVars(struct DamageContext *ctx)
     DAMAGE_APPLY_MODIFIER(GetCriticalModifier(ctx->isCrit));
     DAMAGE_APPLY_MODIFIER(GetGlaiveRushModifier(ctx->battlerDef));
     DAMAGE_APPLY_MODIFIER(GetEnnemisJureeModifier(ctx));
+    DAMAGE_APPLY_MODIFIER(GetRancuneTenaceModifier(ctx));
     DAMAGE_APPLY_MODIFIER(GetEclipseModifier(ctx));
 
     if (ctx->randomFactor)
@@ -11673,6 +11685,18 @@ struct PartyState *GetBattlerPartyState(enum BattlerId battler)
 
 void SetValuesOnFaint(enum BattlerId battler)
 {
+    // Rancune Tenace : le souvenir s'efface si la cible tombe K.O.
+    u8 rancuneId = 1 + ((GetBattlerTrainer(battler) << 3) | gBattlerPartyIndexes[battler]);
+    for (u32 t = 0; t < MAX_BATTLE_TRAINERS; t++)
+    {
+        for (u32 p = 0; p < PARTY_SIZE; p++)
+        {
+            if (gBattleStruct->partyState[t][p].rancuneTarget == rancuneId)
+                gBattleStruct->partyState[t][p].rancuneTarget = 0;
+        }
+    }
+    gBattleStruct->partyState[GetBattlerTrainer(battler)][gBattlerPartyIndexes[battler]].rancuneTarget = 0;
+
     gHitMarker |= HITMARKER_FAINTED(battler);
     gBattleStruct->eventState.faintedAction = 0;
     gBattlerFainted = battler;

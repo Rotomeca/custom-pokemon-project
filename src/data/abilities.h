@@ -3718,4 +3718,15 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         ),
         .aiRating = 7,
     },
+
+    // Rancune Tenace : x1,5 contre le dernier Pokémon qui a blessé le porteur avec une attaque
+    [ABILITY_RANCUNE_TENACE] =
+    {
+        .name = _("Rancune Tenace"),
+        .description = COMPOUND_STRING(
+            "Frappe plus fort le dernier\n"
+            "Pokémon qui l'a blessé."
+        ),
+        .aiRating = 6,
+    },
 };
