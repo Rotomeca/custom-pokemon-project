@@ -2073,6 +2073,9 @@ static const struct SpriteFrameImage sPicTable_Wyrdeer[] = {
 static const struct SpriteFrameImage sPicTable_Smeargle[] = {
     overworld_ascending_frames(gObjectEventPic_Smeargle, 4, 4),
 };
+static const struct SpriteFrameImage sPicTable_SmeargleArtiste[] = {
+    overworld_ascending_frames(gObjectEventPic_SmeargleArtiste, 4, 4),
+};
 #endif //P_FAMILY_SMEARGLE
 
 #if P_FAMILY_MILTANK

@@ -7884,13 +7884,13 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .backAnimId = BACK_ANIM_H_SLIDE,
         .palette = gMonPalette_SmeargleArtiste,
         .shinyPalette = gMonShinyPalette_SmeargleArtiste,
-        .iconSprite = gMonIcon_Smeargle,
-        .iconPalIndex = 1,
+        .iconSprite = gMonIcon_SmeargleArtiste,
+        .iconPalIndex = 2, // palette d'icône 2 : blanc, marron, rouge, jaune, bleu
         .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
         SHADOW(6, 7, SHADOW_SIZE_S)
         FOOTPRINT(Smeargle)
         OVERWORLD(
-            sPicTable_Smeargle,
+            sPicTable_SmeargleArtiste,
             SIZE_32x32,
             SHADOW_SIZE_M,
             TRACKS_FOOT,
