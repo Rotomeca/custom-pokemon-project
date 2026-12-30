@@ -30,6 +30,7 @@
 #define MAX_SHADOW_ID                   130  // Les 130 Pokémon Obscurs
 #define SHADOW_ID_MORDUDOR              1    // Donné par le Professeur
 #define SHADOW_ID_MELOETTA              2    // Donnée à Vergazon
+#define SHADOW_ID_RIOLU                 3    // Riolu du rival : incapturable, jamais raté
 #define SHADOW_ID_SYLVEROY              130  // Sauvage, source du Groupe Ombre
 #define SHADOW_MORDUDOR_UNLOCK_PERCENT  40   // Pourcentage de jauge sous lequel Ruée d'Or se débloque
 

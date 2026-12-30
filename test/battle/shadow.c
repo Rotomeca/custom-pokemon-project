@@ -389,3 +389,49 @@ SINGLE_BATTLE_TEST("Shadow detection: the player's own Shadow Pokémon needs no 
         MESSAGE("Qulbutoké utilise\nCharge Noire!");
     }
 }
+
+SINGLE_BATTLE_TEST("Missed Shadow: a Shadow foe left at the end of a trainer fight is registered as missed")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { Shadow(TRUE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPLASH); }
+    } THEN {
+        u32 id = 40;
+        SetMonData(&gEnemyParty[0], MON_DATA_SHADOW_ID, &id);
+        EXPECT_EQ(GetObscursDexState(40), OBSCURS_DEX_UNKNOWN);
+        RegisterMissedShadows();
+        EXPECT(IsShadowMissed(40));
+    }
+}
+
+SINGLE_BATTLE_TEST("Missed Shadow: a snagged Shadow and the rival's Riolu are never missed")
+{
+    GIVEN {
+        PLAYER(SPECIES_WOBBUFFET);
+        OPPONENT(SPECIES_WOBBUFFET) { Shadow(TRUE); }
+        OPPONENT(SPECIES_RIOLU) { Shadow(TRUE); }
+    } WHEN {
+        TURN { MOVE(player, MOVE_SPLASH); }
+    } THEN {
+        u32 id = 41;
+        u32 riolu = SHADOW_ID_RIOLU;
+        SetMonData(&gEnemyParty[0], MON_DATA_SHADOW_ID, &id);
+        SetMonData(&gEnemyParty[1], MON_DATA_SHADOW_ID, &riolu);
+        SetShadowSnagged(41);
+        RegisterMissedShadows();
+        EXPECT(!IsShadowMissed(41));
+        EXPECT(!IsShadowMissed(SHADOW_ID_RIOLU));
+    }
+}
+
+TEST("Obscurs Dex: a state never goes back down")
+{
+    RaiseObscursDexState(50, OBSCURS_DEX_SHADOW);
+    RaiseObscursDexState(50, OBSCURS_DEX_MISSED);
+    EXPECT_EQ(GetObscursDexState(50), OBSCURS_DEX_SHADOW);
+    RaiseObscursDexState(51, OBSCURS_DEX_PURIFIED);
+    EXPECT_EQ(GetObscursDexState(50), OBSCURS_DEX_SHADOW);
+    EXPECT_EQ(GetObscursDexState(51), OBSCURS_DEX_PURIFIED);
+}

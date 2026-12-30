@@ -5659,6 +5659,9 @@ static void HandleEndTurn_FinishBattle(void)
                 if (gBattleStruct->partyState[B_TRAINER_PLAYER][partySlot].sentOut)
                     ReduceMonHeartGauge(&gParties[B_TRAINER_PLAYER][partySlot], SHADOW_GAUGE_LOSS_BATTLE);
             }
+
+            if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                RegisterMissedShadows();
         }
 
         if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK

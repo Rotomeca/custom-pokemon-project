@@ -156,6 +156,35 @@ u32 CountObscursDexPurified(void)
     return count;
 }
 
+bool32 IsShadowMissed(u32 shadowId)
+{
+    return GetObscursDexState(shadowId) == OBSCURS_DEX_MISSED;
+}
+
+// Fin d'un combat de Dresseur : les Obscurs qui n'ont pas été capturés sont ratés.
+// Ils rejoignent l'équipe du professeur, qui les fait retenter. Le Riolu du rival n'est jamais raté.
+void RegisterMissedShadows(void)
+{
+    for (enum BattleTrainer trainer = B_TRAINER_OPPONENT_A; trainer < MAX_BATTLE_TRAINERS; trainer++)
+    {
+        if (!(trainer & BIT_SIDE))
+            continue;
+
+        for (u32 i = 0; i < PARTY_SIZE; i++)
+        {
+            struct Pokemon *mon = &gParties[trainer][i];
+            u32 id;
+
+            if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || !IsMonShadow(mon))
+                continue;
+            id = GetMonData(mon, MON_DATA_SHADOW_ID);
+            if (id == SHADOW_ID_RIOLU || IsShadowSnagged(id))
+                continue;
+            RaiseObscursDexState(id, OBSCURS_DEX_MISSED);
+        }
+    }
+}
+
 // Seuls les yeux dorés de la lignée dorée de Kraknoix voient l'aura obscure.
 static bool32 PlayerHasGoldenEyes(void)
 {
