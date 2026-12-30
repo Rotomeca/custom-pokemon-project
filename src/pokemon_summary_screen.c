@@ -3585,14 +3585,14 @@ static void BufferShadowTrainerMemo(void)
 
     ptr = StringCopy(gStringVar4, COMPOUND_STRING("Nature: "));
     ptr = StringCopy(ptr, IsSummaryShadowInfoHidden(SHADOW_SHOW_NATURE_PERCENT) ? COMPOUND_STRING("???") : gNaturesInfo[sum->nature].name);
-    ptr = StringCopy(ptr, COMPOUND_STRING("\nPokémon OBSCUR\n"));
+    ptr = StringCopy(ptr, COMPOUND_STRING("\n"));
     if (percent == 0)
     {
-        StringCopy(ptr, COMPOUND_STRING("Prêt à être purifié!"));
+        StringCopy(ptr, COMPOUND_STRING("OBSCUR: prêt à purifier!"));
     }
     else
     {
-        ptr = StringCopy(ptr, COMPOUND_STRING("Cœur fermé: "));
+        ptr = StringCopy(ptr, COMPOUND_STRING("OBSCUR, cœur fermé: "));
         ptr = ConvertIntToDecimalStringN(ptr, (percent + 19) / 20, STR_CONV_MODE_LEFT_ALIGN, 1);
         StringCopy(ptr, COMPOUND_STRING("/5"));
     }
