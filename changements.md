@@ -138,6 +138,10 @@ Méga-gemmes données par Voltère :
 | Auréole | Ignore la première attaque offensive reçue (tout type), une fois par combat ; le premier coup d'un multi-coups l'use. Immunité à tous les dégâts indirects (comme Garde Magik). Talent caché de Munja, qui garde Garde Mystik en talent normal |
 | Carillon | Effet de Lévitation et attaques sonores x1,3. Talent de Méga-Éoko |
 | Gardiens du Sceau | +1 Défense et Déf. Spé. à l'entrée si un Regi est dans l'équipe. Seul talent des formes Gardien de Relicanth et Wailord, dont les petits sont des Relicanth et Wailmer de forme de base. Nom affiché « Gardiens Sceau » (limite de 16 caractères) |
+| Jambes Cassées | À l'entrée, en simple : Vitesse -2. En double (allié en vie) : Vitesse -1 et +1 Défense pour l'allié. Talent normal de Meloetta Gloire Passée |
+| Voix Cassée | Les attaques sonores deviennent de type Combat, sans bonus de puissance. Talent caché de Meloetta Gloire Passée |
+
+Meloetta Gloire Passée existe en deux apparences, deux espèces liées : Danseuse (Jambes Cassées, talent normal) et Chanteuse (Voix Cassée, talent caché). Le Patch Talent change le talent et l'apparence. La Partition Oubliée (objet clé, réutilisable) alterne entre Forme Chant et Gloire Passée (l'apparence suit le slot de talent) ; sans effet sur une Meloetta Obscure.
 
 Les talents Début simple et Teratype sont décrits dans [la section 8](#8-autres-modifications).
 

@@ -3788,4 +3788,26 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         ),
         .aiRating = 6,
     },
+
+    // Jambes Cassées : Vitesse -2 à l'entrée (simple) ; en double, Vitesse -1 et +1 Défense à l'allié
+    [ABILITY_JAMBES_CASSEES] =
+    {
+        .name = _("Jambes Cassées"),
+        .description = COMPOUND_STRING(
+            "Baisse sa Vitesse à l'entrée. En double,\n"
+            "booste la Défense de l'allié."
+        ),
+        .aiRating = -1,
+    },
+
+    // Voix Cassée : les attaques sonores deviennent de type Combat, sans bonus de puissance
+    [ABILITY_VOIX_CASSEE] =
+    {
+        .name = _("Voix Cassée"),
+        .description = COMPOUND_STRING(
+            "Les attaques sonores deviennent\n"
+            "de type Combat."
+        ),
+        .aiRating = 2,
+    },
 };

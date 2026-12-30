@@ -5109,6 +5109,15 @@ void Task_AbilityPatch(u8 taskId)
         break;
     case 5:
         SetMonData(&gParties[B_TRAINER_PLAYER][tMonId], MON_DATA_ABILITY_NUM, &tAbilityNum);
+        // Meloetta Gloire Passée : l'apparence suit le talent
+        {
+            enum Species formSpecies = GetMeloettaGloirePasseFormForAbilityNum(tSpecies, tAbilityNum);
+            if (formSpecies != tSpecies)
+            {
+                SetMonData(&gParties[B_TRAINER_PLAYER][tMonId], MON_DATA_SPECIES, &formSpecies);
+                CalculateMonStats(&gParties[B_TRAINER_PLAYER][tMonId]);
+            }
+        }
         RemoveBagItem(gSpecialVar_ItemId, 1);
         gTasks[taskId].func = Task_ClosePartyMenu;
         break;

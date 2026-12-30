@@ -1198,6 +1198,14 @@ static const struct FormChange sMeloettaFormChangeTable[] =
     {FORM_CHANGE_BATTLE_SWITCH_OUT, SPECIES_MELOETTA_ARIA},
     {FORM_CHANGE_FAINT,             SPECIES_MELOETTA_ARIA},
     {FORM_CHANGE_END_BATTLE,        SPECIES_MELOETTA_ARIA},
+    {FORM_CHANGE_ITEM_USE,          SPECIES_MELOETTA_GLOIRE_PASSE, ITEM_PARTITION_OUBLIEE},
+    {FORM_CHANGE_TERMINATOR},
+};
+
+// Gloire Passée (Danseuse et Chanteuse) : la Partition Oubliée ramène à la Forme Chant
+static const struct FormChange sMeloettaGloirePasseFormChangeTable[] =
+{
+    {FORM_CHANGE_ITEM_USE, SPECIES_MELOETTA_ARIA, ITEM_PARTITION_OUBLIEE},
     {FORM_CHANGE_TERMINATOR},
 };
 #endif //P_FAMILY_MELOETTA

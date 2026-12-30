@@ -3279,6 +3279,25 @@ u32 AbilityBattleEffects(enum AbilityEffect caseID, enum BattlerId battler, enum
                 effect++;
             }
             break;
+        case ABILITY_JAMBES_CASSEES:
+            if (shouldAbilityTrigger)
+            {
+                enum BattlerId allie = GetPartnerBattler(battler);
+
+                gEffectBattler = gBattlerAbility = battler;
+                if (IsDoubleBattle() && IsBattlerAlive(allie))
+                {
+                    SetStatChange(battler, STAT_SPEED, -1);
+                    SetStatChange(allie, STAT_DEF, 1);
+                }
+                else
+                {
+                    SetStatChange(battler, STAT_SPEED, -2);
+                }
+                BattleScriptCall(BattleScript_AbilityStatChange);
+                effect++;
+            }
+            break;
         case ABILITY_GRACE_APAISANTE:
             if (shouldAbilityTrigger)
             {

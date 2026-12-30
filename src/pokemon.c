@@ -6143,7 +6143,22 @@ enum Species GetFormChangeTargetSpeciesBoxMon(struct BoxPokemon *boxMon, enum Fo
         .status = GetBoxMonData(boxMon, MON_DATA_STATUS),
     };
 
-    return GetFormChangeTargetSpecies_Internal(ctx);
+    // Partition Oubliée : sans effet sur un Pokémon Obscur
+    if (method == FORM_CHANGE_ITEM_USE && gSpecialVar_ItemId == ITEM_PARTITION_OUBLIEE
+     && GetBoxMonData(boxMon, MON_DATA_IS_SHADOW))
+        return species;
+
+    return GetMeloettaGloirePasseFormForAbilityNum(GetFormChangeTargetSpecies_Internal(ctx),
+                                                   GetBoxMonData(boxMon, MON_DATA_ABILITY_NUM));
+}
+
+// Meloetta Gloire Passée : l'apparence suit l'emplacement du talent
+// (talent normal = Danseuse / Jambes Cassées, talent caché = Chanteuse / Voix Cassée)
+enum Species GetMeloettaGloirePasseFormForAbilityNum(enum Species species, u32 abilityNum)
+{
+    if (species == SPECIES_MELOETTA_GLOIRE_PASSE || species == SPECIES_MELOETTA_GLOIRE_PASSE_CHANTEUSE)
+        return abilityNum == 2 ? SPECIES_MELOETTA_GLOIRE_PASSE_CHANTEUSE : SPECIES_MELOETTA_GLOIRE_PASSE;
+    return species;
 }
 
 // Returns the current species if no form change is possible

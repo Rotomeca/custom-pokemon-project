@@ -1810,6 +1810,24 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_AbilityCapsule,
     },
 
+    [ITEM_PARTITION_OUBLIEE] =
+    {
+        .name = ITEM_NAME("Partition Oubliée"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Une vieille partition. Fait\n"
+            "passer Meloetta de la Gloire\n"
+            "Passée à la Forme Chant, et\n"
+            "inversement."
+        ),
+        .pocket = POCKET_KEY_ITEMS,
+        .sortType = ITEM_TYPE_FIELD_USE,
+        .type = ITEM_USE_PARTY_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_FormChange,
+        .iconPic = gItemIcon_RotomCatalog, // TODO : icône dédiée
+        .iconPalette = gItemIconPalette_RotomCatalog,
+    },
+
     [ITEM_ABILITY_PATCH] =
     {
         .name = ITEM_NAME("Patch Talent"),

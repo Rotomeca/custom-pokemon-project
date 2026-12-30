@@ -1531,6 +1531,12 @@ static const u16 sMeloettaFormSpeciesIdTable[] = {
     SPECIES_MELOETTA_PIROUETTE,
     FORM_SPECIES_END,
 };
+
+static const u16 sMeloettaGloirePasseFormSpeciesIdTable[] = {
+    SPECIES_MELOETTA_GLOIRE_PASSE,
+    SPECIES_MELOETTA_GLOIRE_PASSE_CHANTEUSE,
+    FORM_SPECIES_END,
+};
 #endif //P_FAMILY_MELOETTA
 
 #if P_FAMILY_GENESECT
