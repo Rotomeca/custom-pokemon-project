@@ -1514,12 +1514,12 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [x] ~~8.5 **Jauge de conscience** : affichage à la place de l'expérience, baisse en combattant et en marchant, attaques rendues peu à peu.~~
 - [x] ~~8.6 **Aura** : visible seulement avec un Kraknoix, Vibraninf ou Libégon doré dans l'équipe, même K.O.~~
 - [x] ~~8.7 **Snatcheur** : capture pendant un combat de dresseur, seulement sur un Obscur dont on voit l'aura.~~
-- [ ] 8.8 **Obscurs ratés** : enregistrés, puis utilisés par le professeur.
+- [x] ~~8.8 **Obscurs ratés** : enregistrés, puis utilisés par le professeur.~~ *(enregistrés à la fin d'un combat de Dresseur dans l'Obscurs Dex, état « Raté » ; Riolu du rival exclu)*
 - [x] ~~8.9 **Mode Retour et Appel**.~~
-- [ ] 8.10 **Parfums**.
+- [x] ~~8.10 **Parfums**.~~ *(Parfum −500, Parfum Sombre −1000, Parfum Pur : jauge vide ; 3 Parfums donnés au labo, vente à voir)*
 - [ ] 8.11 **Labo de Bourg-en-Vol** : carte, professeur. ~~Un PNJ provisoire le fait au Bois Clémenti (case 12, 34)~~ : le retirer ensuite.
-- [ ] 8.12 **Combat contre le professeur** : équipe créée à partir des ratés, aura toujours visible.
-- [ ] 8.13 **Célébi au labo** : appel du professeur après le premier Obscur **autre que Mordudor** (capturé ou donné, Meloetta comprise), même sans être jamais allé au labo, choix d'un Pokémon de l'équipe ou du PC, purification si la jauge est vide. Rattacher le script de purification déjà écrit (`Purification_EventScript_Pierre`). Refus avec un message pour Rayquaza et Sylveroy sans Kraknoix aux yeux dorés.
+- [x] ~~8.12 **Combat contre le professeur** : équipe créée à partir des ratés, aura toujours visible.~~ *(`TRAINER_PROF_IF`, équipe reconstruite depuis les `Shadow: N` des dresseurs ; vide tant que 8.15 n'est pas fait)*
+- [x] ~~8.13 **Célébi au labo** : appel du professeur après le premier Obscur **autre que Mordudor** (capturé ou donné, Meloetta comprise), même sans être jamais allé au labo, choix d'un Pokémon de l'équipe ou du PC, purification si la jauge est vide. Rattacher le script de purification déjà écrit (`Purification_EventScript_Pierre`). Refus avec un message pour Rayquaza et Sylveroy sans Kraknoix aux yeux dorés.~~ *(appel au premier Obscur ≠ Mordudor, purification équipe et PC ; la réception de Meloetta passera par `NoteMonInObscursDex`)*
 - [x] ~~8.14 **Purification** : expérience rendue, attaques remplacées, surnom possible.~~
 - [ ] 8.15 **Dresseurs Obscurs** placés dans Hoenn (`Shadow: N` dans `trainers.party`), d'après le tableau « Les 130 Pokémon Obscurs » : N est le numéro du tableau (1 à 130, Mordudor = 1). Le Carvanha du Sbire, au Bois Clémenti, ne sert qu'aux tests : le retirer ensuite, avec le PNJ provisoire.
 - [ ] 8.16 **Premières zones** : compléter avec des Pokémon qu'aucun dresseur Obscur ne possède. Pas besoin de les avoir tous.
@@ -1527,9 +1527,9 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [ ] 8.18 **Gène Gigamax** sur les douze Obscurs concernés (section 11). Attention : dans `trainers.party`, `Gigantamax: Yes` fait aussi Dynamaxer le Pokémon par le dresseur. Donner le gène sans déclencher le Dynamax, et vérifier qu'il reste après la capture, la purification et l'évolution.
 - [x] ~~8.19 **130 Obscurs, 130 numéros** : Mordudor = 1, Meloetta = 2, Sylveroy = 130. `Shadow: N` accepte 1 à 130.~~
 - [ ] 8.20 **Scène du « Pshit ! »** (Route 110) : professeur caché, deux appels, puis il vient vers le joueur. Don du Snatcheur et ouverture du labo. **Test** : répondre au 1er appel, au 2e, puis ignorer les deux ; vérifier aussi à vélo, et en faisant demi-tour vers Poivressel.
-- [ ] 8.21 **Rythme Noir et Pièces Noires** : deux nouvelles attaques Obscures.
+- [x] ~~8.21 **Rythme Noir et Pièces Noires** : deux nouvelles attaques Obscures.~~
 - [ ] 8.22 **Mordudor Obscur** : don à la première visite au labo, jauge normale (3000), quatre attaques fixées à la purification.
-- [ ] 8.23 **Attaque spéciale à la purification** : une par Obscur, d'après le tableau, compatible avec la liste d'attaques de chaque Obscur.
+- [x] ~~8.23 **Attaque spéciale à la purification** : une par Obscur, d'après le tableau, compatible avec la liste d'attaques de chaque Obscur.~~ *(colonne du CSV, via `src/data/obscurs_dex.h` généré par `dev_scripts/gen_obscurs_dex.py`)*
 - [ ] 8.24 **Métamorph, faux assistant** du labo : scène, combat, puis le vrai assistant qui le remplace (il vend la Shadow Ball après la Ligue).
 
 ### Étape 9. Rival

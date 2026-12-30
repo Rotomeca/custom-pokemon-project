@@ -864,6 +864,15 @@ Inspirés de Pokémon XD. Tous les réglages sont dans `include/config/shadow.h`
 4. La jauge du cœur baisse au combat, avec l'Appel et en marchant.
 5. Jauge vide : le Pokémon peut être purifié. Il récupère 80 % de l'EXP en réserve, ses EV, de nouvelles attaques et le Ruban National.
 
+### Obscurs ratés, Obscurs Dex, parfums et labo
+
+- **Ratés** : à la fin d'un combat de Dresseur, tout Obscur non capturé (sauf le Riolu du rival) passe « Raté » dans l'Obscurs Dex. Le **Prof. If** (élève du Prof. Seko) les affronte avec son équipe, reconstruite à chaque fois, aura toujours visible.
+- **Obscurs Dex** (menu Start, avec le Snatcheur) : 130 entrées, numéro du CSV (Mordudor = 1, Sylveroy = 130). États : ?, Vu, Raté, Obscur, Purifié. Le lieu est la zone de première rencontre. Haut/Bas : une entrée, Gauche/Droite : dix.
+- **Parfums** : Parfum (−500), Parfum Sombre (−1000), Parfum Pur (jauge vide). Objets d'équipe, sortent du mode Retour. 3 Parfums donnés au labo.
+- **Célébi** (labo) : purifie un Obscur de l'équipe ou du PC, jauge vide obligatoire ; Rayquaza et Sylveroy demandent un Kraknoix doré dans l'équipe. Le Prof. If appelle après le premier Obscur autre que Mordudor.
+- **Purification** : Ruban National (comme Pokémon XD) et attaque spéciale du CSV. **Rythme Noir** existe (Voix Cassée ne le change pas en Combat).
+- Régénérer le tableau de données : `python3 dev_scripts/gen_obscurs_dex.py`.
+
 ### Détection : les yeux dorés
 
 Un Pokémon Obscur de Dresseur n'est reconnu que si un membre de la lignée dorée (Kraknoix, Vibraninf ou Libégon dorés) est **dans l'équipe**, même K.O.
