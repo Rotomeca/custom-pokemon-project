@@ -713,6 +713,7 @@ struct BattleStruct
     u16 additionalEffectsCounter:4; // A counter for the additionalEffects applied by the current move in Cmd_setadditionaleffects
     u8 pursuitStoredSwitch; // Stored id for the Pursuit target's switch
     s32 battlerExpReward;
+    bool8 sceauAncienUsed[NUM_BATTLE_SIDES]; // Sceau Ancien : déjà lancé ce combat par un Pokémon de ce camp
     u32 aureoleBlockedHit[MAX_BATTLERS_COUNT]; // Auréole : identifiant du coup ignoré (0 = aucun)
     bool8 pasTitubantDodged[MAX_BATTLERS_COUNT]; // Pas Titubant : a esquivé la dernière attaque qui le visait
     bool8 coeurTendrePending[MAX_BATTLERS_COUNT]; // Cœur Tendre : le porteur vivant vient de sortir, son remplaçant direct sera soigné

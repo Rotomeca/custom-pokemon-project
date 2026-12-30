@@ -1324,6 +1324,13 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .encourageEncore = TRUE,
     },
 
+    [EFFECT_SCEAU_ANCIEN] =
+    {
+        .battleScript = BattleScript_EffectSceauAncien,
+        .battleTvScore = 0,
+        .encourageEncore = TRUE,
+    },
+
     [EFFECT_ESPRIT_DRAGON] =
     {
         .battleScript = BattleScript_EffectEspritDragon,

@@ -4422,6 +4422,13 @@ static s32 AI_CalcMoveEffectScore(enum BattlerId battlerAtk, enum BattlerId batt
         else
             ADJUST_SCORE(IncreaseStatUpScore(battlerAtk, battlerDef, STAT_DEF, 1));
         break;
+    case EFFECT_SCEAU_ANCIEN:
+        // Une seule fois par combat : inutile après usage
+        if (gBattleStruct->sceauAncienUsed[GetBattlerSide(battlerAtk)] || !AI_CanAnyStatChange(battlerAtk, battlerAtk, move))
+            ADJUST_SCORE(-10);
+        else
+            ADJUST_SCORE(GetStatChangeScore(battlerAtk, battlerDef, move));
+        break;
     case EFFECT_ESPRIT_DRAGON:
         if (!IsEspritDragonUseful(battlerAtk, move))
             ADJUST_SCORE(-10);

@@ -17637,6 +17637,39 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MoongeistBeam,
     },
 
+    [MOVE_SCEAU_ANCIEN] =
+    {
+        .name = COMPOUND_STRING("Sceau Ancien"),
+        .description = COMPOUND_STRING(
+            "Monte la Déf. et la Déf. Spé. du\n"
+            "lanceur et de son allié. Une seule\n"
+            "fois par combat et par équipe."
+        ),
+        .effect = EFFECT_SCEAU_ANCIEN,
+        .power = 0,
+        .type = TYPE_ROCK,
+        .accuracy = 0,
+        .pp = 5,
+        .target = TARGET_USER_AND_ALLY,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_STATUS,
+        .zMove = { .effect = Z_EFFECT_RESET_STATS },
+        .snatchAffected = TRUE,
+        .ignoresProtect = TRUE,
+        .mirrorMoveBanned = TRUE,
+        .metronomeBanned = TRUE,
+        .contestEffect = CONTEST_EFFECT_BETTER_IF_LAST,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_IronDefense,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = STAT_CHANGE_EFFECT_PLUS,
+            .defense = 1,
+            .spDef = 1,
+        }),
+    },
+
     [MOVE_FLYING_PRESS] =
     {
         .name = COMPOUND_STRING(

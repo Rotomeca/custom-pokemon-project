@@ -86,6 +86,12 @@ BattleScript_EffectEspritDragon::
 BattleScript_EspritDragonFin:
 	goto BattleScript_MoveEnd
 
+BattleScript_EffectSceauAncien::
+	attackcanceler
+	trysceauancien BattleScript_ButItFailed
+	trymovestatchanges
+	goto BattleScript_MoveEnd
+
 BattleScript_EffectStatChangeHalfHp::
 	attackcanceler
 	trymovestatchanges

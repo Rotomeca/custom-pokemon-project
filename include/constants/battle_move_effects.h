@@ -292,6 +292,7 @@ enum  BattleMoveEffects
     EFFECT_SHADOW_END,  // Retour Noir : recul de la moitié des PV actuels
     EFFECT_SHADOW_SHED, // Percée Noire
     EFFECT_SHADOW_HALF, // Chute Noire
+    EFFECT_SCEAU_ANCIEN, // Sceau Ancien : +1 Déf/Déf. Spé aux deux alliés, une fois par combat
     NUM_BATTLE_MOVE_EFFECTS,
 };
 

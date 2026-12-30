@@ -615,6 +615,7 @@ AI_DOUBLE_BATTLE_TEST("AI values moves above Splash, 801-900")
 
         // tests exist elsewhere
         case EFFECT_SHADOW_HALF: // Attaque de terrain sans intérêt à PV égaux : test/battle/shadow.c
+        case EFFECT_SCEAU_ANCIEN: // Limité à une fois par combat, score égal à Trempette : test/battle/move_effect/sceau_ancien.c
         case EFFECT_STAT_CHANGE:
         case EFFECT_DRAGON_CHEER:
             break;

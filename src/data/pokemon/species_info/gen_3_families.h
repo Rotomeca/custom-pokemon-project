@@ -6756,7 +6756,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
             gOverworldPalette_Wailord,
             gShinyOverworldPalette_Wailord
         )
-        .levelUpLearnset = sWailordLevelUpLearnset,
+        .levelUpLearnset = sWailordGuardianLevelUpLearnset,
         .teachableLearnset = sWailordTeachableLearnset,
     },
 
@@ -11779,7 +11779,7 @@ const struct SpeciesInfo gSpeciesInfoGen3[] =
             TRACKS_NONE,
             sAnimTable_Following
         )
-        .levelUpLearnset = sRelicanthLevelUpLearnset,
+        .levelUpLearnset = sRelicanthGuardianLevelUpLearnset,
         .teachableLearnset = sRelicanthTeachableLearnset,
         .eggMoveLearnset = sRelicanthEggMoveLearnset,
     },

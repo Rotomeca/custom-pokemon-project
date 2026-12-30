@@ -480,6 +480,62 @@ const struct NatureInfo gNaturesInfo[NUM_NATURES] =
 #include "data/pokemon/level_up_learnsets/gen_1.h" // Yellow
 #endif
 
+// Formes Gardien : movepool de base (Gen 9) auquel s'ajoutent les attaques du Sceau
+#if P_FAMILY_RELICANTH
+static const struct LevelUpMove sRelicanthGuardianLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_TACKLE),
+    LEVEL_UP_MOVE( 1, MOVE_HARDEN),
+    LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
+    LEVEL_UP_MOVE( 1, MOVE_ACCELEROCK),
+    LEVEL_UP_MOVE( 1, MOVE_SCEAU_ANCIEN),
+    LEVEL_UP_MOVE( 5, MOVE_WATER_GUN),
+    LEVEL_UP_MOVE(10, MOVE_ANCIENT_POWER),
+    LEVEL_UP_MOVE(15, MOVE_YAWN),
+    LEVEL_UP_MOVE(20, MOVE_DIVE),
+    LEVEL_UP_MOVE(25, MOVE_TAKE_DOWN),
+    LEVEL_UP_MOVE(30, MOVE_AQUA_TAIL),
+    LEVEL_UP_MOVE(35, MOVE_REST),
+    LEVEL_UP_MOVE(40, MOVE_FLAIL),
+    LEVEL_UP_MOVE(45, MOVE_HYDRO_PUMP),
+    LEVEL_UP_MOVE(50, MOVE_DOUBLE_EDGE),
+    LEVEL_UP_MOVE(50, MOVE_FOLLOW_ME),
+    LEVEL_UP_MOVE(55, MOVE_HEAD_SMASH),
+    LEVEL_UP_MOVE(55, MOVE_RECOVER),
+    LEVEL_UP_MOVE(60, MOVE_KINGS_SHIELD),
+    LEVEL_UP_END
+};
+#endif
+
+#if P_FAMILY_WAILMER
+static const struct LevelUpMove sWailordGuardianLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 1, MOVE_SOAK),
+    LEVEL_UP_MOVE( 1, MOVE_NOBLE_ROAR),
+    LEVEL_UP_MOVE( 1, MOVE_SPLASH),
+    LEVEL_UP_MOVE( 1, MOVE_GROWL),
+    LEVEL_UP_MOVE( 1, MOVE_ASTONISH),
+    LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
+    LEVEL_UP_MOVE( 1, MOVE_LIFE_DEW),
+    LEVEL_UP_MOVE( 1, MOVE_SPARKLING_ARIA),
+    LEVEL_UP_MOVE( 1, MOVE_SCEAU_ANCIEN),
+    LEVEL_UP_MOVE(15, MOVE_MIST),
+    LEVEL_UP_MOVE(18, MOVE_WATER_PULSE),
+    LEVEL_UP_MOVE(21, MOVE_HEAVY_SLAM),
+    LEVEL_UP_MOVE(24, MOVE_BRINE),
+    LEVEL_UP_MOVE(27, MOVE_WHIRLPOOL),
+    LEVEL_UP_MOVE(30, MOVE_DIVE),
+    LEVEL_UP_MOVE(33, MOVE_BOUNCE),
+    LEVEL_UP_MOVE(36, MOVE_BODY_SLAM),
+    LEVEL_UP_MOVE(39, MOVE_REST),
+    LEVEL_UP_MOVE(44, MOVE_AMNESIA),
+    LEVEL_UP_MOVE(49, MOVE_HYDRO_PUMP),
+    LEVEL_UP_MOVE(50, MOVE_HEAL_PULSE),
+    LEVEL_UP_MOVE(54, MOVE_WATER_SPOUT),
+    LEVEL_UP_MOVE(55, MOVE_PERISH_SONG),
+    LEVEL_UP_MOVE(60, MOVE_ORIGIN_PULSE),
+    LEVEL_UP_END
+};
+#endif
+
 #include "data/pokemon/teachable_learnsets.h"
 #include "data/pokemon/egg_moves.h"
 #include "data/pokemon/form_species_tables.h"

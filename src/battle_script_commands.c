@@ -13180,6 +13180,23 @@ void BS_TryElectrify(void)
     }
 }
 
+// Sceau Ancien : une seule fois par combat pour toute l'équipe
+void BS_TrySceauAncien(void)
+{
+    NATIVE_ARGS(const u8 *failInstr);
+    enum BattleSide side = GetBattlerSide(gBattlerAttacker);
+
+    if (gBattleStruct->sceauAncienUsed[side])
+    {
+        gBattleStruct->moveResultFlags[gBattlerTarget] |= MOVE_RESULT_FAILED;
+        gBattlescriptCurrInstr = cmd->failInstr;
+        return;
+    }
+
+    gBattleStruct->sceauAncienUsed[side] = TRUE;
+    gBattlescriptCurrInstr = cmd->nextInstr;
+}
+
 // Esprit Dragon, première fois depuis l'entrée : Dragon pur et talent Mystique
 void BS_TryEspritDragon(void)
 {

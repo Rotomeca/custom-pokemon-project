@@ -162,6 +162,9 @@ Les talents Début simple et Teratype sont décrits dans [la section 8](#8-autre
 | Esprit Dragon | Dragon | Statut | - | - | 20 | Atq. Spé. et Vitesse +1. La première fois depuis l'entrée, le lanceur devient aussi Dragon pur avec Mystique, jusqu'à sa sortie |
 | Screameur | Spectre | Spé. | 200 | - | 1 | Capacité Z de Sanscorps. Maudit la cible sans coûter de PV |
 | Terror G-Max | Normal | - | - | - | - | Attaque G-Max de Sanscorps, super efficace contre les Spectre |
+| Sceau Ancien | Roche | Statut | - | - | 5 | Défense et Déf. Spé. +1 pour le lanceur et son allié. Une seule fois par combat et par équipe (si un Pokémon l'a utilisée, aucun autre ne peut). Apprise au niveau 1 par les formes Gardien de Relicanth et Wailord |
+
+**Movepool des formes Gardien** : base inchangée, plus Sceau Ancien (niv. 1). Relicanth : Garde Large et Vif Roc (1), Par Ici (50), Soin (55), Bouclier Royal (60). Wailord : Fontaine de Vie et Aria de l'Écume (1), Vibra Soin (50), Requiem (55), Onde Originelle (60).
 
 ## 5. Objets
 
