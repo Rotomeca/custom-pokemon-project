@@ -49,6 +49,9 @@ const u8 gGiftRibbonDescriptionPart2_LoveForPokemon[] = _("porté à un POKéMON
 const u8 gGiftRibbonDescriptionPart1_Traveler[] = _("RUBAN voyageur");
 const u8 gGiftRibbonDescriptionPart2_Traveler[] = _("Brille d'un éclat doré.");
 
+const u8 gGiftRibbonDescriptionPart1_Partner[] = _("RUBAN partenaire");
+const u8 gGiftRibbonDescriptionPart2_Partner[] = _("Un compagnon de coeur.");
+
 const u8 gGiftRibbonDescriptionPart1_National[] = _("RUBAN national");
 const u8 gGiftRibbonDescriptionPart2_National[] = _("Un Pokémon purifié.");
 

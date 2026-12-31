@@ -131,7 +131,7 @@ enum __attribute__((packed)) Stat
 #define ARTIST_RIBBON        23
 #define EFFORT_RIBBON        24
 #define TRAVELER_RIBBON        25
-#define LAND_RIBBON          26
+#define PARTNER_RIBBON          26
 #define SKY_RIBBON           27
 #define COUNTRY_RIBBON       28
 #define NATIONAL_RIBBON      29

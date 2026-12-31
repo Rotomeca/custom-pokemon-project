@@ -104,7 +104,7 @@ enum MonData {
     MON_DATA_ARTIST_RIBBON,
     MON_DATA_EFFORT_RIBBON,
     MON_DATA_TRAVELER_RIBBON,
-    MON_DATA_LAND_RIBBON,
+    MON_DATA_PARTNER_RIBBON,
     MON_DATA_SKY_RIBBON,
     MON_DATA_COUNTRY_RIBBON,
     MON_DATA_NATIONAL_RIBBON,
@@ -213,7 +213,7 @@ struct PokemonSubstruct3
     u32 artistRibbon:1;   // Given at the Contest Hall by winning a Master Rank contest with at least 800 points, and agreeing to have the Pokémon's portrait placed in the museum after being offered.
     u32 effortRibbon:1;   // Given at Slateport's market to Pokémon with maximum EVs.
     u32 travelerRibbon:1;   // Ruban Voyageur : le Pokémon brille en doré à son entrée en combat.
-    u32 landRibbon:1;     // Never distributed.
+    u32 partnerRibbon:1;    // Ruban Partenaire : des cœurs apparaissent à l'entrée en combat.
     u32 skyRibbon:1;      // Never distributed.
     u32 countryRibbon:1;  // Distributed during Pokémon Festa '04 and '05 to tournament winners.
     u32 nationalRibbon:1; // Given to purified Shadow Pokémon in Colosseum/XD.

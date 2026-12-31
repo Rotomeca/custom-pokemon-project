@@ -2366,8 +2366,8 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
         case MON_DATA_TRAVELER_RIBBON:
             retVal = GetSubstruct3(boxMon)->travelerRibbon;
             break;
-        case MON_DATA_LAND_RIBBON:
-            retVal = GetSubstruct3(boxMon)->landRibbon;
+        case MON_DATA_PARTNER_RIBBON:
+            retVal = GetSubstruct3(boxMon)->partnerRibbon;
             break;
         case MON_DATA_SKY_RIBBON:
             retVal = GetSubstruct3(boxMon)->skyRibbon;
@@ -2438,7 +2438,7 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                 retVal += substruct3->artistRibbon;
                 retVal += substruct3->effortRibbon;
                 retVal += substruct3->travelerRibbon;
-                retVal += substruct3->landRibbon;
+                retVal += substruct3->partnerRibbon;
                 retVal += substruct3->skyRibbon;
                 retVal += substruct3->countryRibbon;
                 retVal += substruct3->nationalRibbon;
@@ -2461,7 +2461,7 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
                        | (substruct3->artistRibbon << 18)
                        | (substruct3->effortRibbon << 19)
                        | (substruct3->travelerRibbon << 20)
-                       | (substruct3->landRibbon << 21)
+                       | (substruct3->partnerRibbon << 21)
                        | (substruct3->skyRibbon << 22)
                        | (substruct3->countryRibbon << 23)
                        | (substruct3->nationalRibbon << 24)
@@ -2906,8 +2906,8 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
         case MON_DATA_TRAVELER_RIBBON:
             SET8(GetSubstruct3(boxMon)->travelerRibbon);
             break;
-        case MON_DATA_LAND_RIBBON:
-            SET8(GetSubstruct3(boxMon)->landRibbon);
+        case MON_DATA_PARTNER_RIBBON:
+            SET8(GetSubstruct3(boxMon)->partnerRibbon);
             break;
         case MON_DATA_SKY_RIBBON:
             SET8(GetSubstruct3(boxMon)->skyRibbon);

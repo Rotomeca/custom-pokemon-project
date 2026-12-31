@@ -135,7 +135,7 @@ struct
     {1, 1, ARTIST_RIBBON,        FALSE},
     {1, 1, EFFORT_RIBBON,        FALSE},
     {1, 1, TRAVELER_RIBBON,        TRUE},
-    {1, 1, LAND_RIBBON,          TRUE},
+    {1, 1, PARTNER_RIBBON,          TRUE},
     {1, 1, SKY_RIBBON,           TRUE},
     {1, 1, COUNTRY_RIBBON,       TRUE},
     {1, 1, NATIONAL_RIBBON,      TRUE},
@@ -839,6 +839,12 @@ static void PrintRibbonNameAndDescription(struct Pokenav_RibbonsSummaryMenu *men
         AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 1, color, TEXT_SKIP_DRAW, gGiftRibbonDescriptionPart1_Traveler);
         AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 17, color, TEXT_SKIP_DRAW, gGiftRibbonDescriptionPart2_Traveler);
     }
+    else if (ribbonId == PARTNER_RIBBON)
+    {
+        // Ruban Partenaire : nom et description fixes, indépendants de giftRibbons
+        AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 1, color, TEXT_SKIP_DRAW, gGiftRibbonDescriptionPart1_Partner);
+        AddTextPrinterParameterized3(menu->ribbonCountWindowId, FONT_NORMAL, 0, 17, color, TEXT_SKIP_DRAW, gGiftRibbonDescriptionPart2_Partner);
+    }
     else if (ribbonId == NATIONAL_RIBBON)
     {
         // Ruban National : donné à la purification d'un Pokémon Obscur, comme dans Pokémon XD
@@ -1135,7 +1141,7 @@ struct
     [ARTIST_RIBBON]        = { RIBBONGFX_ARTIST,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
     [EFFORT_RIBBON]        = { RIBBONGFX_EFFORT,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_3)},
     [TRAVELER_RIBBON]        = { RIBBONGFX_GIFT_1,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_2)},
-    [LAND_RIBBON]          = { RIBBONGFX_GIFT_1,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
+    [PARTNER_RIBBON]          = { RIBBONGFX_GIFT_1,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
     [SKY_RIBBON]           = { RIBBONGFX_GIFT_1,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
     [COUNTRY_RIBBON]       = { RIBBONGFX_GIFT_2,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_4)},
     [NATIONAL_RIBBON]      = { RIBBONGFX_GIFT_2,         TO_PAL_OFFSET(PALTAG_RIBBON_ICONS_5)},
