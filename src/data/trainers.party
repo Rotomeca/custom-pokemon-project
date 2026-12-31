@@ -7509,7 +7509,7 @@ Music: Hiker
 Double Battle: Yes
 AI: Basic Trainer
 
-SPECIES_ACETEAU
+SPECIES_HENTACULE
 Level: 25
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
@@ -7542,7 +7542,7 @@ Music: Hiker
 Double Battle: Yes
 AI: Basic Trainer
 
-SPECIES_ACETEAU
+SPECIES_HENTACULE
 Level: 27
 IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
@@ -7575,7 +7575,7 @@ Music: Hiker
 Double Battle: Yes
 AI: Basic Trainer
 
-SPECIES_ACETEAU
+SPECIES_HENTACULE
 Level: 30
 IVs: 3 HP / 3 Atk / 3 Def / 3 SpA / 3 SpD / 3 Spe
 
@@ -7608,7 +7608,7 @@ Music: Hiker
 Double Battle: Yes
 AI: Basic Trainer
 
-SPECIES_ACETEAU
+SPECIES_HENTACULE
 Level: 33
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
