@@ -11728,11 +11728,51 @@ Pic: Black Belt
 Gender: Male
 Music: Intense
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 
-Makuhita
-Level: 13
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+SPECIES_HITMONLEE @ ITEM_ORAN_BERRY
+Ability: ABILITY_UNBURDEN
+Level: 15
+Nature: Jolly
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 Spe
+- MOVE_HIGH_JUMP_KICK
+- MOVE_MACH_PUNCH
+- MOVE_BRICK_BREAK
+- MOVE_PROTECT
+
+SPECIES_HITMONCHAN @ ITEM_SITRUS_BERRY
+Ability: ABILITY_IRON_FIST
+Level: 15
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_MACH_PUNCH
+- MOVE_FIRE_PUNCH
+- MOVE_ICE_PUNCH
+- MOVE_THUNDER_PUNCH
+
+SPECIES_HITMONTOP @ ITEM_LEFTOVERS
+Ability: ABILITY_INTIMIDATE
+Level: 15
+Nature: Impish
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 HP / 20 Def
+- MOVE_FAKE_OUT
+- MOVE_WIDE_GUARD
+- MOVE_SUCKER_PUNCH
+- MOVE_PROTECT
+
+SPECIES_MEDITITE @ ITEM_FIGHTINIUM_Z
+Ability: ABILITY_PURE_POWER
+Level: 16
+Nature: Jolly
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 Spe
+- MOVE_JUMP_KICK
+- MOVE_BULK_UP
+- MOVE_ZEN_HEADBUTT
+- MOVE_PROTECT
 
 === TRAINER_SYLVIA ===
 Name: SYLVIA
