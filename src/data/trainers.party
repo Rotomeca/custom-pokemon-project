@@ -18938,3 +18938,45 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - MOVE_SPORE
 - MOVE_ASTONISH
 - MOVE_MEGA_DRAIN
+
+=== TRAINER_DAISY_OMBRE ===
+Name: NINA
+Class: Aroma Lady
+Pic: Aroma Lady
+Gender: Female
+Music: Female
+Double Battle: Yes
+AI: Basic Trainer
+
+SPECIES_CHERUBI
+Level: 22
+Shadow: 7
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_ONDE_NOIRE
+- MOVE_BRUME_NOIRE
+- MOVE_LEECH_SEED
+- MOVE_MORNING_SUN
+
+SPECIES_BUDEW
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_ABSORB
+- MOVE_GROWTH
+- MOVE_POISON_STING
+- MOVE_STUN_SPORE
+
+SPECIES_ROSELIA
+Level: 20
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_MEGA_DRAIN
+- MOVE_POISON_STING
+- MOVE_STUN_SPORE
+- MOVE_SWEET_SCENT
+
+SPECIES_FLABEBE
+Level: 19
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- MOVE_VINE_WHIP
+- MOVE_FAIRY_WIND
+- MOVE_WISH
+- MOVE_GRASSY_TERRAIN
