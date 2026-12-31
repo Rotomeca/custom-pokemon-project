@@ -5,19 +5,26 @@ FortreeCity_House1_EventScript_Trader::
 	lock
 	faceplayer
 	goto_if_set FLAG_FORTREE_NPC_TRADE_COMPLETED, FortreeCity_House1_EventScript_TradeCompleted
-	ingame_trade INGAME_TRADE_PLUSLE, FortreeCity_House1_Text_YouWillTradeWontYou, FortreeCity_House1_EventScript_DeclineTrade, FortreeCity_House1_EventScript_NotRequestedMon, FortreeCity_House1_Text_MonYouTakeCare
+	msgbox FortreeCity_House1_Text_Offer, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, GiveFortreeTerracool
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, FortreeCity_House1_EventScript_NoRoom
 	setflag FLAG_FORTREE_NPC_TRADE_COMPLETED
+	playfanfare MUS_OBTAIN_ITEM
+	message FortreeCity_House1_Text_Received
+	waitmessage
+	waitfanfare
+	closemessage
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PC, FortreeCity_House1_EventScript_SentToPC
+	msgbox FortreeCity_House1_Text_Given, MSGBOX_DEFAULT
 	release
 	end
 
-FortreeCity_House1_EventScript_DeclineTrade::
-	msgbox FortreeCity_House1_Text_YouWontTradeMe, MSGBOX_DEFAULT
-	release
-	end
+FortreeCity_House1_EventScript_SentToPC::
+	msgbox FortreeCity_House1_Text_SentToPC, MSGBOX_DEFAULT
+	return
 
-FortreeCity_House1_EventScript_NotRequestedMon::
-	bufferspeciesname STR_VAR_1, VAR_0x8009
-	msgbox FortreeCity_House1_Text_ThisIsntAMon, MSGBOX_DEFAULT
+FortreeCity_House1_EventScript_NoRoom::
+	msgbox FortreeCity_House1_Text_NoRoom, MSGBOX_DEFAULT
 	release
 	end
 
@@ -40,33 +47,39 @@ FortreeCity_House1_EventScript_Zigzagoon::
 	release
 	end
 
-FortreeCity_House1_Text_YouWillTradeWontYou:
-	.string "Aaaah, j'en veux un!\n"
-	.string "Il me faut un {STR_VAR_1}!\p"
-	.string "Je ferais n'importe quoi pour en\n"
-	.string "avoir un! C'est un vrai cri du cœur!\p"
-	.string "Maintenant que tu es au courant,\n"
-	.string "tu vas échanger ton {STR_VAR_1} \l"
-	.string "contre un {STR_VAR_2}, n'est-ce pas?$"
+FortreeCity_House1_Text_Offer:
+	.string "Aaaah, j'en ai trop!\n"
+	.string "Je ne sais plus quoi faire de ce\l"
+	.string "TERRACOOL!\p"
+	.string "Je ferais n'importe quoi pour lui\n"
+	.string "trouver un bon dresseur! C'est un vrai\l"
+	.string "cri du cœur!\p"
+	.string "Alors, {PLAYER}, tu le prends?\n"
+	.string "Je te le donne!$"
 
-FortreeCity_House1_Text_MonYouTakeCare:
+FortreeCity_House1_Text_Given:
 	.string "Ouais, super!\p"
-	.string "{STR_VAR_1}, bienvenue!\n"
-	.string "{STR_VAR_2}, fais attention à toi!$"
+	.string "TROMP, bienvenue dans ta nouvelle\n"
+	.string "famille!\p"
+	.string "{PLAYER}, fais attention à lui!$"
 
-FortreeCity_House1_Text_ThisIsntAMon:
-	.string "Ah non, je ne pense pas!\n"
-	.string "Ce n'est pas un {STR_VAR_1}.$"
+FortreeCity_House1_Text_Received:
+	.string "{PLAYER} reçoit un TERRACOOL!$"
 
-FortreeCity_House1_Text_YouWontTradeMe:
-	.string "Non? Tu ne veux pas faire d'échange?\n"
-	.string "Même après que je t'ai ouvert mon cœur?$"
+FortreeCity_House1_Text_SentToPC:
+	.string "Ton équipe est pleine.\n"
+	.string "TERRACOOL a été envoyé au PC.$"
+
+FortreeCity_House1_Text_NoRoom:
+	.string "Ton équipe et ton PC sont pleins.\p"
+	.string "Fais de la place, puis reviens me\n"
+	.string "voir.$"
 
 FortreeCity_House1_Text_GoingToMakeVolbeatStrong:
-	.string "A partir de maintenant, je vais rendre\n"
-	.string "ce MUCIOLE très fort!\p"
-	.string "J'espère que tu feras la même chose\n"
-	.string "avec POSIPI!$"
+	.string "Maintenant que TROMP a trouvé un\n"
+	.string "dresseur, je suis soulagé!\p"
+	.string "J'espère que tu en feras un TERRACOOL\n"
+	.string "très fort!$"
 
 FortreeCity_House1_Text_TradingMemoriesWithOthers:
 	.string "Echanger des POKéMON avec d'autres…\p"

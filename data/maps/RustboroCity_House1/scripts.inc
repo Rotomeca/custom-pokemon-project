@@ -5,19 +5,26 @@ RustboroCity_House1_EventScript_Trader::
 	lock
 	faceplayer
 	goto_if_set FLAG_RUSTBORO_NPC_TRADE_COMPLETED, RustboroCity_House1_EventScript_TradeCompleted
-	ingame_trade INGAME_TRADE_SEEDOT, RustboroCity_House1_Text_IllTradeIfYouWant, RustboroCity_House1_EventScript_DeclineTrade, RustboroCity_House1_EventScript_NotRequestedMon, RustboroCity_House1_Text_PleaseBeGoodToMyPokemon
+	msgbox RustboroCity_House1_Text_Offer, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, GiveRustboroTaupikeau
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, RustboroCity_House1_EventScript_NoRoom
 	setflag FLAG_RUSTBORO_NPC_TRADE_COMPLETED
+	playfanfare MUS_OBTAIN_ITEM
+	message RustboroCity_House1_Text_Received
+	waitmessage
+	waitfanfare
+	closemessage
+	call_if_eq VAR_RESULT, MON_GIVEN_TO_PC, RustboroCity_House1_EventScript_SentToPC
+	msgbox RustboroCity_House1_Text_Given, MSGBOX_DEFAULT
 	release
 	end
 
-RustboroCity_House1_EventScript_DeclineTrade::
-	msgbox RustboroCity_House1_Text_YouDontWantToThatsOkay, MSGBOX_DEFAULT
-	release
-	end
+RustboroCity_House1_EventScript_SentToPC::
+	msgbox RustboroCity_House1_Text_SentToPC, MSGBOX_DEFAULT
+	return
 
-RustboroCity_House1_EventScript_NotRequestedMon::
-	bufferspeciesname STR_VAR_1, VAR_0x8009
-	msgbox RustboroCity_House1_Text_DoesntLookLikeMonToMe, MSGBOX_DEFAULT
+RustboroCity_House1_EventScript_NoRoom::
+	msgbox RustboroCity_House1_Text_NoRoom, MSGBOX_DEFAULT
 	release
 	end
 
@@ -30,25 +37,29 @@ RustboroCity_House1_EventScript_Hiker::
 	msgbox RustboroCity_House1_Text_AllSortsOfPlaces, MSGBOX_NPC
 	end
 
-RustboroCity_House1_Text_IllTradeIfYouWant:
+RustboroCity_House1_Text_Offer:
 	.string "Hein? Mon POKéMON est mignon?\n"
 	.string "Bien sûr que je le sais.\p"
-	.string "Mais si tu veux, je suis d'accord pour\n"
-	.string "te l'échanger.\p"
-	.string "Je t'échange mon {STR_VAR_2} contre\n"
-	.string "un {STR_VAR_1} si tu veux.$"
+	.string "Mais j'en ai un deuxième, et je ne sais\n"
+	.string "plus quoi en faire.\p"
+	.string "Tiens, je te le donne! Mais sois\n"
+	.string "gentil avec lui.$"
 
-RustboroCity_House1_Text_PleaseBeGoodToMyPokemon:
+RustboroCity_House1_Text_Given:
 	.string "Hé hé…\n"
-	.string "Sois sympa avec mon POKéMON.$"
+	.string "Prends bien soin de PIKIO.$"
 
-RustboroCity_House1_Text_DoesntLookLikeMonToMe:
-	.string "Hein? Il ressemble pas vraiment à\n"
-	.string "un {STR_VAR_1}!$"
+RustboroCity_House1_Text_Received:
+	.string "{PLAYER} reçoit un TAUPIKEAU!$"
 
-RustboroCity_House1_Text_YouDontWantToThatsOkay:
-	.string "Oh, si tu ne veux pas, c'est d'accord.\n"
-	.string "Mais il est vraiment mignon, tu sais?$"
+RustboroCity_House1_Text_SentToPC:
+	.string "Ton équipe est pleine.\n"
+	.string "TAUPIKEAU a été envoyé au PC.$"
+
+RustboroCity_House1_Text_NoRoom:
+	.string "Ton équipe et ton PC sont pleins.\p"
+	.string "Fais de la place, puis reviens me\n"
+	.string "voir.$"
 
 RustboroCity_House1_Text_AnyPokemonCanBeCute:
 	.string "Tous les POKéMON peuvent être mignons\n"
