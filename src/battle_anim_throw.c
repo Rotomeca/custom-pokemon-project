@@ -2315,6 +2315,104 @@ static void Task_TravelerGlow(u8 taskId)
 
 #undef tGlowPhase
 
+// Cœurs à l'entrée d'un Pokémon portant le Ruban Partenaire.
+#define PARTNER_HEART_COUNT    6   // cœurs créés au total
+#define PARTNER_HEART_INTERVAL 3   // images entre deux cœurs
+#define PARTNER_HEART_LIFETIME 28  // images de montée d'un cœur
+
+#define tHeartIdx    data[2]
+#define tHeartAlive  data[3]
+#define tHeartLoaded data[4]
+#define tHeartTimer  data[5]
+
+#define sHeartTaskId data[0]
+#define sHeartPhase  data[1]
+#define sHeartAge    data[2]
+
+static const struct OamData sOamData_PartnerHeart =
+{
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
+    .priority = 1,
+};
+
+static void SpriteCB_PartnerHeart(struct Sprite *sprite)
+{
+    sprite->y2 -= 2;
+    sprite->x2 = Sin(sprite->sHeartPhase, 4);
+    sprite->sHeartPhase = (sprite->sHeartPhase + 12) & 0xFF;
+    sprite->sHeartAge++;
+    // Clignote sur la fin de la montée
+    if (sprite->sHeartAge > PARTNER_HEART_LIFETIME - 10)
+        sprite->invisible = sprite->sHeartAge % 2;
+    if (sprite->sHeartAge >= PARTNER_HEART_LIFETIME)
+    {
+        gTasks[sprite->sHeartTaskId].tHeartAlive--;
+        DestroySprite(sprite);
+    }
+}
+
+static const struct SpriteTemplate sPartnerHeartSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_RED_HEART,
+    .paletteTag = ANIM_TAG_RED_HEART,
+    .oam = &sOamData_PartnerHeart,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = SpriteCB_PartnerHeart,
+};
+
+static void Task_PartnerHearts(u8 taskId)
+{
+    enum BattlerId battler = gTasks[taskId].tBattler;
+
+    // Attend la fin des particules de la Ball
+    if (gBattleSpritesDataPtr->animationData->numBallParticles)
+        return;
+
+    if (gTasks[taskId].tHeartIdx < PARTNER_HEART_COUNT)
+    {
+        if (gTasks[taskId].tHeartTimer++ % PARTNER_HEART_INTERVAL == 0)
+        {
+            u8 x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X) + (gTasks[taskId].tHeartIdx % 3 - 1) * 14;
+            u8 y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y) + 8;
+            u8 spriteId = CreateSprite(&sPartnerHeartSpriteTemplate, x, y, 5);
+
+            if (spriteId != MAX_SPRITES)
+            {
+                gSprites[spriteId].sHeartTaskId = taskId;
+                gSprites[spriteId].sHeartPhase = gTasks[taskId].tHeartIdx * 40;
+                gTasks[taskId].tHeartAlive++;
+            }
+            gTasks[taskId].tHeartIdx++;
+        }
+        return;
+    }
+
+    // Attend la disparition du dernier cœur
+    if (gTasks[taskId].tHeartAlive > 0)
+        return;
+
+    if (gTasks[taskId].tHeartLoaded)
+    {
+        FreeSpriteTilesByTag(ANIM_TAG_RED_HEART);
+        FreeSpritePaletteByTag(ANIM_TAG_RED_HEART);
+    }
+    gBattleSpritesDataPtr->healthBoxesData[battler].finishedShinyMonAnim = TRUE;
+    DestroyTask(taskId);
+}
+
+#undef tHeartIdx
+#undef tHeartAlive
+#undef tHeartLoaded
+#undef tHeartTimer
+#undef sHeartTaskId
+#undef sHeartPhase
+#undef sHeartAge
+
 void TryShinyAnimation(enum BattlerId battler, struct Pokemon *mon)
 {
     bool8 isShiny;
@@ -2351,6 +2449,20 @@ void TryShinyAnimation(enum BattlerId battler, struct Pokemon *mon)
             u8 taskGlow = CreateTask(Task_TravelerGlow, 10);
 
             gTasks[taskGlow].tBattler = battler;
+            return;
+        }
+        // Le Ruban Partenaire passe après le shiny et le Ruban Voyageur
+        else if (GetMonData(mon, MON_DATA_PARTNER_RIBBON))
+        {
+            u8 taskHearts = CreateTask(Task_PartnerHearts, 10);
+
+            gTasks[taskHearts].tBattler = battler;
+            if (GetSpriteTileStartByTag(ANIM_TAG_RED_HEART) == 0xFFFF)
+            {
+                LoadCompressedSpriteSheetUsingHeap(&gBattleAnimTable[GET_TRUE_SPRITE_INDEX(ANIM_TAG_RED_HEART)].pic);
+                LoadSpritePalette(&gBattleAnimTable[GET_TRUE_SPRITE_INDEX(ANIM_TAG_RED_HEART)].palette);
+                gTasks[taskHearts].data[4] = TRUE; // tHeartLoaded
+            }
             return;
         }
     }
