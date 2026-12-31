@@ -862,13 +862,15 @@
 #define TRAINER_FACTEUR                     855
 #define TRAINER_VOYAGEUR_1                  856
 #define TRAINER_PROF_IF                     857
+#define TRAINER_SLATEPORT_THUG_1            858
+#define TRAINER_SLATEPORT_THUG_2            859
 
 // NOTE: Chaque dresseur utilise un flag pour savoir s'il est battu. MAX_TRAINERS_COUNT_EMERALD (1024) laisse de la place pour les dresseurs à venir.
 //       Le relever agrandit la sauvegarde (flags) et décale les flags suivants.
 //       More space can be made by shifting flags around in constants/flags.h or changing how trainer flags are handled
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define TRAINERS_COUNT_EMERALD     858
+#define TRAINERS_COUNT_EMERALD     860
 #define MAX_TRAINERS_COUNT_EMERALD 1024
 
 #if IS_FRLG
