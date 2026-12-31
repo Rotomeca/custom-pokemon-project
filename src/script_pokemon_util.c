@@ -766,6 +766,59 @@ u16 GiveVoyageurSepiatop(void)
     return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
 }
 
+static const u8 sText_PartnerGift_Pikio[] = _("PIKIO");
+static const u8 sText_PartnerGift_Kobe[] = _("KOBE");
+static const u8 sText_PartnerGift_Tromp[] = _("TROMP");
+static const u8 sText_PartnerGift_Alban[] = _("ALBAN");
+static const u8 sText_PartnerGift_The[] = _("THE");
+static const u8 sText_PartnerGift_Ludovic[] = _("LUDOVIC");
+static const u8 sText_PartnerGift_Gnagnaa[] = _("GNAGNAA");
+static const u8 sText_PartnerGift_Isis[] = _("ISIS");
+
+// Dons des anciens échanges PNJ d'Émeraude : Copain Ball, Ruban Partenaire, surnom et DO imposés.
+static u16 GivePartnerGiftMon(enum Species species, u8 level, const u8 *nickname, const u8 *otName, u8 otGender, u32 otId, enum Item item)
+{
+    struct Pokemon mon;
+    enum PokeBall ball = BALL_FRIEND;
+    u8 ribbon = TRUE;
+    u32 personality = GetMonPersonality(species, MON_GENDER_RANDOM, NATURE_RANDOM, RANDOM_UNOWN_LETTER);
+
+    CreateMon(&mon, species, level, personality, OTID_STRUCT_PRESET(otId));
+    SetMonData(&mon, MON_DATA_NICKNAME, nickname);
+    SetMonData(&mon, MON_DATA_OT_NAME, otName);
+    SetMonData(&mon, MON_DATA_OT_GENDER, &otGender);
+    SetMonData(&mon, MON_DATA_POKEBALL, &ball);
+    SetMonData(&mon, MON_DATA_HELD_ITEM, &item);
+    SetMonData(&mon, MON_DATA_PARTNER_RIBBON, &ribbon);
+    CalculateMonStats(&mon);
+
+    return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
+}
+
+// Rustboro, maison 1
+u16 GiveRustboroTaupikeau(void)
+{
+    return GivePartnerGiftMon(SPECIES_WIGLETT, 20, sText_PartnerGift_Pikio, sText_PartnerGift_Kobe, MALE, 38726, ITEM_SERIOUS_MINT);
+}
+
+// Cimetronelle, maison 1
+u16 GiveFortreeTerracool(void)
+{
+    return GivePartnerGiftMon(SPECIES_TOEDSCOOL, 25, sText_PartnerGift_Tromp, sText_PartnerGift_Alban, MALE, 73996, ITEM_MODEST_MINT);
+}
+
+// Pacifiville, maison 3
+u16 GivePacifidlogPoltchageist(void)
+{
+    return GivePartnerGiftMon(SPECIES_POLTCHAGEIST, 30, sText_PartnerGift_The, sText_PartnerGift_Ludovic, MALE, 46285, ITEM_CHOICE_SPECS);
+}
+
+// Salon de la Zone de Combat
+u16 GiveBattleFrontierMotisma(void)
+{
+    return GivePartnerGiftMon(SPECIES_ROTOM, 40, sText_PartnerGift_Gnagnaa, sText_PartnerGift_Isis, FEMALE, 91481, ITEM_AIR_BALLOON);
+}
+
 // Le Mordudor Obscur du Professeur (130e Obscur) : niveau 5, Obscur Ball.
 // Trois attaques Obscures et Ruée d'Or, bloquée jusqu'à 40 % de jauge.
 u16 GiveMordudorObscur(void)

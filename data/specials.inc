@@ -647,6 +647,10 @@ gSpecials::
 	def_special CheckAddCoins
 	def_special GiveGrandpaKraknoix
 	def_special GiveVoyageurSepiatop
+	def_special GiveRustboroTaupikeau
+	def_special GiveFortreeTerracool
+	def_special GivePacifidlogPoltchageist
+	def_special GiveBattleFrontierMotisma
 	def_special GiveMordudorObscur
 	def_special GiveMeloettaGloirePassee
 	def_special PartyHasArtistRibbon
