@@ -6625,6 +6625,9 @@ u32 GetObjectObjectCollidesWith(struct ObjectEvent *objectEvent, s16 x, s16 y, b
     if (objectEvent->localId == OBJ_EVENT_ID_FOLLOWER)
         return OBJECT_EVENTS_COUNT; // follower cannot collide with other objects, but they can collide with it
 
+    if (objectEvent->ignoreObjectCollision)
+        return OBJECT_EVENTS_COUNT;
+
     if (addCoords)
     {
         x += objectEvent->currentCoords.x;

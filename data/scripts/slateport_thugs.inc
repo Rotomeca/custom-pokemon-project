@@ -12,6 +12,8 @@ SlateportCity_EventScript_Thug1::
 SlateportCity_EventScript_Thug1Flee::
 	msgbox SlateportCity_Text_Thug1Flee, MSGBOX_DEFAULT
 	closemessage
+	setvar VAR_0x8004, LOCALID_SLATEPORT_THUG_1
+	special SetObjectIgnoreCollision
 	applymovement LOCALID_SLATEPORT_THUG_1, SlateportCity_Movement_Thug1Flee
 	waitmovement 0
 	removeobject LOCALID_SLATEPORT_THUG_1
@@ -36,6 +38,8 @@ SlateportCity_EventScript_Thug2::
 SlateportCity_EventScript_Thug2Flee::
 	msgbox SlateportCity_Text_Thug2Flee, MSGBOX_DEFAULT
 	closemessage
+	setvar VAR_0x8004, LOCALID_SLATEPORT_THUG_2
+	special SetObjectIgnoreCollision
 	applymovement LOCALID_SLATEPORT_THUG_2, SlateportCity_Movement_Thug2Flee
 	waitmovement 0
 	removeobject LOCALID_SLATEPORT_THUG_2

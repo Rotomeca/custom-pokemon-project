@@ -5789,3 +5789,12 @@ bool8 CheckAddCoins(void)
     else
         return TRUE;
 }
+
+// Fait traverser les autres objets (joueur compris) à l'objet de numéro local gSpecialVar_0x8004.
+void SetObjectIgnoreCollision(void)
+{
+    u8 objectEventId;
+
+    if (!TryGetObjectEventIdByLocalIdAndMap(gSpecialVar_0x8004, gSaveBlock1Ptr->location.mapNum, gSaveBlock1Ptr->location.mapGroup, &objectEventId))
+        gObjectEvents[objectEventId].ignoreObjectCollision = TRUE;
+}

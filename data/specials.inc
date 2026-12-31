@@ -649,3 +649,4 @@ gSpecials::
 	def_special GiveVoyageurSepiatop
 	def_special GiveMordudorObscur
 	def_special GetGrandpaMonInParty
+	def_special SetObjectIgnoreCollision
