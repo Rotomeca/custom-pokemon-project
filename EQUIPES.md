@@ -226,3 +226,73 @@ Tous les combats sont en duo. IV identiques dans les six statistiques.
 | Lougaroc | 46 | Lougarozélite | Griffe Dure | Jovial | 252 Att / 252 Vit / 4 PV | Lame de Roc, Vif Roc, Close Combat, Abri |
 | Froussardine | 46 | Baie Sitrus | Banc | Discret | 252 PV / 252 Att Spé / 4 Déf | Ocroupi, Coup d'Main, Laser Glace, Abri |
 | Pêchaminus | 46 | Restes | Emprise Toxique | Assuré | 252 PV / 252 Déf / 4 Déf Spé | Chaîne Malsaine, Dernier Mot, Ball'Ombre, Abri |
+
+## Arène du Village Myokara : les dresseurs
+
+Tous en duo, 4 Pokémon, IV 10, EV 20 / 20. Chaque équipe a un seul Pokémon de Hoenn, qui porte la **Combazélite** (Cristal Z Combat).
+
+### Baptiste · Riposte
+
+**Stratégie :** Machoke encaisse puis renvoie avec Riposte. Scraggy baisse l'Attaque adverse, Throh brûlé par son Orbe tape fort grâce à Cran.
+
+| Pokémon | Niv. | Objet | Talent | Nature | EV | Attaques |
+|---|---|---|---|---|---|---|
+| Machoke | 15 | Baie Oran | Cran | Rigide | 20 Att / 20 PV | Riposte, Casse-Brique, Éboulement, Abri |
+| Scraggy | 15 | Baie Sitrus | Intimidation | Rigide | 20 Att / 20 PV | Balayette, Mâchouille, Casse-Brique, Abri |
+| Throh | 16 | Orbe Flamme | Cran | Rigide | 20 Att / 20 PV | Projection, Vendetta, Gonflette, Abri |
+| Zangoose *(Hoenn)* | 16 | Combazélite | Immunité | Jovial | 20 Att / 20 Vit | Close Combat, Tranche, Vitesse Extrême, Abri |
+
+### Christine · Gonflette et danse-lames
+
+**Stratégie :** chacun se renforce avant de frapper ; Abri laisse le temps de s'installer.
+
+| Pokémon | Niv. | Objet | Talent | Nature | EV | Attaques |
+|---|---|---|---|---|---|---|
+| Hawlucha | 15 | Herbe Blanche | Délestage | Jovial | 20 Att / 20 Vit | Danse-Lames, Plaquage Aérien, Casse-Brique, Abri |
+| Sawk | 15 | Baie Sitrus | Fermeté | Rigide | 20 Att / 20 PV | Gonflette, Casse-Brique, Balayette, Abri |
+| Mienfoo | 15 | Baie Sitrus | Attention | Jovial | 20 Vit / 20 Att | Bluff, Forte-Paume, Coup d'Main, Abri |
+| Medicham *(Hoenn)* | 16 | Combazélite | Force Pure | Jovial | 20 Att / 20 Vit | Gonflette, Pied Voltigeur, Psykoud'Boul, Abri |
+
+### Laura · Poids lourds
+
+**Stratégie :** de gros Pokémon qui tiennent le coup ; Passimian relaie avec Coup d'Main.
+
+| Pokémon | Niv. | Objet | Talent | Nature | EV | Attaques |
+|---|---|---|---|---|---|---|
+| Stufful | 14 | Baie Oran | Pelage Fourni | Rigide | 20 Att / 20 PV | Câlinerie, Puissance, Cognobidon, Abri |
+| Passimian | 15 | Baie Sitrus | Receveur | Jovial | 20 Att / 20 PV | Close Combat, Éboulement, Coup d'Main, Abri |
+| Pancham | 15 | Baie Oran | Poing de Fer | Rigide | 20 Att / 20 PV | Mar-Teau, Éboulement, Mâchouille, Abri |
+| Hariyama *(Hoenn)* | 16 | Combazélite | Isograisse | Rigide | 20 Att / 20 PV | Forte-Paume, Mâchouille, Éboulement, Abri |
+
+### Enrique · Les trois frères et leur maître
+
+**Stratégie :** Hitmontop ouvre avec Bluff et Garde Large ; Hitmonlee et Hitmonchan frappent. Meditite, leur maître, a la Combazélite.
+
+| Pokémon | Niv. | Objet | Talent | Nature | EV | Attaques |
+|---|---|---|---|---|---|---|
+| Hitmonlee | 15 | Baie Oran | Délestage | Jovial | 20 Att / 20 Vit | Pied Voltigeur, Mach Punch, Casse-Brique, Abri |
+| Hitmonchan | 15 | Baie Sitrus | Poing de Fer | Rigide | 20 Att / 20 PV | Mach Punch, Poing-Feu, Poing-Glace, Poing-Éclair |
+| Hitmontop | 15 | Restes | Intimidation | Assuré | 20 PV / 20 Déf | Bluff, Garde Large, Coup Bas, Abri |
+| Meditite *(Hoenn)* | 16 | Combazélite | Force Pure | Jovial | 20 Att / 20 Vit | Pied Sauté, Gonflette, Psykoud'Boul, Abri |
+
+### Camille · Premier arrivé
+
+**Stratégie :** Mach Punch, Bluff, Feinte : qui joue le plus tôt gagne.
+
+| Pokémon | Niv. | Objet | Talent | Nature | EV | Attaques |
+|---|---|---|---|---|---|---|
+| Mankey | 14 | Baie Oran | Colérique | Jovial | 20 Att / 20 Vit | Mach Punch, Balayette, Coup d'Boule, Abri |
+| Sirfetch'd | 15 | Baie Sitrus | Attention | Rigide | 20 Att / 20 Vit | Feinte, Aéropique, Casse-Brique, Abri |
+| Falinks | 15 | Herbe Blanche | Armurbaston | Brave | 20 Att / 20 PV | Bluff, Coup d'Main, Casse-Brique, Abri |
+| Breloom *(Hoenn)* | 16 | Combazélite | Technicien | Jovial | 20 Att / 20 Vit | Mach Punch, Balle Graine, Spore, Abri |
+
+### Yvon · Les marins costauds
+
+**Stratégie :** corps à corps sur le pont ; Clobbopus provoque, Makuhita tient la Combazélite.
+
+| Pokémon | Niv. | Objet | Talent | Nature | EV | Attaques |
+|---|---|---|---|---|---|---|
+| Clobbopus | 14 | Baie Oran | Technicien | Jovial | 20 Att / 20 Vit | Provoc, Balayette, Casse-Brique, Abri |
+| Crabagarre | 15 | Baie Oran | Poing de Fer | Rigide | 20 Att / 20 PV | Mach Punch, Casse-Brique, Pince-Masse, Abri |
+| Poliwrath | 16 | Baie Sitrus | Absorbe-Eau | Rigide | 20 Att / 20 PV | Cascade, Casse-Brique, Hypnose, Abri |
+| Makuhita *(Hoenn)* | 16 | Combazélite | Cran | Rigide | 20 Att / 20 PV | Forte-Paume, Bluff, Éboulement, Abri |
