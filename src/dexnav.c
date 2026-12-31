@@ -182,7 +182,8 @@ static const u32 sHiddenMonIconGfx[] = INCGFX_U32("graphics/dexnav/hidden.png", 
 // strings
 static const u8 sText_DexNav_NoInfo[] = _("--------");
 static const u8 sText_DexNav_CaptureToSee[] = _("A capturer!");
-static const u8 sText_DexNav_PressRToRegister[] = _("R POUR ENREGISTRER!");
+static const u8 sText_DexNav_PressRToRegister[] = _("R: ENREGISTRER");
+static const u8 sText_DexNav_SelectTrainerCard[] = _("SELECT: DRESSEUR");
 static const u8 sText_DexNav_SearchForRegisteredSpecies[] = _("Rechercher {STR_VAR_1}");
 static const u8 sText_DexNav_NotFoundHere[] = _("Ce Pokémon n'est pas trouvable ici!");
 static const u8 sText_ThreeQmarks[] = _("???");
@@ -2144,12 +2145,28 @@ static void PrintCurrentSpeciesInfo(void)
     PutWindowTilemap(WINDOW_INFO);
 }
 
-static void PrintMapName(void)
+#define TOP_BAR_WIDTH       204
+#define TOP_BAR_TEXT_Y      2
+#define TOP_BAR_TEXT_GAP    8
+
+// Barre du haut : texte de recherche, rappel SELECT, puis le nom de la zone s'il reste de la place
+static void PrintTopBar(const u8 *leftText)
 {
+    s32 leftWidth = GetStringWidth(FONT_SMALL_NARROW, leftText, 0);
+    s32 hintWidth = GetStringWidth(FONT_SMALL_NARROW, sText_DexNav_SelectTrainerCard, 0);
+    s32 hintX = leftWidth + TOP_BAR_TEXT_GAP;
+    s32 mapWidth;
+    s32 mapX;
+
+    AddTextPrinterParameterized3(WINDOW_REGISTERED, FONT_SMALL_NARROW, 0, TOP_BAR_TEXT_Y, sFontColor_White, TEXT_SKIP_DRAW, leftText);
+    AddTextPrinterParameterized3(WINDOW_REGISTERED, FONT_SMALL_NARROW, hintX, TOP_BAR_TEXT_Y, sFontColor_White, TEXT_SKIP_DRAW, sText_DexNav_SelectTrainerCard);
+
     GetMapName(gStringVar3, GetCurrentRegionMapSectionId(), 0);
-    AddTextPrinterParameterized3(WINDOW_REGISTERED, FONT_NORMAL, 108 +
-                                 GetStringRightAlignXOffset(1, gStringVar3, MAP_NAME_LENGTH * GetFontAttribute(1, FONTATTR_MAX_LETTER_WIDTH)),
-                                 0, sFontColor_White, 0, gStringVar3);
+    mapWidth = GetStringWidth(FONT_SMALL_NARROW, gStringVar3, 0);
+    mapX = TOP_BAR_WIDTH - mapWidth;
+    if (hintX + hintWidth + TOP_BAR_TEXT_GAP <= mapX)
+        AddTextPrinterParameterized3(WINDOW_REGISTERED, FONT_SMALL_NARROW, mapX, TOP_BAR_TEXT_Y, sFontColor_White, TEXT_SKIP_DRAW, gStringVar3);
+
     CopyWindowToVram(WINDOW_REGISTERED, 3);
 }
 
@@ -2159,16 +2176,14 @@ static void PrintSearchableSpecies(enum Species species)
     PutWindowTilemap(WINDOW_REGISTERED);
     if (species == SPECIES_NONE)
     {
-        AddTextPrinterParameterized3(WINDOW_REGISTERED, FONT_NORMAL, 0, 0, sFontColor_White, TEXT_SKIP_DRAW, sText_DexNav_PressRToRegister);
+        PrintTopBar(sText_DexNav_PressRToRegister);
     }
     else
     {
         StringCopy(gStringVar1, GetSpeciesName(species));
         StringExpandPlaceholders(gStringVar4, sText_DexNav_SearchForRegisteredSpecies);
-        AddTextPrinterParameterized3(WINDOW_REGISTERED, FONT_NORMAL, 0, 0, sFontColor_White, TEXT_SKIP_DRAW, gStringVar4);
+        PrintTopBar(gStringVar4);
     }
-
-    PrintMapName();
 }
 
 static void CreateTypeIconSprites(void)
