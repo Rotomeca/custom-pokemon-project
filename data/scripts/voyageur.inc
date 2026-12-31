@@ -88,6 +88,10 @@ Voyageur_EventScript_Centre1Apres::
 	end
 
 Voyageur_EventScript_Cadeau1::
+	goto_if_set FLAG_VOYAGEUR_1_SPEECH_DONE, Voyageur_EventScript_Cadeau1Donner
+	msgbox Voyageur_Text_Cadeau, MSGBOX_DEFAULT
+	setflag FLAG_VOYAGEUR_1_SPEECH_DONE
+Voyageur_EventScript_Cadeau1Donner::
 	specialvar VAR_RESULT, GiveVoyageurSepiatop
 	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Voyageur_EventScript_PasDePlace
 	setflag FLAG_RECEIVED_VOYAGEUR_1
@@ -155,7 +159,9 @@ Voyageur_Text_SansKraknoix:
 	.string "Montre-moi ce que tu vaux.$"
 
 Voyageur_Text_Defaite:
-	.string "Ce fut un beau combat!\p"
+	.string "Ce fut un beau combat!$"
+
+Voyageur_Text_Cadeau:
 	.string "Tiens, prends ce POKéMON.\n"
 	.string "J'espère qu'il t'aidera.\p"
 	.string "Sa Méga-Évolution est particulière-\n"
