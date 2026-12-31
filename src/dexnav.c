@@ -2313,6 +2313,22 @@ void Task_OpenDexNavFromStartMenu(u8 taskId)
     }
 }
 
+// Retour du DexNav après la carte dresseur / le Pass Frontière
+static void CB2_ReturnToDexNav(void)
+{
+    DexNavGuiInit(CB2_ReturnToFieldWithOpenMenu);
+}
+
+static void Task_DexNavOpenPlayerCard(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        DexNavGuiFreeResources();
+        DestroyTask(taskId);
+        ShowPlayerCardOrFrontierPass(CB2_ReturnToDexNav);
+    }
+}
+
 static void Task_DexNavWaitFadeIn(u8 taskId)
 {
     if (!gPaletteFade.active)
@@ -2332,6 +2348,12 @@ static void Task_DexNavMain(u8 taskId)
         PlaySE(SE_POKENAV_OFF);
         BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_BLACK);
         task->func = Task_DexNavFadeAndExit;
+    }
+    else if (JOY_NEW(SELECT_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        BeginNormalPaletteFade(0xFFFFFFFF, 0, 0, 16, RGB_BLACK);
+        task->func = Task_DexNavOpenPlayerCard;
     }
     else if (JOY_NEW(DPAD_UP))
     {

@@ -335,10 +335,12 @@ static void AddStartMenuAction(u8 action)
 
 static void BuildNormalStartMenu(void)
 {
+    bool8 hasDexNav = DN_FLAG_DEXNAV_GET != 0 && FlagGet(DN_FLAG_DEXNAV_GET);
+
     if (FlagGet(FLAG_SYS_POKEDEX_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKEDEX);
 
-    if (DN_FLAG_DEXNAV_GET != 0 && FlagGet(DN_FLAG_DEXNAV_GET))
+    if (hasDexNav)
         AddStartMenuAction(MENU_ACTION_DEXNAV);
 
     // L'Obscurs Dex apparaît avec le Snatcheur ou le premier Obscur donné par le professeur
@@ -353,7 +355,9 @@ static void BuildNormalStartMenu(void)
     if (FlagGet(FLAG_SYS_POKENAV_GET) == TRUE)
         AddStartMenuAction(MENU_ACTION_POKENAV);
 
-    AddStartMenuAction(MENU_ACTION_PLAYER);
+    // Avec le DexNav, la carte dresseur s'ouvre depuis le DexNav (SELECT)
+    if (!hasDexNav)
+        AddStartMenuAction(MENU_ACTION_PLAYER);
     AddStartMenuAction(MENU_ACTION_SAVE);
     AddStartMenuAction(MENU_ACTION_OPTION);
     AddStartMenuAction(MENU_ACTION_EXIT);
@@ -750,6 +754,14 @@ static bool8 StartMenuPokeNavCallback(void)
     return FALSE;
 }
 
+void ShowPlayerCardOrFrontierPass(void (*callback)(void))
+{
+    if (!IsOverworldLinkActive() && !InUnionRoom() && FlagGet(FLAG_SYS_FRONTIER_PASS))
+        ShowFrontierPass(callback); // Display frontier pass
+    else
+        ShowPlayerTrainerCard(callback); // Display trainer card
+}
+
 static bool8 StartMenuPlayerNameCallback(void)
 {
     if (!gPaletteFade.active)
@@ -758,12 +770,7 @@ static bool8 StartMenuPlayerNameCallback(void)
         RemoveExtraStartMenuWindows();
         CleanupOverworldWindowsAndTilemaps();
 
-        if (IsOverworldLinkActive() || InUnionRoom())
-            ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); // Display trainer card
-        else if (FlagGet(FLAG_SYS_FRONTIER_PASS))
-            ShowFrontierPass(CB2_ReturnToFieldWithOpenMenu); // Display frontier pass
-        else
-            ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu); // Display trainer card
+        ShowPlayerCardOrFrontierPass(CB2_ReturnToFieldWithOpenMenu);
 
         return TRUE;
     }
