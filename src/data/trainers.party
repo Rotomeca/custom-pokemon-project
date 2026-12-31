@@ -11702,11 +11702,51 @@ Pic: Sailor
 Gender: Male
 Music: Male
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 
-Machop
-Level: 13
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+SPECIES_CLOBBOPUS @ ITEM_ORAN_BERRY
+Ability: ABILITY_TECHNICIAN
+Level: 14
+Nature: Jolly
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 Spe
+- MOVE_TAUNT
+- MOVE_LOW_KICK
+- MOVE_BRICK_BREAK
+- MOVE_PROTECT
+
+SPECIES_CRABRAWLER @ ITEM_ORAN_BERRY
+Ability: ABILITY_IRON_FIST
+Level: 15
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_MACH_PUNCH
+- MOVE_BRICK_BREAK
+- MOVE_CRABHAMMER
+- MOVE_PROTECT
+
+SPECIES_POLIWRATH @ ITEM_SITRUS_BERRY
+Ability: ABILITY_WATER_ABSORB
+Level: 16
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_WATERFALL
+- MOVE_BRICK_BREAK
+- MOVE_HYPNOSIS
+- MOVE_PROTECT
+
+SPECIES_MAKUHITA @ ITEM_FIGHTINIUM_Z
+Ability: ABILITY_GUTS
+Level: 16
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_FORCE_PALM
+- MOVE_FAKE_OUT
+- MOVE_ROCK_SLIDE
+- MOVE_PROTECT
 
 === TRAINER_LILITH ===
 Name: CAMILLE
