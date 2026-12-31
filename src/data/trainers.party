@@ -3251,11 +3251,51 @@ Pic: Black Belt
 Gender: Male
 Music: Intense
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 
-Machop
-Level: 13
-IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+SPECIES_MACHOKE @ ITEM_ORAN_BERRY
+Ability: ABILITY_GUTS
+Level: 15
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_COUNTER
+- MOVE_BRICK_BREAK
+- MOVE_ROCK_SLIDE
+- MOVE_PROTECT
+
+SPECIES_SCRAGGY @ ITEM_SITRUS_BERRY
+Ability: ABILITY_INTIMIDATE
+Level: 15
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_LOW_KICK
+- MOVE_CRUNCH
+- MOVE_BRICK_BREAK
+- MOVE_PROTECT
+
+SPECIES_THROH @ ITEM_FLAME_ORB
+Ability: ABILITY_GUTS
+Level: 16
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_STORM_THROW
+- MOVE_REVENGE
+- MOVE_BULK_UP
+- MOVE_PROTECT
+
+SPECIES_ZANGOOSE @ ITEM_FIGHTINIUM_Z
+Ability: ABILITY_IMMUNITY
+Level: 16
+Nature: Jolly
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 Spe
+- MOVE_CLOSE_COMBAT
+- MOVE_SLASH
+- MOVE_EXTREME_SPEED
+- MOVE_PROTECT
 
 === TRAINER_HITOSHI ===
 Name: HITOSHI
