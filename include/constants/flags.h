@@ -72,10 +72,10 @@
 #define FLAG_CELEBI_CALL_PENDING 0x32 // Un premier Obscur autre que Mordudor est obtenu : le Prof. If doit appeler
 #define FLAG_CELEBI_CALL_DONE 0x33 // Le Prof. If a appelé : Célébi est au labo
 #define FLAG_RECEIVED_PARFUMS_LAB 0x34 // 3 Parfums reçus du Prof. If au labo secret
-#define FLAG_UNUSED_0x035    0x35 // Unused Flag
-#define FLAG_UNUSED_0x036    0x36 // Unused Flag
-#define FLAG_UNUSED_0x037    0x37 // Unused Flag
-#define FLAG_UNUSED_0x038    0x38 // Unused Flag
+#define FLAG_SLATEPORT_GRANNY_TALKED 0x35 // La vieille dame de Poigne-Ville a donné la quête des voyous
+#define FLAG_DEFEATED_SLATEPORT_THUG_1 0x36 // Premier voyou de Poigne-Ville battu
+#define FLAG_DEFEATED_SLATEPORT_THUG_2 0x37 // Second voyou de Poigne-Ville battu
+#define FLAG_RECEIVED_SLATEPORT_GRANNY_MINT 0x38 // Aromate Jovial reçu de la vieille dame de Poigne-Ville
 #define FLAG_UNUSED_0x039    0x39 // Unused Flag
 #define FLAG_UNUSED_0x03A    0x3A // Unused Flag
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag
