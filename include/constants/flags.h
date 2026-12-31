@@ -79,8 +79,8 @@
 #define FLAG_RECEIVED_MELOETTA 0x39 // Meloetta Gloire Passée reçue du vieux directeur de Poivressel
 #define FLAG_RECEIVED_PARTITION_OUBLIEE 0x3A // Partition Oubliée reçue du vieux directeur de Poivressel
 #define FLAG_VOYAGEUR_1_SPEECH_DONE 0x3B // Discours du cadeau du premier combat du Voyageur déjà dit
-#define FLAG_UNUSED_0x03C    0x3C // Unused Flag
-#define FLAG_UNUSED_0x03D    0x3D // Unused Flag
+#define FLAG_HIDE_ROUTE_110_SBIRE_OMBRE 0x3C // Sbire du Groupe Ombre de la Route 110 (barre la route avec la Team Aqua)
+#define FLAG_HIDE_ROUTE_103_SBIRE_OMBRE 0x3D // Sbire du Groupe Ombre de la Route 103 (devant Nina)
 #define FLAG_UNUSED_0x03E    0x3E // Unused Flag
 #define FLAG_UNUSED_0x03F    0x3F // Unused Flag
 #define FLAG_UNUSED_0x040    0x40 // Unused Flag
