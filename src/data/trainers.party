@@ -8878,11 +8878,51 @@ Pic: Battle Girl
 Gender: Female
 Music: Intense
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 
-Meditite
-Level: 13
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+SPECIES_STUFFUL @ ITEM_ORAN_BERRY
+Ability: ABILITY_FLUFFY
+Level: 14
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_PLAY_ROUGH
+- MOVE_SUPERPOWER
+- MOVE_BELLY_DRUM
+- MOVE_PROTECT
+
+SPECIES_PASSIMIAN @ ITEM_SITRUS_BERRY
+Ability: ABILITY_RECEIVER
+Level: 15
+Nature: Jolly
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_CLOSE_COMBAT
+- MOVE_ROCK_SLIDE
+- MOVE_HELPING_HAND
+- MOVE_PROTECT
+
+SPECIES_PANCHAM @ ITEM_ORAN_BERRY
+Ability: ABILITY_IRON_FIST
+Level: 15
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_HAMMER_ARM
+- MOVE_ROCK_SLIDE
+- MOVE_CRUNCH
+- MOVE_PROTECT
+
+SPECIES_HARIYAMA @ ITEM_FIGHTINIUM_Z
+Ability: ABILITY_THICK_FAT
+Level: 16
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_FORCE_PALM
+- MOVE_CRUNCH
+- MOVE_ROCK_SLIDE
+- MOVE_PROTECT
 
 === TRAINER_CYNDY_1 ===
 Name: SANDRINE
