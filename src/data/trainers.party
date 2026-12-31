@@ -11715,11 +11715,51 @@ Pic: Battle Girl
 Gender: Female
 Music: Intense
 Double Battle: Yes
-AI: Basic Trainer
+AI: Smart Trainer
 
-Meditite
-Level: 13
-IVs: 18 HP / 18 Atk / 18 Def / 18 SpA / 18 SpD / 18 Spe
+SPECIES_MANKEY @ ITEM_ORAN_BERRY
+Ability: ABILITY_ANGER_POINT
+Level: 14
+Nature: Jolly
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 Spe
+- MOVE_MACH_PUNCH
+- MOVE_LOW_KICK
+- MOVE_HEADBUTT
+- MOVE_PROTECT
+
+SPECIES_SIRFETCHD @ ITEM_SITRUS_BERRY
+Ability: ABILITY_STEADFAST
+Level: 15
+Nature: Adamant
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 Spe
+- MOVE_FEINT
+- MOVE_AERIAL_ACE
+- MOVE_BRICK_BREAK
+- MOVE_PROTECT
+
+SPECIES_FALINKS @ ITEM_WHITE_HERB
+Ability: ABILITY_BATTLE_ARMOR
+Level: 15
+Nature: Brave
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 HP
+- MOVE_FAKE_OUT
+- MOVE_HELPING_HAND
+- MOVE_BRICK_BREAK
+- MOVE_PROTECT
+
+SPECIES_BRELOOM @ ITEM_FIGHTINIUM_Z
+Ability: ABILITY_TECHNICIAN
+Level: 16
+Nature: Jolly
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+EVs: 20 Atk / 20 Spe
+- MOVE_MACH_PUNCH
+- MOVE_BULLET_SEED
+- MOVE_SPORE
+- MOVE_PROTECT
 
 === TRAINER_CRISTIAN ===
 Name: ENRIQUE
