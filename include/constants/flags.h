@@ -76,8 +76,8 @@
 #define FLAG_DEFEATED_SLATEPORT_THUG_1 0x36 // Premier voyou de Poivressel battu
 #define FLAG_DEFEATED_SLATEPORT_THUG_2 0x37 // Second voyou de Poivressel battu
 #define FLAG_RECEIVED_SLATEPORT_GRANNY_MINT 0x38 // Aromate Jovial reçu de la vieille dame de Poivressel
-#define FLAG_UNUSED_0x039    0x39 // Unused Flag
-#define FLAG_UNUSED_0x03A    0x3A // Unused Flag
+#define FLAG_RECEIVED_MELOETTA 0x39 // Meloetta Gloire Passée reçue du vieux directeur de Poivressel
+#define FLAG_RECEIVED_PARTITION_OUBLIEE 0x3A // Partition Oubliée reçue du vieux directeur de Poivressel
 #define FLAG_UNUSED_0x03B    0x3B // Unused Flag
 #define FLAG_UNUSED_0x03C    0x3C // Unused Flag
 #define FLAG_UNUSED_0x03D    0x3D // Unused Flag
