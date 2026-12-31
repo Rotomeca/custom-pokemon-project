@@ -17,6 +17,8 @@ u16 GiveFacteurEgg(void);
 u16 GiveGrandpaKraknoix(void);
 u16 GiveVoyageurSepiatop(void);
 u16 GiveMordudorObscur(void);
+u16 GiveMeloettaGloirePassee(void);
+bool8 PartyHasArtistRibbon(void);
 u16 GetGrandpaMonInParty(void);
 
 // ID du grand-père : trop grand pour les 16 bits affichés, l'écran de résumé le traite à part

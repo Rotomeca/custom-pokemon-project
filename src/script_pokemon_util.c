@@ -786,6 +786,42 @@ u16 GiveMordudorObscur(void)
     return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
 }
 
+// La Meloetta Gloire Passée Obscure du vieux directeur de Poivressel : niveau 22, Mémoire Ball,
+// Jambes Cassées, Ruban Beauté (rang Normal). Chant Antique ne revient qu'à la purification.
+u16 GiveMeloettaGloirePassee(void)
+{
+    static const enum Move sMoves[MAX_MON_MOVES] = {MOVE_RYTHME_NOIR, MOVE_FOLIE_NOIRE, MOVE_ECHOED_VOICE, MOVE_CONFUSE_RAY};
+    struct Pokemon mon;
+    enum PokeBall ball = BALL_CHERISH;
+    u8 abilityNum = 0; // Jambes Cassées
+    u8 ribbon = 1;     // Ruban Beauté, rang Normal
+    u32 personality = GetMonPersonality(SPECIES_MELOETTA_GLOIRE_PASSE, MON_GENDER_RANDOM, NATURE_RANDOM, RANDOM_UNOWN_LETTER);
+
+    CreateMon(&mon, SPECIES_MELOETTA_GLOIRE_PASSE, 22, personality, OTID_STRUCT_PLAYER_ID);
+    SetMonData(&mon, MON_DATA_POKEBALL, &ball);
+    SetMonData(&mon, MON_DATA_ABILITY_NUM, &abilityNum);
+    SetMonData(&mon, MON_DATA_BEAUTY_RIBBON, &ribbon);
+    for (u32 i = 0; i < MAX_MON_MOVES; i++)
+        SetMonMoveSlot(&mon, sMoves[i], i);
+    MakeMonShadow(&mon, SHADOW_ID_MELOETTA);
+    NoteMonInObscursDex(&mon, OBSCURS_DEX_SHADOW);
+    CalculateMonStats(&mon);
+
+    return GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
+}
+
+// TRUE si un Pokémon de l'équipe a le Ruban Artiste (on teste le ruban, pas l'espèce)
+bool8 PartyHasArtistRibbon(void)
+{
+    for (u32 i = 0; i < gPlayerPartyCount; i++)
+    {
+        if (GetMonData(&gPlayerParty[i], MON_DATA_SANITY_HAS_SPECIES)
+         && GetMonData(&gPlayerParty[i], MON_DATA_ARTIST_RIBBON))
+            return TRUE;
+    }
+    return FALSE;
+}
+
 // Cherche dans l'équipe la lignée aux yeux dorés du grand-père (Kraknoix, Vibraninf, Libégon).
 // Renvoie TRUE et met son nom dans gStringVar1 si elle est présente.
 u16 GetGrandpaMonInParty(void)

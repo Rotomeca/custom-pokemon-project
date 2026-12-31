@@ -648,5 +648,7 @@ gSpecials::
 	def_special GiveGrandpaKraknoix
 	def_special GiveVoyageurSepiatop
 	def_special GiveMordudorObscur
+	def_special GiveMeloettaGloirePassee
+	def_special PartyHasArtistRibbon
 	def_special GetGrandpaMonInParty
 	def_special SetObjectIgnoreCollision
