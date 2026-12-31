@@ -1744,5 +1744,6 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/purification.inc"
 	.include "data/scripts/voyageur.inc"
 	.include "data/scripts/professeur_obscurs.inc"
+	.include "data/scripts/slateport_granny.inc"
 
 	.include "data/maps/LittlerootIndoorSecretLab/scripts.inc"
