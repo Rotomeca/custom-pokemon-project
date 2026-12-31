@@ -288,7 +288,14 @@ Route103_EventScript_RouteSign::
 	end
 
 Route103_EventScript_Daisy::
+	goto_if_set FLAG_HIDE_ROUTE_110_TEAM_AQUA, Route103_EventScript_DaisyShadow
 	trainerbattle_single TRAINER_DAISY, Route103_Text_DaisyIntro, Route103_Text_DaisyDefeated
+	msgbox Route103_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+@ Après le départ de la Team Aqua, Nina a reçu un Pokémon du sbire du Groupe Ombre
+Route103_EventScript_DaisyShadow::
+	trainerbattle_single TRAINER_DAISY_OMBRE, Route103_Text_DaisyShadowIntro, Route103_Text_DaisyDefeated
 	msgbox Route103_Text_DaisyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -447,3 +454,7 @@ Route103_Text_SbireOmbreDefeated:
 
 Route103_Text_SbireOmbreTsss:
 	.string "Tsssss…$"
+
+Route103_Text_DaisyShadowIntro:
+	.string "Ce type était louche, mais il m'a donné\n"
+	.string "un nouveau POKéMON, on essaye?$"
