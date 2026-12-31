@@ -137,7 +137,7 @@ Vérifier dans cet ordre :
 
 **Elle est donnée Obscure**
 
-- La Meloetta reçue à Vergazon est en Gloire Passée **et** Obscure.
+- La Meloetta reçue à Poivressel est en Gloire Passée **et** Obscure.
 - La **Partition Oubliée ne fonctionne pas** sur une Meloetta Obscure : il faut d'abord la purifier.
 - Elle suit toutes les règles des Obscurs, dont +50 % de Vitesse en combat, ce qui compense en partie Jambes Cassées.
 - Attaque Obscure : **Rythme Noir**, un Brouhaha Obscur (section 9).
@@ -401,7 +401,7 @@ Artiste ne peut être ni copié, ni échangé.
 | **Toupie** | Spinda | Objet tenu. Attaque, Défense, Atq. Spé, Déf. Spé et Vitesse x1,5, **sauf une, tirée au hasard** à chaque entrée | Certains Spinda sauvages la portent (Route 113). Proposition : 5 % de chances |
 | **Pierre Dimensionnelle** (affichée « Pierre Dimension ») | Pokémon à évolution impossible sur ce support | Fait évoluer à partir d'un certain niveau (règle ci-dessous) | Proposition : en vente à Nénucrique (le Voyageur n'en offre plus : Sepiatop évolue par niveau) |
 | **999 pièces de Mordudor** | Mordudor | Le font évoluer en Gromago | **À chaque victoire contre la Ligue** : une Poké Ball par terre dans la chambre du joueur, avec une lettre la première fois |
-| **Partition Oubliée** | Meloetta | Change entre Gloire Passée et Forme Chant. Réutilisable, hors combat. Sans effet sur une Meloetta Obscure | Ancien directeur de Vergazon, contre un Pokémon au Ruban Artiste |
+| **Partition Oubliée** | Meloetta | Change entre Gloire Passée et Forme Chant. Réutilisable, hors combat. Sans effet sur une Meloetta Obscure | Ancien directeur de Poivressel, contre un Pokémon au Ruban Artiste |
 
 **Pierre Dimensionnelle, règle de niveau**
 
@@ -750,11 +750,11 @@ Le grand-père du joueur a défié le Voyageur toute sa vie, sans jamais gagner.
 
 ### Meloetta, Gloire Passée
 
-1. **Vergazon.** L'ancienne salle de concours a fermé, remplacée par la Tente de Combat. L'ancien directeur confie Meloetta en Gloire Passée, talent Jambes Cassées, vers le niveau 20 à 25. Elle ne remontera sur scène que devant un vrai artiste.
+1. **Poivressel.** L'ancienne salle de concours a fermé, remplacée par la Tente de Combat. L'ancien directeur confie Meloetta en Gloire Passée, talent Jambes Cassées, vers le niveau 20 à 25. Elle ne remontera sur scène que devant un vrai artiste.
    - Si le joueur n'est **pas encore allé au labo**, on lui indique explicitement d'aller y voir le nouveau professeur, à **Bourg-en-Vol**. S'il y est déjà allé, pas d'indication. (Il a toujours le Snatcheur à ce moment-là.)
 2. **Nénucrique, voie normale.** Gagner les concours jusqu'au rang Master et obtenir le Ruban Artiste.
 3. **Nénucrique, raccourci caché.** Trouver le Queulorior du musée, qui a déjà le ruban. Indices : un tableau à la peinture fraîche, des traces de pas colorées, un visiteur qui se plaint qu'un tableau change chaque jour.
-4. **Retour à Vergazon.** Avec Meloetta et un Pokémon au ruban, le directeur donne la Partition Oubliée.
+4. **Retour à Poivressel.** Avec Meloetta et un Pokémon au ruban, le directeur donne la Partition Oubliée.
 5. **Purification.** Meloetta étant Obscure, il faut la faire purifier par Célébi, au labo, avant de pouvoir utiliser la Partition. Elle peut l'être avant ou après avoir obtenu la Partition.
 
 Le jeu doit vérifier le **ruban**, pas l'espèce. Queulorior ne se donne qu'une fois.
@@ -1012,7 +1012,7 @@ Tant qu'il n'est pas purifié, un Pokémon Obscur :
 - **Capture** : l'entrée passe à « Obscur », puis à « Purifié » à la purification.
 - **Le professeur** révèle les entrées manquantes (espèce et zone) par lots, **après chaque badge**. Ce sont les grosses révélations.
 - **Les planques des équipes adverses** contiennent des indices **bonus** : trouver un document révèle une ou plusieurs entrées.
-- **Mordudor** est débloqué à la première visite au labo, et **Meloetta** à sa réception à Vergazon.
+- **Mordudor** est débloqué à la première visite au labo, et **Meloetta** à sa réception à Poivressel.
 
 *Les exceptions*
 
@@ -1547,7 +1547,7 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 
 **Meloetta** (section 9)
 
-- [ ] 10.1 **Vergazon** : l'ancien directeur donne Meloetta, Gloire Passée, Jambes Cassées et Obscure.
+- [ ] 10.1 **Poivressel** : l'ancien directeur donne Meloetta, Gloire Passée, Jambes Cassées et Obscure.
 - [ ] 10.2 **Indication** vers le professeur si le joueur n'est pas encore allé au labo.
 - [ ] 10.3 **Ruban Artiste** : le jeu vérifie le ruban, pas l'espèce.
 - [ ] 10.4 **Queulorior du musée** à Nénucrique : indices et don unique, avec le ruban et quatre Gribouille.
