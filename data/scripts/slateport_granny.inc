@@ -1,11 +1,11 @@
-@ La vieille dame de Poigne-Ville : quête des 2 voyous qui embêtent les commerçants.
+@ La vieille dame de Poivressel : quête des 2 voyous qui embêtent les commerçants.
 @
 @ Flags :
 @   FLAG_SLATEPORT_GRANNY_TALKED         : elle a donné la quête
 @   FLAG_DEFEATED_SLATEPORT_THUG_1 / _2  : à poser dans les scripts de combat des voyous
 @   FLAG_RECEIVED_SLATEPORT_GRANNY_MINT  : récompense (Aromate Jovial) reçue
 @
-@ À rattacher dans Porymap : évènement 36 de Poigne-Ville (14, 53)
+@ À rattacher dans Porymap : évènement 36 de Poivressel (14, 53)
 
 SlateportCity_EventScript_ThugsGranny::
 	lock

@@ -1,8 +1,8 @@
-@ Les 2 voyous de Poigne-Ville (quête de la vieille dame, voir slateport_granny.inc).
+@ Les 2 voyous de Poivressel (quête de la vieille dame, voir slateport_granny.inc).
 @ Chacun possède un Pokémon Obscur donné par « un gars » : Coxy (n°4) et Osselait (n°5).
 @
 @ Après le combat, le voyou parle puis s'enfuit : son flag « battu » le cache à chaque chargement de la map.
-@ À rattacher dans Porymap : évènements 37 (5, 52) et 38 (10, 37) de Poigne-Ville
+@ À rattacher dans Porymap : évènements 37 (5, 52) et 38 (10, 37) de Poivressel
 
 SlateportCity_EventScript_Thug1::
 	trainerbattle_single TRAINER_SLATEPORT_THUG_1, SlateportCity_Text_Thug1Intro, SlateportCity_Text_Thug1Defeat, SlateportCity_EventScript_Thug1Flee
