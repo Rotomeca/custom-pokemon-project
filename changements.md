@@ -812,6 +812,8 @@ Dresseurs dont l'équipe (espèces ou niveaux) diffère de la base, commits et m
 | Identifiant | Nom | Équipe (niveau) |
 |---|---|---|
 | `GRUNT_PETALBURG_WOODS` | SBIRE | Garmissile (8), Carvanha (8) |
+| `GROUPE_OMBRE_SBIRE` | SBIRE | Soporifik Obscur (22), Miaouss (18), Miaouss d'Alola (18), Miaouss de Galar (18), Pitrouille (19), Brocelôme (20) |
+| `DAISY_OMBRE` | NINA | Ceribou Obscur (22), Rozbouton (18), Rozelia (20), Flabébé (19) |
 | `CINDY_1` | SANDY | Crèmy (7), Croquine (7) |
 | `WINSTON_1` | JEAN-MARIE | Miaouss (8), Miaouss d'Alola (10), Miaouss de Galar (7), Mordudor (9) |
 | `SIDNEY` | DAMIEN | Dimoret (46), Tyranocif (48), Tengalice (47), Angoliath (47), Absol (48), Yveltal (49) |
@@ -860,6 +862,13 @@ Inspirés de Pokémon XD. Tous les réglages sont dans `include/config/shadow.h`
 
 1. Le Sbire du Bois Clémenti a un Carvanha obscur.
 2. Un PNJ **provisoire** au Bois Clémenti (case 12, 34) donne le **Snatcheur**, puis purifie.
+
+### Sbire du Groupe Ombre (Routes 110 et 103)
+
+- **Route 110** : un sbire (sprite et thème de rencontre de la Team Rocket de RFVF, musique de combat RFVF, classe « GROUPE OMBRE ») est là tant que la Team Aqua barre la route. Il est interrompu à la défaite par « Rah ouais ! » puis « Tsssss », et part. Il a un Soporifik Obscur (n°6).
+- **Route 103** : si la Team Aqua est partie et que le sbire n'a pas été battu, on le retrouve devant Nina, même combat et mêmes dialogues de défaite.
+- **Nina** : une fois la Team Aqua partie (dans tous les cas), elle a un nouveau dialogue et une nouvelle équipe avec un Ceribou Obscur (n°7).
+- Flags : `FLAG_HIDE_ROUTE_110_SBIRE_OMBRE` (0x3C) et `FLAG_HIDE_ROUTE_103_SBIRE_OMBRE` (0x3D). Le sbire battu est le flag de dresseur `TRAINER_GROUPE_OMBRE_SBIRE`.
 3. Avec le Snatcheur, une Ball lancée contre un Dresseur capture son Pokémon Obscur. En duo, elle vise l'Obscur toute seule. Il n'y a ni page de Pokédex ni surnom.
 4. La jauge du cœur baisse au combat, avec l'Appel et en marchant.
 5. Jauge vide : le Pokémon peut être purifié. Il récupère 80 % de l'EXP en réserve, ses EV, de nouvelles attaques et le Ruban National.
