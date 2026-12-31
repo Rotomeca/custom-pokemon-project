@@ -814,6 +814,47 @@ Dresseurs dont l'équipe (espèces ou niveaux) diffère de la base, commits et m
 | `GRUNT_PETALBURG_WOODS` | SBIRE | Garmissile (8), Carvanha (8) |
 | `GROUPE_OMBRE_SBIRE` | SBIRE | Soporifik Obscur (22), Miaouss (18), Miaouss d'Alola (18), Miaouss de Galar (18), Pitrouille (19), Brocelôme (20) |
 | `DAISY_OMBRE` | NINA | Ceribou Obscur (22), Rozbouton (18), Rozelia (20), Flabébé (19) |
+| `AMY_AND_LIV_1` | EVE & AWA | Pachirisu (15), Emolga (15), Posipi (15) |
+| `ANDREW` | ALI | Ptitard (5), Rémoraid (10), Loupio (15), Geneau Obscur (22) |
+| `MIGUEL_1` | MICHEL | Skitty (15), Chaglam (15), Psystigri (15) |
+| `MARCOS` | JÉRÉMIA | Toxizap (15), Lixy (15), Statitik (15), Miaouss de Galar Obscur (22) |
+| `RHETT` | YORICK | Férosinge (15), Charpenti (15), Méditikka (15), Canarticho de Galar Obscur (22) |
+| `PETE` | LASZLO | Mustébouée (15), Viskuse (15), Kokiyas (15) |
+| `ISABELLE` | ISABEAU | Stari (15), Vorastérie (15), Coquiperl (15) |
+| `EDWARD` | ÉDOUARD | Munna (15), Lewsor (15), Spoink (15) |
+| `JACLYN` | JACQUELINE | Natu (16), Chovsourir (16), Scrutella (16) |
+| `EDWIN_1` | MARTIN | Larveyette (14), Mimantis (14), Lépidonille (14), Acéteau Obscur (22) |
+| `JACOB` | JACOB | Zébibron (6), Minisange (6), Charibari (14) |
+| `ANTHONY` | ANTHONY | Charibari (14), Têtampoule (14), Picassaut (14) |
+| `BENJAMIN_1` | BENJAMIN | Scalpion (16), Zapétrel (16), Tic (16) |
+| `JASMINE` | YASMINA | Statitik (14), Minisange (14), Picassaut (6) |
+| `ABIGAIL_1` | GAËLLE | Zébibron (16), Étourmi (16), Ponyta (16) |
+| `ALYSSA` | ALYSSA | Zapétrel (15), Pohm (15), Wattouat (15) |
+| `ISABEL_1` | ISABELLE | Mélo (14), Pichu (14), Posipi (14) |
+| `KALEB` | KALEB | Togedemaru (14), Négapi (14), Bombydou (14) |
+| `TIMMY` | TIM | Minisange (13), Galekid (15), Keunotor (13), Rattatac d'Alola Obscur (22) |
+| `JOSEPH` | JOSEPH | Chuchmur (14), Sonistrelle (14), Pohm (14), Fectre Obscur (22) |
+| `DAVID` | DAVID | Babimanta (25), Hypocéan (25), Carvanha (25) |
+| `ALICE` | ALICE | Loupio (24), Lovdisc (24), Flingouste (24) |
+| `HUEY` | HENRI | Férosinge (12), Picassaut (12), Machoc (12) |
+| `EDMOND` | EDMOND | Krabby (13), Ramoloss (13), Goélise (13) |
+| `RICKY_1` | RACHID | Psykokwak (13), Keunotor (13), Magicarpe (13) |
+| `LOLA_1` | LÉA | Axoloto (12), Hypotrempe (12), Carapuce (12) |
+| `AUSTINA` | AURÉLIA | Otaria (26), Khélocrok (26), Corayon (26) |
+| `GWEN` | GWENAËLLE | Têtarte (26), Coquiperl (26), Kokiyas (26) |
+| `CARTER` | FRANCIS | Poissoroy (25), Bargantua (25), Barloche (25) |
+| `MEL_AND_PAUL` | MEL & PAUL | Papilusion (27), Prismillon (27), Muciole (27) |
+| `CHANDLER` | JEANNOT | Tritonde (12), Sancoki (12), Ptitard (12) |
+| `HAILEY` | VÉRO | Azurill (13), Écayon (13), Otaquin (13) |
+| `ELIJAH` | ELLIAH | Airmure (25), Colombeau (25), Hélédelle (25) |
+| `AMY_AND_LIV_2` à `_6` | EVE & AWA | Rematchs à 6 : Pachirisu, Emolga, Posipi, Dedenne, Pikachu, Togedemaru. Dernier : Pikachu Gigamax |
+| `MIGUEL_2` à `_5` | MICHEL | Rematchs à 6 : Delcatty, Chaffreux, Mistigrix, Léopardus, Miaouss, Matoufeu. Dernier : Miaouss Gigamax |
+| `EDWIN_2` à `_5` | MARTIN | Rematchs à 6 : Manternel, Floramantis, Prismillon, Papilusion, Scarhino, Scarabrute. Dernier : Papilusion Gigamax |
+| `BENJAMIN_2` à `_5` | BENJAMIN | Rematchs à 6 : Scalproie, Fulgulairo, Cliticlic, Cizayox, Melmetal, Lucario. Dernier : Cizayox Méga |
+| `ABIGAIL_2` à `_5` | GAËLLE | Rematchs à 6 : Zéblitz, Étouraptor, Galopa, Roucarnage, Arcanin, Dodrio. Dernier : Roucarnage Méga |
+| `ISABEL_2` à `_5` | ISABELLE | Rematchs à 6 : Mélodelfe, Raichu, Posipi, Togekiss, Nanméouïe, Granbull. Dernier : Nanméouïe Méga |
+| `RICKY_2` à `_5` | RACHID | Rematchs à 6 : Akwakwak, Castorno, Léviator, Lokhlass, Flagadoss, Lamantine. Dernier : Lokhlass Gigamax |
+| `LOLA_2` à `_5` | LÉA | Rematchs à 6 : Maraiste, Hyporoi, Krabboss, Tentacruel, Tortank, Aquali. Dernier : Krabboss Gigamax |
 | `CINDY_1` | SANDY | Crèmy (7), Croquine (7) |
 | `WINSTON_1` | JEAN-MARIE | Miaouss (8), Miaouss d'Alola (10), Miaouss de Galar (7), Mordudor (9) |
 | `SIDNEY` | DAMIEN | Dimoret (46), Tyranocif (48), Tengalice (47), Angoliath (47), Absol (48), Yveltal (49) |
