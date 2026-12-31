@@ -6,7 +6,38 @@ Route103_MapScripts::
 Route103_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
+	call Route103_EventScript_UpdateSbireOmbre
 	end
+
+@ Le sbire du Groupe Ombre est là une fois la Team Aqua partie, s'il n'a pas été battu
+Route103_EventScript_UpdateSbireOmbre::
+	setflag FLAG_HIDE_ROUTE_103_SBIRE_OMBRE
+	goto_if_unset FLAG_HIDE_ROUTE_110_TEAM_AQUA, Common_EventScript_NopReturn
+	goto_if_defeated TRAINER_GROUPE_OMBRE_SBIRE, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_ROUTE_103_SBIRE_OMBRE
+	return
+
+Route103_EventScript_SbireOmbre::
+	lock
+	faceplayer
+	playbgm MUS_RG_ENCOUNTER_ROCKET, FALSE
+	msgbox Route103_Text_SbireOmbreIntro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_GROUPE_OMBRE_SBIRE, Route103_Text_SbireOmbreDefeated
+	msgbox Route103_Text_SbireOmbreTsss, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ROUTE103_SBIRE_OMBRE, Route103_Movement_SbireOmbreLeave
+	waitmovement 0
+	removeobject LOCALID_ROUTE103_SBIRE_OMBRE
+	setflag FLAG_HIDE_ROUTE_103_SBIRE_OMBRE
+	release
+	end
+
+Route103_Movement_SbireOmbreLeave:
+	walk_down
+	walk_down
+	walk_down
+	step_end
 
 Route103_OnLoad:
 	call_if_set FLAG_SYS_GAME_CLEAR, Route103_EventScript_OpenAlteringCave
@@ -408,3 +439,11 @@ Route103_Text_RouteSign:
 	.string "ROUTE 103\n"
 	.string "{DOWN_ARROW} ROSYERES$"
 
+Route103_Text_SbireOmbreIntro:
+	.string "Hé! Tu m'empêches de faire mon boulot!$"
+
+Route103_Text_SbireOmbreDefeated:
+	.string "Rah ouais!$"
+
+Route103_Text_SbireOmbreTsss:
+	.string "Tsssss…$"
