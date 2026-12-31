@@ -12,7 +12,16 @@ Route110_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 1, Route110_EventScript_SaveCyclingMusic
+	call Route110_EventScript_UpdateSbireOmbre
 	end
+
+@ Le sbire du Groupe Ombre n'est là que tant que la Team Aqua barre la route et qu'il n'a pas été battu
+Route110_EventScript_UpdateSbireOmbre::
+	setflag FLAG_HIDE_ROUTE_110_SBIRE_OMBRE
+	goto_if_set FLAG_HIDE_ROUTE_110_TEAM_AQUA, Common_EventScript_NopReturn
+	goto_if_defeated TRAINER_GROUPE_OMBRE_SBIRE, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_ROUTE_110_SBIRE_OMBRE
+	return
 
 Route110_EventScript_SaveCyclingMusic::
 	savebgm MUS_CYCLING
@@ -26,6 +35,29 @@ Route110_EventScript_BeginCylcingRoadChallenge::
 	special Special_BeginCyclingRoadChallenge
 	setvar VAR_CYCLING_CHALLENGE_STATE, 2
 	return
+
+Route110_EventScript_SbireOmbre::
+	lock
+	faceplayer
+	playbgm MUS_RG_ENCOUNTER_ROCKET, FALSE
+	msgbox Route110_Text_SbireOmbreIntro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_GROUPE_OMBRE_SBIRE, Route110_Text_SbireOmbreDefeated
+	msgbox Route110_Text_SbireOmbreTsss, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_ROUTE110_SBIRE_OMBRE, Route110_Movement_SbireOmbreLeave
+	waitmovement 0
+	removeobject LOCALID_ROUTE110_SBIRE_OMBRE
+	setflag FLAG_HIDE_ROUTE_110_SBIRE_OMBRE
+	release
+	end
+
+Route110_Movement_SbireOmbreLeave:
+	walk_left
+	walk_left
+	walk_left
+	walk_left
+	step_end
 
 Route110_EventScript_AquaGrunt1::
 	lock
@@ -991,3 +1023,14 @@ Route110_Text_KeepAnEyeOutForRival:
 	.string "Bon, je ferais bien d'y aller.\n"
 	.string "A bientôt, {PLAYER}{KUN}!$"
 
+Route110_Text_SbireOmbreIntro:
+	.string "C'est une blague?\p"
+	.string "Ces guignols m'empêchent de bosser…\p"
+	.string "Tiens, t'es qui, toi?\p"
+	.string "Viens là, j'ai besoin de me défouler!$"
+
+Route110_Text_SbireOmbreDefeated:
+	.string "Rah ouais!$"
+
+Route110_Text_SbireOmbreTsss:
+	.string "Tsssss…$"
