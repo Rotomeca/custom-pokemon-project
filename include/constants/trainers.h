@@ -522,6 +522,7 @@ enum TrainerClassID
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
     TRAINER_CLASS_VOYAGEUR,
+    TRAINER_CLASS_GROUPE_OMBRE,
 
     TRAINER_CLASS_COUNT,
 };
@@ -540,6 +541,7 @@ enum TrainerClassID
 #define TRAINER_ENCOUNTER_MUSIC_HIKER       11 // Used for Hikers, Ruin Maniacs, Kindlers, and Fishermen
 #define TRAINER_ENCOUNTER_MUSIC_INTERVIEWER 12
 #define TRAINER_ENCOUNTER_MUSIC_RICH        13 // Used for Rich Boys and Gentlemen
+#define TRAINER_ENCOUNTER_MUSIC_ROCKET      14 // Used for the Shadow Group (RGFV Team Rocket theme)
 
 #define TRAINER_GENDER_MALE   0
 #define TRAINER_GENDER_FEMALE 1

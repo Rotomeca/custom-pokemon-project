@@ -2459,7 +2459,8 @@ static inline bool32 IsTrainerIdToSwap(u16 trainerId)
     // In French, this displays as: SBIRE TEAM MAGMA instead of TEAM MAGMA SBIRE.
     return (class == TRAINER_CLASS_TEAM_MAGMA
             || class == TRAINER_CLASS_TEAM_AQUA
-            || class == TRAINER_CLASS_TEAM_ROCKET_FRLG);
+            || class == TRAINER_CLASS_TEAM_ROCKET_FRLG
+            || class == TRAINER_CLASS_GROUPE_OMBRE);
 }
 
 static inline void SwapTrainerNameAndClass(u16 trainerId, u8 **dst)
