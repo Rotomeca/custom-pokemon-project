@@ -329,9 +329,56 @@ Music: Aqua
 Double Battle: Yes
 AI: Basic Trainer
 
-Poochyena
+SPECIES_GARMISSILE
+Ability: Drizzle
 Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Water Gun
+- Ember
+- Screech
+- Fury Attack
+
+SPECIES_CORPHISH
+Ability: Adaptability
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bubble
+- Vise Grip
+- Harden
+- Leer
+
+SPECIES_WIMPOD
+Ability: Wimp Out
+Level: 11
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Struggle Bug
+- Sand Attack
+
+SPECIES_CARVANHA
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 31 SpD / 0 Spe
+- Bite
+- Rage
+- Leer
+- Water Gun
+
+SPECIES_POOCHYENA
+Ability: Quick Feet
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Bite
+- Howl
+- Sand Attack
+- Tackle
+
+SPECIES_BASCULIN_BLUE_STRIPED
+Ability: Adaptability
+Level: 12
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Aqua Jet
+- Bite
+- Headbutt
+- Water Gun
 
 === TRAINER_GRUNT_WEATHER_INST_1 ===
 Name: SBIRE
