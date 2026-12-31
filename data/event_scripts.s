@@ -1749,3 +1749,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/slateport_vieux_directeur.inc"
 
 	.include "data/maps/LittlerootIndoorSecretLab/scripts.inc"
+
+	.include "data/maps/Route123_RepereMechantRDC/scripts.inc"
+
+	.include "data/maps/Route123_RepereMechant_m1/scripts.inc"

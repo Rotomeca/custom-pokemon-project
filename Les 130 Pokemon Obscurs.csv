@@ -1,0 +1,131 @@
+﻿N°,Pokémon,Palier,Niv.,État,Types,Talent,Pourquoi lui,Dresseur et lieu,Note,Gène Gigamax,Attaques Obscures,Attaque spéciale (une fois purifié)
+1,Mordudor (Coffre),Avant le badge 3,5,Validé,Spectre,,Choisi par toi,Donné par le professeur à la première visite au labo,"Le premier Obscur. Niveau 5, donc difficile à purifier",,"Pièces Noires, Blocage Noir et Onde Noire (les 2 dernières proposées)","Jackpot, Chaîne Malsaine, Cœur de Rancœur, Ruée d'Or"
+2,Meloetta Gloire Passée,Avant le badge 3,22,Validé,Normal / Spectre,Jambes Cassées,Choisi par toi,"Poivressel, ancienne salle de concours","Gloire Passée, donnée à Poivressel",,"Rythme Noir, Folie Noire",Cortège Funèbre
+3,Riolu (rival),Avant le badge 7,38,Validé,Combat,,Choisi par toi,"Rival : incapturable Routes 110 et 119, donné après le combat de Nénucrique","Donné avec la Lucarite Z. Évolue par amitié, donc seulement une fois purifié",,"Charge Noire, Souffle Noir",Câlinerie
+4,Coxy,Avant le badge 3,22,Validé,Insecte / Vol,,Choisi par toi,"Décidé : Poivressel, voyou 1 (TRAINER_SLATEPORT_THUG_1)",Coxyclaque a Coloforce,,"Onde Noire, Brume Noire",Poing Météore
+5,Osselait,Avant le badge 3,22,Validé,Sol,,Choisi par toi,"Décidé : Poivressel, voyou 2 (TRAINER_SLATEPORT_THUG_2)",Le talent Souvenir d'une Mère est son caché,,"Assaut Noir, Souffle Noir",Vœu
+6,Soporifik,Avant le badge 3,22,Validé,Psy,Attention (caché),Choisi par toi,"Sbire du Groupe Ombre, Route 110 (puis Route 103 s'il n'est pas battu)",,,"Assaut Noir, Folie Noire",Peuralanuit
+7,Ceribou,Avant le badge 3,22,Validé,Plante,,Choisi par toi,"Route 103, Aromathérapeute (NINA), après le départ de la Team Aqua",Ceriflor a Don Floral,,"Onde Noire, Brume Noire",Telluriforce
+8,Fectre,Avant le badge 3,22,Validé,Feu,Spectre (caché),Choisi par toi,"Route 110, Guitariste (JOSEPH)",,,"Onde Noire, Folie Noire",Châtiment
+9,Acéteau,Avant le badge 3,22,Validé,Plante,Absorbe-Eau (caché),Choisi par toi,"Route 110, Collectionneur (MARTIN, EDWIN_1)",,,"Onde Noire, Blocage Noir",Machination
+10,Geneau,Avant le badge 3,22,Validé,Eau,Corps Sain (caché),Choisi par toi,"Route 103, Pêcheur (ALI, ANDREW)",,,"Onde Noire, Souffle Noir",Aqua-Jet
+11,Rattatac d'Alola,Avant le badge 3,22,Validé,Ténèbres / Normal,,Forme régionale,"Route 110, Gamin (TIM, TIMMY)",,,"Assaut Noir, Souffle Noir",Vitesse Extrême
+12,Miaouss d'Alola,Avant le badge 3,22,Validé,Ténèbres,,Forme régionale,"Proposé : Route 111, famille Stratège, la mère (VICTORIA)",,,"Pièces Noires, Assaut Noir",Ruée d'Or
+13,Miaouss de Galar,Avant le badge 3,22,Validé,Acier,,Forme régionale,"Route 103, Guitariste (JÉRÉMIA, MARCOS)",,,"Pièces Noires, Assaut Noir",Pisto-Poing
+14,Terraiste,Avant le badge 3,22,Validé,Poison / Sol,,Forme régionale,"Proposé : Route 117, Éleveur (ISAAC_1)","Axoloto de Paldea, évolué au niveau 20",,"Assaut Noir, Blocage Noir",Blockhaus
+15,Canarticho de Galar,Avant le badge 3,22,Validé,Combat,,Forme régionale,"Route 103, Karatéka (YORICK, RHETT)",,,"Assaut Noir, Souffle Noir",Lame Sainte
+16,Maskadra,Avant le badge 3,22,Validé,Insecte / Vol,,"Hoenn, absent d'Émeraude","Proposé : arène de Lavandia, Entomologiste (ANGELO)","Arakdo, évolué au niveau 22",,"Onde Noire, Folie Noire",Eau Revoir
+17,Méditikka,Avant le badge 3,22,Validé,Combat / Psy,,"Hoenn, absent d'Émeraude","Proposé : Route 117, Combattante (AISHA)",,,"Assaut Noir, Folie Noire",Mach Punch
+18,Rocabot,Avant le badge 3,22,Validé,Roche,,Variété,"Proposé : Route 111, Sbire du Groupe Ombre (OMBRE_ROUTE_111)",,,"Assaut Noir, Souffle Noir",Vitesse Extrême
+19,Debugant,Avant le badge 3,22,Validé,Combat,,Variété,"Décidé : Lavandia, Sbire du Groupe Ombre (OMBRE_LAVANDIA)",Donne ses trois évolutions au choix,,"Assaut Noir, Souffle Noir",Poing de Colère
+20,Massko,Avant le badge 4,27,Validé,Plante,,Starter introuvable,"Proposé : Route 114, Campeur (SHANE)",,,"Onde Noire, Souffle Noir",Lame Sainte
+21,Galifeu,Avant le badge 4,27,Validé,Feu / Combat,,Starter introuvable,"Proposé : Route 112, Pyromane (BRYANT)",,,"Charge Noire, Souffle Noir",Triple Axel
+22,Herbizarre,Avant le badge 4,27,Validé,Plante / Poison,,Starter introuvable,"Proposé : Route 112, Aromathérapeute (SHAYLA)",,Oui (Florizarre),"Onde Noire, Brume Noire",Canon Floral
+23,Carabaffe,Avant le badge 4,27,Validé,Eau,,Starter introuvable,"Proposé : Route 114, Pêcheur (NOLAN)",,Oui (Tortank),"Onde Noire, Percée Noire",Haute pression
+24,Sabelette d'Alola,Avant le badge 4,27,Validé,Glace / Acier,,Forme régionale,"Proposé : Route 111, Topdresseur Blanche (BROOKE_1)",,,"Charge Noire, Souffle Noir",Exifeu
+25,Triopikeur d'Alola,Avant le badge 4,27,Validé,Sol / Acier,,Forme régionale,"Proposé : Route 112, Montagnard (BRICE)",,,"Charge Noire, Percée Noire",Vitesse Extrême
+26,Gravalanch d'Alola,Avant le badge 4,27,Validé,Roche / Électrik,,Forme régionale,"Proposé : Mont Chimnée, Montagnard (SAWYER_1)",,,"Charge Noire, Chute Noire",Électacle
+27,Voltorbe de Hisui,Avant le badge 4,27,Validé,Électrik / Plante,,Forme régionale,"Proposé : Sentier Sinuroc, Triathlète (JULIO)",,,"Onde Noire, Folie Noire",Parabocharge
+28,Ponyta de Galar,Avant le badge 4,27,Validé,Psy,,Forme régionale,"Proposé : Mont Chimnée, Canon (MELISSA)",,,"Charge Noire, Brume Noire",Lame Sainte
+29,Togepi,Avant le badge 4,27,Validé,Fée,,Clin d'œil à Pokémon XD,"Proposé : Route 113, Sœur Parasol (MADELINE_1)",Un Obscur de XD,,"Onde Noire, Brume Noire",Vent Violent
+30,Excelangue,Avant le badge 4,27,Validé,Normal,,Clin d'œil à Pokémon XD,"Proposé : Route 114, Pokémaniac (STEVE_1)",Un Obscur de XD,,"Charge Noire, Blocage Noir",Lait à Boire
+31,Simularbre,Avant le badge 4,27,Validé,Roche,,Clin d'œil à Pokémon XD,"Proposé : Sentier Sinuroc, Montagnard (ERIC)",Obscur dans Pokémon Colosseum,,"Charge Noire, Folie Noire",Coloplante
+32,Rototaupe,Avant le badge 4,27,Validé,Sol,,Variété,"Proposé : Route 114, Montagnard (LENNY)",,,"Charge Noire, Percée Noire",Vif Roc
+33,Trousselin,Avant le badge 4,27,Validé,Acier / Fée,,Variété,"Proposé : Route 113, Pokémaniac (WYATT)",,,"Charge Noire, Blocage Noir",Bouclier Royal
+34,Baudrive,Avant le badge 4,27,Validé,Spectre / Vol,,Lore du Groupe Ombre,"Proposé : Route 113, Ornithologue (COBY)",,,"Onde Noire, Blocage Noir",Berceuse
+35,Roublenard,Avant le badge 4,27,Validé,Ténèbres,,Lore du Groupe Ombre,"Proposé : Route 114, Sbire du Groupe Ombre (OMBRE_ROUTE_114)","Un voleur, parfait pour un sbire",,"Onde Noire, Souffle Noir",Atk Danl'do
+36,Miamiasme,Avant le badge 4,27,Validé,Poison,,Lore du Groupe Ombre,"Proposé : Route 113, Ninja (LAO_1)",Né de déchets chimiques,Oui (Miasmax),"Charge Noire, Brume Noire",Grand Nettoyage
+37,Nucléos,Avant le badge 4,27,Validé,Psy,,Lore du Groupe Ombre,"Décidé : Site Météore, Léon (OMBRE_LEON_SITE_METEORE)","Une cellule, sujet de laboratoire",,"Onde Noire, Folie Noire",Vibra Soin
+38,Boskara,Avant le badge 5,30,Validé,Plante,,Starter introuvable,"Proposé : Clémentiville, Topdresseur Georges (GEORGE)",,,"Charge Noire, Souffle Noir",Force Chtonienne
+39,Chimpenfeu,Avant le badge 5,30,Validé,Feu / Combat,,Starter introuvable,"Proposé : Clémentiville, Topdresseur Bertrand (BERKE)",,,"Charge Noire, Folie Noire",Poing de Colère
+40,Prinplouf,Avant le badge 5,30,Validé,Eau,,Starter introuvable,"Proposé : Route 111, Campeur Julio (BRANDEN)",,,"Onde Noire, Percée Noire",Hydrolécule
+41,Lianaja,Avant le badge 5,30,Validé,Plante,,Starter introuvable,"Proposé : Clémentiville, Topdresseur Raphael (RANDALL)",,,"Charge Noire, Blocage Noir",Danse Draco
+42,Goupix d'Alola,Avant le badge 5,30,Validé,Glace,,Forme régionale,"Proposé : Clémentiville, Topdresseur Marie (MARY)",,,"Onde Noire, Brume Noire",Lance-Flammes
+43,Caninos de Hisui,Avant le badge 5,30,Validé,Feu / Roche,,Forme régionale,"Proposé : Route 111, Pique-nique Heidi (HEIDI)",,,"Charge Noire, Souffle Noir",Magmacho
+44,Tadmorv d'Alola,Avant le badge 5,30,Validé,Poison / Ténèbres,,Forme régionale,"Proposé : Route 110, Montagnard Al (ALAN)",,,"Charge Noire, Chute Noire",Rayon Gemme
+45,Ramoloss de Galar,Avant le badge 5,30,Validé,Psy,,Forme régionale,"Proposé : Clémentiville, Topdresseur Patrick (PARKER)",,,"Onde Noire, Folie Noire",Bain de Smog
+46,Bargantua Motif Blanc,Avant le badge 5,30,Validé,Eau,,Forme régionale,"Proposé : Route 111, Pique-nique Celia (CELIA)","De Hisui, le seul qui évolue en Paragruel",,"Charge Noire, Souffle Noir",Requiem
+47,Migalos,Avant le badge 5,30,Validé,Insecte / Poison,Filature,Choisi par toi,"Proposé : Route 111, Campeur Tristan (DREW)",,,"Charge Noire, Blocage Noir",Escarmouche
+48,Escroco,Avant le badge 5,30,Validé,Sol / Ténèbres,,Variété,"Proposé : Route 111, Sbire du Groupe Ombre (OMBRE_DESERT)",,,"Charge Noire, Souffle Noir",Crocs Givre
+49,Hippopotas,Avant le badge 5,30,Validé,Sol,,Variété,"Proposé : Route 111, Campeur Yanis (BEAU)",,,"Charge Noire, Ciel Noir",Amass'Sable
+50,Rapion,Avant le badge 5,30,Validé,Poison / Insecte,,Variété,"Proposé : Route 111, Ruinemaniac Kenzo (BRYAN)",,,"Charge Noire, Blocage Noir",Blockhaus
+51,Grimalin,Avant le badge 5,30,Validé,Ténèbres / Fée,,Lore du Groupe Ombre,"Décidé : Route 111, Sbire du Groupe Ombre (OMBRE_DESERT)",,Oui (Angoliath),"Charge Noire, Folie Noire",Direct Toxik
+52,Carabing,Avant le badge 5,30,Validé,Insecte,,Variété,"Proposé : Route 110, Campeur Justin (JUSTIN)",Évolue avec la Pierre Dimensionnelle,,"Charge Noire, Percée Noire",Bouclier Royal
+53,Escargaume,Avant le badge 5,30,Validé,Insecte,,Variété,"Proposé : Clémentiville, Topdresseur Magalie (ALEXIA)",Évolue avec la Pierre Dimensionnelle,,"Onde Noire, Brume Noire",Vitesse Extrême
+54,Lippoutou,Avant le badge 5,30,Validé,Glace / Psy,,Variété,"Proposé : Route 111, Pique-nique Genevieve (BECKY)",,,"Onde Noire, Folie Noire",Pouvoir Lunaire
+55,Mimantis,Avant le badge 5,30,Validé,Plante,,Variété,"Proposé : Clémentiville, Topdresseur Joelle (JODY)",,,"Charge Noire, Souffle Noir",Attrap'
+56,Grotichon,Avant le badge 6,33,Validé,Feu / Combat,,Starter introuvable,"Proposé : Route 119, Saltimbanque Melvil (DAYTON)",,,"Charge Noire, Souffle Noir",Mach Punch
+57,Boguérisse,Avant le badge 6,33,Validé,Plante,,Starter introuvable,"Proposé : Route 119, Pokémon Ranger Michael (JACKSON_1)",,,"Charge Noire, Percée Noire",Exuviation
+58,Croâporal,Avant le badge 6,33,Validé,Eau,,Starter introuvable,"Proposé : Chenal 106, Nageur Dominique (DOUGLAS)",,,"Onde Noire, Folie Noire",Aurasphère
+59,Matoufeu,Avant le badge 6,33,Validé,Feu,,Starter introuvable,"Proposé : Route 119, Ninja fan Takashi (TAKASHI)",,,"Charge Noire, Souffle Noir",Flying Press
+60,Qwilfish de Hisui,Avant le badge 6,33,Validé,Ténèbres / Poison,,Forme régionale,"Proposé : Chenal 105, Nageur Aurelien (DOMINIK)",,,"Charge Noire, Chute Noire",Pico-Défense
+61,Farfuret de Hisui,Avant le badge 6,33,Validé,Combat / Poison,,Forme régionale,"Proposé : Route 115, Ninja fan Ralph (JAIDEN)",,,"Charge Noire, Souffle Noir",Triple Axel
+62,Raichu d'Alola,Avant le badge 6,33,Validé,Électrik / Psy,,Forme régionale,"Proposé : Chenal 108, Topdresseur Carolina (CAROLINA)",,,"Éclair Noir, Brume Noire",Vibraqua
+63,Noadkoko d'Alola,Avant le badge 6,33,Validé,Plante / Dragon,,Forme régionale,"Proposé : Route 119, Pokémon Ranger Catherine (CATHERINE_1)",,,"Onde Noire, Chute Noire",Danse Draco
+64,Ossatueur d'Alola,Avant le badge 6,33,Validé,Feu / Spectre,,Forme régionale,"Proposé : Chenal 108, Marin Lambert (CORY_1)",,,"Charge Noire, Ciel Noir",Hommage Posthume
+65,Darumarond de Galar,Avant le badge 6,33,Validé,Glace,,Forme régionale,"Proposé : Route 115, Karateka Koichi (KOICHI)",,,"Charge Noire, Souffle Noir",Flamme Croix
+66,Tutafeh de Galar,Avant le badge 6,33,Validé,Sol / Spectre,,Forme régionale,"Proposé : Route 119, Athaïs (OMBRE_ATHAIS_ROUTE_119)",,,"Charge Noire, Blocage Noir",Runes
+67,Brocélôme,Avant le badge 6,33,Validé,Spectre / Plante,,Lore du Groupe Ombre,"Décidé : Route 119, Athaïs (OMBRE_ATHAIS_ROUTE_119)",Un esprit d'enfant perdu,,"Charge Noire, Blocage Noir",Soin
+68,Pitrouille,Avant le badge 6,33,Validé,Spectre / Plante,,Lore du Groupe Ombre,"Décidé : Route 119, Athaïs (OMBRE_ATHAIS_ROUTE_119)",,,"Charge Noire, Ciel Noir",Cortège Funèbre
+69,Salarsen,Après la Ligue,70,Validé,Électrik / Poison,,Variété,"Proposé : Base du Groupe Ombre (Route 123), Léon (OMBRE_LEON_BASE)",,Oui,"Éclair Noir, Folie Noire",Aria de l'Écume
+70,Strassie,Avant le badge 6,33,Validé,Roche / Fée,,Variété,"Proposé : Épave, Ruinemaniac Renaud (GARRISON)",,,"Charge Noire, Percée Noire",Orage Adamantin
+71,Verpom,Avant le badge 6,33,Validé,Plante / Dragon,,Variété,"Proposé : Épave, Jeune couple Rita & Joe (KIRA_AND_DAN_1)",,"Oui (Pomdrapi, Dratatin)","Onde Noire, Brume Noire",Nappage
+72,Motorizard,Avant le badge 6,33,Validé,Dragon / Normal,,Variété,"Proposé : Chenal 107, Triathlete Yann (CAMRON)",,,"Charge Noire, Souffle Noir",Roue de Feu
+73,Sonistrelle,Avant le badge 6,33,Validé,Vol / Dragon,,Variété,"Proposé : Route 118, Ornithologue Pedro (PERRY)",,,"Aéro Noir, Brume Noire",Vibrécaille
+74,Oratoria,Avant le badge 7,40,Validé,Eau / Fée,,Starter introuvable,"Proposé : Route 121, Topdresseur Christine (CRISTIN_1)",,,"Rage Noire, Onde Noire, Folie Noire",Chant Antique
+75,Gorythmic,Après la Ligue,70,Validé,Plante,,Starter introuvable,"Proposé : Base du Groupe Ombre (Route 123), Athaïs (OMBRE_ATHAIS_BASE)",,Oui,"Bélier Noir, Charge Noire, Souffle Noir",Solherbe
+76,Pyrobut,Après la Ligue,70,Validé,Feu,,Starter introuvable,"Proposé : Base du Groupe Ombre (Route 123), Athaïs (OMBRE_ATHAIS_BASE)",,Oui,"Bélier Noir, Charge Noire, Souffle Noir",Botte Sucrette
+77,Lézargus,Après la Ligue,70,Validé,Eau,,Starter introuvable,"Proposé : Base du Groupe Ombre (Route 123), Athaïs (OMBRE_ATHAIS_BASE)",,Oui,"Rage Noire, Onde Noire, Brume Noire",Élecanon
+78,Smogogo de Galar,Après la Ligue,70,Validé,Poison / Fée,,Forme régionale,"Proposé : Base du Groupe Ombre (Route 123), Léon (OMBRE_LEON_BASE)",,,"Bélier Noir, Charge Noire, Ciel Noir",Jet de Vapeur
+79,M. Mime de Galar,Avant le badge 7,40,Validé,Glace / Psy,,Forme régionale,"Proposé : Route 121, Topdresseur Marcel (MARCEL)",,,"Froid Noir, Onde Noire, Percée Noire",Danse Aquatique
+80,"Tauros de Paldea, Race Combative",Après la Ligue,70,Validé,Combat,,Forme régionale,"Proposé : Base du Groupe Ombre (Route 123), Sbire du Groupe Ombre (OMBRE_SBIRE_BASE_1)",,,"Bélier Noir, Charge Noire, Souffle Noir",Vitesse Extrême
+81,"Tauros de Paldea, Race Flamboyante",Après la Ligue,70,Validé,Combat / Feu,,Forme régionale,"Proposé : Base du Groupe Ombre (Route 123), Sbire du Groupe Ombre (OMBRE_SBIRE_BASE_2)",,,"Bélier Noir, Charge Noire, Souffle Noir",Feu Sacré
+82,"Tauros de Paldea, Race Aquatique",Après la Ligue,70,Validé,Combat / Eau,,Forme régionale,"Proposé : Base du Groupe Ombre (Route 123), Sbire du Groupe Ombre (OMBRE_SBIRE_BASE_3)",,,"Bélier Noir, Charge Noire, Souffle Noir",Déferlante
+83,Typhlosion de Hisui,Avant le badge 7,40,Validé,Feu / Spectre,,Forme régionale,"Proposé : Mont Mémoria, Sbire du Groupe Ombre (OMBRE_MT_MEMORIA_2)",,,"Ardeur Noire, Onde Noire, Ciel Noir",Rayon Spectral
+84,Clamiral de Hisui,Après la Ligue,70,Validé,Eau / Ténèbres,,Forme régionale,"Proposé : Base du Groupe Ombre (Route 123), Sbire du Groupe Ombre (OMBRE_SBIRE_BASE_3)",,,"Bélier Noir, Charge Noire, Souffle Noir",Lame Psychique
+85,Archéduc de Hisui,Après la Ligue,70,Validé,Plante / Combat,,Forme régionale,"Proposé : Base du Groupe Ombre (Route 123), Sbire du Groupe Ombre (OMBRE_SBIRE_BASE_1)",,,"Bélier Noir, Charge Noire, Blocage Noir",Myria-Flèches
+86,Fragilady de Hisui,Après la Ligue,70,Validé,Plante / Combat,,Forme régionale,"Proposé : Base du Groupe Ombre (Route 123), Sbire du Groupe Ombre (OMBRE_SBIRE_BASE_2)",,,"Bélier Noir, Charge Noire, Folie Noire",Danse Éveil
+87,Funécire,Avant le badge 7,40,Validé,Spectre / Feu,,Lore du Groupe Ombre,"Décidé : Mont Mémoria, Sbire du Groupe Ombre (OMBRE_MT_MEMORIA_1)",Aspire la vie des gens,,"Ardeur Noire, Onde Noire, Ciel Noir",Flam. Spectrales
+88,Théffroi,Avant le badge 7,40,Validé,Spectre,,Lore du Groupe Ombre,"Décidé : Mont Mémoria, Sbire du Groupe Ombre (OMBRE_MT_MEMORIA_2)",,,"Rage Noire, Onde Noire, Brume Noire",Ébullition
+89,Tomberro,Avant le badge 7,40,Validé,Spectre,,Lore du Groupe Ombre,"Décidé : Mont Mémoria, Sbire du Groupe Ombre (OMBRE_MT_MEMORIA_1)",,,"Bélier Noir, Charge Noire, Souffle Noir",Vœu Soin
+90,Virovent,Avant le badge 7,40,Validé,Plante / Spectre,,Lore du Groupe Ombre,"Décidé : Mont Mémoria, Sbire du Groupe Ombre (OMBRE_MT_MEMORIA_1)",,,"Bélier Noir, Charge Noire, Ciel Noir",Vent Violent
+91,Bacabouh,Avant le badge 7,40,Validé,Spectre / Sol,,Lore du Groupe Ombre,"Décidé : Mont Mémoria, Sbire du Groupe Ombre (OMBRE_MT_MEMORIA_2)",,,"Rage Noire, Onde Noire, Blocage Noir",Cœur de Rancœur
+92,Miascarade,Après la Ligue,70,Validé,Plante / Ténèbres,,Starter introuvable,"Proposé : Base du Groupe Ombre (Route 123), Athaïs (OMBRE_ATHAIS_BASE)",,,"Bélier Noir, Charge Noire, Folie Noire",Ombre Portée
+93,Flâmigator,Après la Ligue,70,Validé,Feu / Spectre,,Starter introuvable,"Proposé : Base du Groupe Ombre (Route 123), Athaïs (OMBRE_ATHAIS_BASE)",,,"Ardeur Noire, Onde Noire, Ciel Noir",Aria de l'Écume
+94,Palmaval,Après la Ligue,70,Validé,Eau / Combat,,Starter introuvable,"Proposé : Base du Groupe Ombre (Route 123), Athaïs (OMBRE_ATHAIS_BASE)",,,"Bélier Noir, Charge Noire, Souffle Noir",Danse Draco
+95,Colimucus de Hisui,Après la Ligue,70,Validé,Acier / Dragon,,Forme régionale,"Proposé : Base du Groupe Ombre (Route 123), Arnauld (OMBRE_ARNAULD_BASE)",,,"Rage Noire, Onde Noire, Brume Noire",Pluie rouge
+96,Séracrawl de Hisui,Après la Ligue,70,Validé,Glace / Roche,,Forme régionale,"Proposé : Base du Groupe Ombre (Route 123), Arnauld (OMBRE_ARNAULD_BASE)",,,"Bélier Noir, Charge Noire, Souffle Noir",Vif Roc
+97,Mamanbo,Avant le badge 8,44,Validé,Eau,,Variété,"Proposé : Chenal 126, Nageuse Melanie (BRENDA)",Lié à l'Admiration de Lovdisc,,"Bélier Noir, Charge Noire, Brume Noire",Purification
+98,Superdofin,Avant le badge 8,44,Validé,Eau,,Variété,"Proposé : Chenal 126, Triathlete Isabel (ISOBEL)","Dofin, évolué au niveau 38",,"Bélier Noir, Charge Noire, Souffle Noir",Poing Météore
+99,Piétacé,Avant le badge 8,44,Validé,Glace,,Variété,"Proposé : Chenal 126, Nageuse Mylene (NIKKI)",,,"Bélier Noir, Charge Noire, Souffle Noir",Aqua-Jet
+100,Frissonille,Avant le badge 8,44,Validé,Glace / Insecte,,Variété,"Proposé : Algatia, Athaïs (OMBRE_ATHAIS_ALGATIA)",,,"Froid Noir, Onde Noire, Brume Noire",Lyophilisation
+101,Sinistrail,Avant le badge 8,44,Validé,Spectre / Plante,,Lore du Groupe Ombre,"Décidé : Épave, Arnauld (OMBRE_ARNAULD_EPAVE)",Spectre des épaves,,"Bélier Noir, Charge Noire, Blocage Noir",Requiem
+102,Sarmuraï,Avant le badge 8,44,Validé,Insecte / Eau,,Variété,"Proposé : Chenal 128, Topdresseur Steven (RUBEN)",,,"Bélier Noir, Charge Noire, Souffle Noir",Lame Sainte
+103,Dimoclès,Avant le badge 8,44,Validé,Acier / Spectre,,Lore du Groupe Ombre,"Décidé : Épave, Arnauld (OMBRE_ARNAULD_EPAVE)","L'épée du Voyageur, version Obscure",,"Bélier Noir, Charge Noire, Souffle Noir",Gladius Maximus
+104,Scalpion,Avant le badge 8,44,Validé,Ténèbres / Acier,,Lore du Groupe Ombre,"Décidé : Algatia, Athaïs (OMBRE_ATHAIS_ALGATIA)",,,"Bélier Noir, Charge Noire, Souffle Noir",Vagues à Lames
+105,Charbambin,Avant le badge 8,44,Validé,Feu,,Variété,"Proposé : Épave, Arnauld (OMBRE_ARNAULD_EPAVE)",L'armure choisie décide de l'évolution,,"Bélier Noir, Charge Noire, Percée Noire",Flamme Bleue
+106,Neitram,Avant le badge 8,44,Validé,Psy,,Lore du Groupe Ombre,"Décidé : Algatia, Athaïs (OMBRE_ATHAIS_ALGATIA)",Lié aux expériences et aux OVNI,,"Rage Noire, Onde Noire, Ciel Noir",Psycho-Boost
+107,Forgelina,Après la Ligue,70,Validé,Fée / Acier,,Variété,"Proposé : Base du Groupe Ombre (Route 123), Arnauld (OMBRE_ARNAULD_BASE)",,,"Bélier Noir, Charge Noire, Percée Noire",Poing Météore
+108,Floréclat,Après la Ligue,70,Validé,Roche / Poison,,Variété,"Proposé : Base du Groupe Ombre (Route 123), Arnauld (OMBRE_ARNAULD_BASE)",,,"Rage Noire, Onde Noire, Brume Noire",Lumi-Éclat
+109,Draïeul,Après la Ligue,70,Validé,Normal / Dragon,,Choisi par toi,"Proposé : Base du Groupe Ombre (Route 123), Doria (OMBRE_DORIA_BASE)",,,"Rage Noire, Onde Noire, Brume Noire",Vœu
+110,Carmache,Avant la Ligue,48,Validé,Dragon / Sol,,Dragon puissant,"Proposé : Route Victoire, Topdresseur Samuel (SAMUEL)",Carchacrok au niveau 48,,"Bélier Noir, Retour Noir, Souffle Noir",Aqua-Jet
+111,Solochi,Avant la Ligue,48,Validé,Ténèbres / Dragon,,Dragon puissant,"Proposé : Route Victoire, Topdresseur Ophelie (HALLE)",,,"Rage Noire, Onde Noire, Souffle Noir",Croc Fatal
+112,Écaïd,Avant la Ligue,48,Validé,Dragon / Combat,,Dragon puissant,"Proposé : Site Météore, Dracologue Nicolas (NICOLAS_1)",Ékaïser au niveau 45,,"Bélier Noir, Retour Noir, Souffle Noir",Mach Punch
+113,Fantyrm,Avant la Ligue,48,Validé,Dragon / Spectre,,Dragon puissant,"Proposé : Route Victoire, Topdresseur Vito (VITO)",,,"Bélier Noir, Retour Noir, Ciel Noir",Ombre Portée
+114,Cryodo,Avant la Ligue,48,Validé,Dragon / Glace,,Dragon puissant,"Proposé : Route Victoire, Topdresseur Oliver (OWEN)",,,"Bélier Noir, Retour Noir, Souffle Noir",Triple Axel
+115,Incisache,Avant la Ligue,48,Validé,Dragon,,Dragon puissant,"Proposé : Route Victoire, Topdresseur Julie (JULIE)",Tranchodon au niveau 48,,"Bélier Noir, Retour Noir, Souffle Noir",Hache de Pierre
+116,Pyronille,Avant la Ligue,48,Validé,Insecte / Feu,,Variété,"Proposé : Route Victoire, Topdresseur Michelle (MICHELLE)",,,"Ardeur Noire, Rage Noire, Ciel Noir",Telluriforce
+117,Scolocendre,Après la Ligue,70,Validé,Feu / Insecte,,Choisi par toi,"Proposé : Base du Groupe Ombre (Route 123), Arnauld (OMBRE_ARNAULD_BASE)",,Oui,"Bélier Noir, Retour Noir, Blocage Noir",Escarmouche
+118,Duralugon,Avant la Ligue,48,Validé,Acier / Dragon,,Variété,"Proposé : Route Victoire, Léon (OMBRE_LEON_ROUTE_VICTOIRE)",,Oui,"Rage Noire, Onde Noire, Percée Noire",Canon Dynamax
+119,Ronflex,Après la Ligue,70,Validé,Normal,,Clin d'œil à Pokémon XD,"Proposé : Base du Groupe Ombre (Route 123), Arnauld (OMBRE_ARNAULD_BASE)",Un Obscur de XD,Oui,"Bélier Noir, Retour Noir, Chute Noire",Paresse
+120,Ptéra,Avant la Ligue,48,Validé,Roche / Vol,,Lore du Groupe Ombre,"Décidé : Route Victoire, Léon (OMBRE_LEON_ROUTE_VICTOIRE)",Fossile ranimé,,"Bélier Noir, Retour Noir, Ciel Noir",Vif Roc
+121,Galvagon,Après la Ligue,70,Validé,Électrik / Dragon,,Lore du Groupe Ombre,"Proposé : Base du Groupe Ombre (Route 123), Léon (OMBRE_LEON_BASE)",Fossile mal assemblé : une vraie expérience,,"Bélier Noir, Retour Noir, Folie Noire",Électacle
+122,Galvagla,Après la Ligue,70,Validé,Électrik / Glace,,Lore du Groupe Ombre,"Proposé : Base du Groupe Ombre (Route 123), Léon (OMBRE_LEON_BASE)",Fossile mal assemblé,,"Bélier Noir, Retour Noir, Folie Noire",Éclats Glace
+123,Hydragon,Après la Ligue,70,Validé,Eau / Dragon,,Lore du Groupe Ombre,"Proposé : Base du Groupe Ombre (Route 123), Léon (OMBRE_LEON_BASE)",Fossile mal assemblé,,"Bélier Noir, Retour Noir, Folie Noire",Danse Draco
+124,Hydragla,Après la Ligue,70,Validé,Eau / Glace,,Lore du Groupe Ombre,"Proposé : Base du Groupe Ombre (Route 123), Léon (OMBRE_LEON_BASE)",Fossile mal assemblé,,"Bélier Noir, Retour Noir, Folie Noire",Aqua-Jet
+125,Rayquaza,Après la Ligue,70,Validé,Dragon / Vol,,Choisi par toi,"Décidé : Base du Groupe Ombre (Route 123), Doria (OMBRE_DORIA_BASE)",Purifiable seulement avec Libégon doré,,"Retour Noir, Bélier Noir, Ciel Noir, Souffle Noir",Lame Pangéenne
+126,Artikodin de Galar,Après la Ligue,70,Validé,Psy / Vol,,Forme régionale,"Décidé : Base du Groupe Ombre (Route 123), Doria (OMBRE_DORIA_BASE)",XD : les trois oiseaux appartiennent au chef,,"Aéro Noir, Typhon Noir, Brume Noire, Folie Noire",Blizzard
+127,Électhor de Galar,Après la Ligue,70,Validé,Combat / Vol,,Forme régionale,"Décidé : Base du Groupe Ombre (Route 123), Doria (OMBRE_DORIA_BASE)",XD : les trois oiseaux appartiennent au chef,,"Retour Noir, Bélier Noir, Souffle Noir, Percée Noire",Électacle
+128,Sulfura de Galar,Après la Ligue,70,Validé,Ténèbres / Vol,,Forme régionale,"Décidé : Base du Groupe Ombre (Route 123), Doria (OMBRE_DORIA_BASE)",XD : les trois oiseaux appartiennent au chef,,"Aéro Noir, Typhon Noir, Folie Noire, Ciel Noir",Déflagration
+129,Gueriaigle de Hisui,Après la Ligue,70,Validé,Psy / Vol,,Forme régionale,"Décidé : Base du Groupe Ombre (Route 123), Doria (OMBRE_DORIA_BASE)",Évolue normalement au niveau 54,,"Aéro Noir, Typhon Noir, Brume Noire, Percée Noire",Aéroblast
+130,Sylveroy Obscur,Après la Ligue,75,Validé,Psy / Ténèbres,Aura Obscure,Choisi par toi,"Décidé : Base du Groupe Ombre (Route 123), sauvage, juste après Doria","La source : c'est grâce à lui que le Groupe Ombre crée les Obscurs. Forme à part, meilleures stats",,"Rage Noire, Aéro Noir, Ciel Noir, Percée Noire",Soin Floral

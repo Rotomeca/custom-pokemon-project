@@ -9333,6 +9333,26 @@
       "secondary_tileset": "gTileset_Lab",
       "border_filepath": "data/layouts/LittlerootIndoorSecretLab/border.bin",
       "blockdata_filepath": "data/layouts/LittlerootIndoorSecretLab/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE123_REPERE_MECHANT_RDC",
+      "name": "Route123_RepereMechantRDC_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/Route123_RepereMechantRDC/border.bin",
+      "blockdata_filepath": "data/layouts/Route123_RepereMechantRDC/map.bin"
+    },
+    {
+      "id": "LAYOUT_ROUTE123_REPERE_MECHANT_M1",
+      "name": "Route123_RepereMechant_m1_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/Route123_RepereMechant_m1/border.bin",
+      "blockdata_filepath": "data/layouts/Route123_RepereMechant_m1/map.bin"
     }
   ]
 }

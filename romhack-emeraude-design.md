@@ -838,7 +838,7 @@ Exceptions : les cadeaux du Voyageur (Phione, Type:0, Cosmog, Terapagos) et Melo
 | Éthernatos | Centre Spatial d'Algatia |
 | Wushours | Dojo de Myokara |
 | Blizzeval, Spectreval | Route 123 |
-| Sylveroy | Obscur, dernier combat contre le Groupe Ombre |
+| Sylveroy | Obscur, base du Groupe Ombre (Route 123), dernier combat |
 | Chongjian, Baojian, Dinglu, Yuyu | Quatre grottes scellées |
 | Ogerpon | Route 123, une fois Félicanis, Fortusimia et Favianos capturés |
 
@@ -1091,16 +1091,17 @@ Noms et valeurs de Pokémon XD, d'après Pokébip et Poképédia.
 
 **Rayquaza Obscur**
 
-- Volé par le **Groupe Ombre** au Pilier Céleste, puis rendu Obscur.
+- Volé par **Doria**, chef du Groupe Ombre, au Pilier Céleste, puis rendu Obscur.
+- On le récupère **contre Doria**, après la Ligue, dans la base de la Route 123.
 
 - Célébi ne peut le purifier que si Kraknoix, Vibraninf ou Libégon **aux yeux dorés** est dans l'équipe.
 
 **Sylveroy Obscur, la source**
 
-- C'est le **129e Obscur**, et c'est grâce à lui que le Groupe Ombre peut en créer.
+- C'est l'Obscur **n° 130**, et c'est grâce à lui que le Groupe Ombre peut en créer.
 - **Forme à part**, avec de meilleures stats que Sylveroy.
 
-- **Où** : tout dernier combat contre le Groupe Ombre, juste après le chef, après la Ligue (niv. 75 proposé). **Sauvage** : comme les autres légendaires, il faut d'abord le **battre**, puis on le capture. En cas de défaite, il reste là et on peut réessayer. Combat **séparé**, et l'équipe du joueur est **soignée** entre les deux.
+- **Où** : base du Groupe Ombre, Route 123. Tout dernier combat, juste après Doria, après la Ligue (niv. 75). **Sauvage** : comme les autres légendaires, il faut d'abord le **battre**, puis on le capture. En cas de défaite, il reste là et on peut réessayer. Combat **séparé**, et l'équipe du joueur est **soignée** entre les deux.
 
 | | Sylveroy | Sylveroy Obscur | À cheval |
 |---|---|---|---|
@@ -1128,11 +1129,79 @@ Noms et valeurs de Pokémon XD, d'après Pokébip et Poképédia.
 
 Les décisions encore à prendre sont dans la liste des tâches (section 14, étape D).
 
+### La trame du Groupe Ombre (validée)
+
+**Leur but.** Pour Doria, leur chef, le lien entre un Pokémon et son dresseur est une faiblesse : un cœur fermé n'a pas peur et ne désobéit pas. Sylveroy leur sert à couper ce lien.
+
+- **Des dresseurs ordinaires ont des Obscurs** parce que le groupe les leur **offre**, pour les tester. La plupart ne savent pas ce qu'ils ont.
+- **Rayquaza** est leur preuve ultime : si le cœur du gardien du ciel se ferme, aucun autre ne résistera.
+- **Kraknoix aux yeux dorés** est le seul Pokémon qui les menace : il voit l'aura et aide à purifier.
+
+**Les membres**
+
+| Membre | Rôle |
+|---|---|
+| **Doria**, chef | Un homme, ancien élève du Professeur Seko, en même temps que le Professeur If. Doria ferme les cœurs, If cherche à les rouvrir |
+| **Arnauld**, admin 1 | Distribue les Obscurs aux dresseurs |
+| **Athaïs**, admin 2 | Traque Kraknoix |
+| **Léon**, scientifique | Fait les expériences : Nucléos, Ptéra ranimé, puis les fossiles mal assemblés |
+| Les Sbires | Un ou deux par étape, pas plus |
+
+**Quand et où**
+
+| Moment | Lieu | Ce qui se passe | Obscurs |
+|---|---|---|---|
+| Badge 1 | Sortie de Mérouville | Allusion du Voyageur, après Roxanne | - |
+| Avant le badge 3 | Poivressel, Routes 110 et 103 | Les voyous, le Riolu du rival, le « Pshit ! », le premier Sbire | Coxy, Osselait, Soporifik |
+| Avant le badge 3 | Lavandia, devant l'arène | Un Sbire teste son Obscur contre les dresseurs qui sortent de l'arène | Debugant |
+| Avant le badge 4 | Site Météore | Léon : on découvre les **expériences** | Nucléos |
+| Avant le badge 5 | Désert, Route 111 | Un Sbire **offre** un Obscur « gratuit » au joueur. Le joueur refuse, il attaque | Grimalin, Escroco |
+| Avant le badge 6 | Route 119 | Athaïs veut prendre Kraknoix au joueur | Brocélôme, Pitrouille, Tutafeh de Galar |
+| Avant le badge 7 | Mont Mémoria | Ils volent les spectres des tombes | Funécire, Théffroi, Tomberro, Virovent, Bacabouh, Typhlosion de Hisui |
+| Avant le badge 8 | Épave | Arnauld | Sinistrail, Dimoclès, Charbambin |
+| Avant le badge 8 | Centre Spatial d'Algatia | Athaïs | Neitram, Scalpion, Frissonille |
+| Après Groudon et Kyogre | Pilier Céleste | **Première apparition de Doria**, qui vole Rayquaza | - |
+| Avant la Ligue | Route Victoire | Léon et son premier fossile ranimé | Ptéra, Duralugon |
+| Après la Ligue | Leur base, Route 123 | Trois Sbires, Léon, Arnauld, Athaïs, Doria, le soin de l'équipe, puis Sylveroy | Voir « Les combats de la base » |
+
+- **L'histoire d'Émeraude ne change pas.** Le groupe agit à côté de la Team Magma et de la Team Aqua, jamais à leur place.
+- **Planques Magma et Aqua** : seulement les documents bonus de l'Obscurs Dex. Le Groupe Ombre espionnait les deux équipes.
+- **Route 119** : prévoir une variante si aucun Kraknoix aux yeux dorés, ni évolution, n'est dans l'équipe. Le joueur ne perd jamais Kraknoix.
+- **Mont Mémoria** : scène séparée de celle de la Team Aqua au sommet, donc dans les étages.
+
+**La base, Route 123**
+
+- Sylveroy est le roi des récoltes. Autour de sa prison, **les plantes fanent**. Le Maître des Baies s'en plaint **bien avant la fin** : l'indice est sous les yeux du joueur.
+- Après la Ligue, **Blizzeval et Spectreval** sont sur cette route parce qu'ils **cherchent leur roi**.
+- L'entrée reste fermée jusqu'à la victoire contre la Ligue.
+- **Ordre** : trois Sbires, Léon (dernier combat), Arnauld et Athaïs, Doria, le soin de l'équipe, Sylveroy.
+- Une fois Sylveroy purifié, les plantes de la route **refleurissent** (proposition).
+
+**Les combats de la base** (équipes proposées, dans « Dresseurs par lieu.xlsx »)
+
+Léon, Arnauld, Athaïs et Doria ont chacun **six Obscurs**, au niveau 70. Les trois Sbires en ont **deux** chacun.
+
+| Membre | Équipe |
+|---|---|
+| Sbire 1 | Tauros combatif, Archéduc de Hisui |
+| Sbire 2 | Tauros flamboyant, Fragilady de Hisui |
+| Sbire 3 | Tauros aquatique, Clamiral de Hisui |
+| Léon | Galvagon, Galvagla, Hydragon, Hydragla, Salarsen, Smogogo de Galar |
+| Arnauld | Colimucus et Séracrawl de Hisui, Forgelina, Floréclat, Scolocendre, Ronflex |
+| Athaïs | Miascarade, Flâmigator, Palmaval, Gorythmic, Pyrobut, Lézargus : six starters volés |
+| Doria | Rayquaza, les trois oiseaux de Galar, Gueriaigle de Hisui, Draïeul |
+
+- Vingt-cinq de ces Obscurs étaient prévus avant la Ligue, aux niveaux 33 à 48. Ils passent après la Ligue, au niveau 70 (D.22).
+
+**La fin de Doria (décidée)** : voir Sylveroy guéri lui fait changer d'avis. Pas d'arrestation.
+
+- **Où** : au labo de Bourg-en-Vol, puisque c'est là que Célébi purifie Sylveroy, une fois sa jauge vide. Après sa défaite, il quitte la base, puis revient au labo ce jour-là, face au Professeur If.
+
 ### Le vol de Rayquaza (Pilier Céleste)
 
 - **Quand** : à l'endroit et au moment où on capture Rayquaza dans Émeraude, donc avant la Ligue. L'histoire de Groudon et Kyogre ne change pas.
 
-1. Le joueur arrive au sommet. Un membre du **Groupe Ombre** capture Rayquaza devant lui et s'enfuit.
+1. Le joueur arrive au sommet. **Doria**, chef du Groupe Ombre, apparaît pour la première fois, capture Rayquaza devant lui et s'enfuit.
 2. Aucun légendaire ne prend sa place : le sommet reste vide.
 3. Si le joueur **sort puis revient**, il y trouve un **Mordudor, forme Marche**.
 
@@ -1374,12 +1443,12 @@ La règle est donc déjà respectée partout. **Sans changement** : Bastien, Vol
 
 - [x] ~~D.1 **Professeur des Obscurs** : nom **Professeur If** (affiché PROF. IF) ; passé : ancien **élève du Professeur Seko**.~~
 - [x] ~~D.2 **Ouverture du labo** : après le 3e combat du rival, avec la scène du « Pshit ! » sur la Route 110.~~
-- [ ] D.3 **Dresseurs Obscurs** : ~~liste des 130 Pokémon~~, dans le tableau « Les 130 Pokémon Obscurs ». Reste : choisir les dresseurs et les lieux des paliers suivants. *Avant l'étape 8*
+- [ ] D.3 **Dresseurs Obscurs** : les 130 ont maintenant un dresseur et un lieu proposés, dans le tableau des Obscurs et « Dresseurs par lieu.xlsx ». Reste : relire et valider. *Avant l'étape 8*
 - [ ] D.4 **Équipes du rival**, combats 2 à 5 : Tommy. *Avant l'étape 9*
 - [ ] D.5 **Rencontres hors des premières zones** avec des Pokémon absents d'Émeraude (Mangriff, Séléroc, Zarbi, petites scènes) : proposition, les garder comme rencontres uniques. *Avant l'étape 10*
-- [ ] D.6 **Aragon et son Rayquaza**, vu que le joueur vient de se faire voler le sien : proposition, le remplacer par Zekrom. *Avant l'étape 11*
+- [ ] D.6 **Aragon et son Rayquaza** : à remplacer, vu que Doria vient de voler celui du Pilier Céleste. Proposition : Zekrom. *Avant l'étape 11*
 - [ ] D.7 **Cristaux Z, Méga-Gemmes, Gigamax** : où les trouver (section 11). Tenir compte de Bastien, qui donne déjà Combat, et de M. Rochard, qui donne celui du starter. *Avant l'étape 11*
-- [ ] D.8 **Rayquaza Obscur** : où, quand et contre qui on le récupère. Proposition : le chef du Groupe Ombre, après la Ligue. *Avant l'étape 12*
+- [x] ~~D.8 **Rayquaza Obscur** : récupéré contre Doria, après la Ligue, dans la base de la Route 123.~~
 - [ ] D.9 **Lieux des légendaires** : confirmer ou changer les propositions de la section 9. *Avant l'étape 12*
 - [ ] D.10 **Évolution de Meltan** chez le Voyageur : proposition, bonheur élevé. *Avant l'étape 12*
 - [ ] D.11 **Lunettes de Pépé** : elles lancent Esprit Dragon à l'entrée, donc Libégon perd Yeux Dorés. Garder comme ça ? *Avant l'étape 12*
@@ -1389,7 +1458,11 @@ La règle est donc déjà respectée partout. **Sans changement** : Bastien, Vol
 - [x] ~~D.15 **Revanches de la Ligue, version hardcore** : base validée (section 13). Équipes à faire.~~
 - [ ] D.16 **Patchs Talent** : où les trouver. Proposition : un vers le badge 5 ou 6, puis Zone de Combat et revanches de la Ligue. *Quand on veut*
 - [ ] D.17 **Obscurs avant le badge 5** : 18 prévus, mais presque seulement le désert et l'arène de Clémentiville pour les placer. Les garder tous, ou en décaler 9 après Norman, avec le Surf. *Avant l'étape 8*
-- [ ] D.18 **Marc et son Sylveroy** : il en a un normal, alors que Sylveroy est la source captive du Groupe Ombre. Même question que pour Aragon (D.6) : proposition, le remplacer par un autre restreint. *Avant l'étape 11*
+- [ ] D.18 **Marc et son Sylveroy** : à remplacer, vu que Sylveroy est la source captive du Groupe Ombre. Reste à choisir un autre restreint (proposition : Lugia). Reporté par Tommy. *Avant l'étape 11*
+- [x] ~~D.19 **Fin de Doria** : change d'avis en voyant Sylveroy guéri.~~
+- [x] ~~D.20 **Noms du Groupe Ombre** : Doria (chef), Arnauld (admin 1), Athaïs (admin 2), Léon (scientifique).~~
+- [x] ~~D.21 **Debugant Obscur** : Sbire devant l'arène de Lavandia.~~
+- [ ] D.22 **Vingt-cinq Obscurs déplacés après la Ligue**, au niveau 70, pour remplir les combats de la base. À valider. *Avant l'étape 8*
 
 ### Étape 1. Fondations
 
@@ -1522,6 +1595,7 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [x] ~~8.13 **Célébi au labo** : appel du professeur après le premier Obscur **autre que Mordudor** (capturé ou donné, Meloetta comprise), même sans être jamais allé au labo, choix d'un Pokémon de l'équipe ou du PC, purification si la jauge est vide. Rattacher le script de purification déjà écrit (`Purification_EventScript_Pierre`). Refus avec un message pour Rayquaza et Sylveroy sans Kraknoix aux yeux dorés.~~ *(appel au premier Obscur ≠ Mordudor, purification équipe et PC ; la réception de Meloetta passera par `NoteMonInObscursDex`)*
 - [x] ~~8.14 **Purification** : expérience rendue, attaques remplacées, surnom possible.~~
 - [ ] 8.15 **Dresseurs Obscurs** placés dans Hoenn (`Shadow: N` dans `trainers.party`), d'après le tableau « Les 130 Pokémon Obscurs » : N est le numéro du tableau (1 à 130, Mordudor = 1). Le Carvanha du Sbire, au Bois Clémenti, ne sert qu'aux tests : le retirer ensuite, avec le PNJ provisoire.
+- [ ] 8.25 **Équipes des dresseurs** : reporter « Dresseurs par lieu.xlsx » dans `trainers.party` (équipes proposées, revanches et nouveaux dresseurs). **Test** : compiler, puis vérifier les attaques et talents refusés.
 - [ ] 8.16 **Premières zones** : compléter avec des Pokémon qu'aucun dresseur Obscur ne possède. Pas besoin de les avoir tous.
 - [ ] 8.17 **Test** : capturer un Obscur, en rater un autre, le récupérer chez le professeur, en purifier un du début à la fin avec Célébi, depuis l'équipe puis depuis le PC.
 - [ ] 8.18 **Gène Gigamax** sur les douze Obscurs concernés (section 11). Attention : dans `trainers.party`, `Gigantamax: Yes` fait aussi Dynamaxer le Pokémon par le dresseur. Donner le gène sans déclencher le Dynamax, et vérifier qu'il reste après la capture, la purification et l'évolution.
@@ -1573,7 +1647,7 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 
 **Scènes et rencontres**
 
-- [ ] 10.16 **Vol de Rayquaza** au Pilier Céleste par le Groupe Ombre. Le sommet reste vide.
+- [ ] 10.16 **Vol de Rayquaza** au Pilier Céleste par Doria, sa première apparition. Le sommet reste vide.
 - [ ] 10.17 **Mordudor, forme Marche** : présent si le joueur sort puis revient.
 - [ ] 10.18 **Baromètre** au Centre Météo, après Groudon et Kyogre, avec Morphéo dans l'équipe.
 - [ ] 10.19 **Mangriff ou Séviper**, Route 114 : on choisit lequel affronter.
@@ -1586,6 +1660,19 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [ ] 10.26 **Gringolem**, Ruines Désert.
 - [ ] 10.27 **Porygon**, Casino de Lavandia.
 - [ ] 10.28 **Test** : faire la quête de Meloetta par les concours, puis une deuxième fois par Queulorior.
+
+**Trame du Groupe Ombre** (section 9)
+
+- [ ] 10.29 **Site Météore** : Léon, avec Nucléos.
+- [ ] 10.30 **Désert, Route 111** : le Sbire qui offre un Obscur, puis attaque avec Grimalin.
+- [ ] 10.31 **Route 119** : Athaïs veut Kraknoix. Brocélôme et Pitrouille. Variante sans Kraknoix dans l'équipe.
+- [ ] 10.32 **Mont Mémoria**, dans les étages : le vol des spectres, avec cinq Obscurs à répartir entre les Sbires.
+- [ ] 10.33 **Épave** : Arnauld, avec Sinistrail et Dimoclès.
+- [ ] 10.34 **Centre Spatial d'Algatia** : Athaïs, avec Neitram et Scalpion.
+- [ ] 10.35 **Route Victoire** : Léon, avec Ptéra et Duralugon. Son dernier combat est dans la base (12.38).
+- [ ] 10.36 **Route 123** : plantes fanées, plaintes du Maître des Baies, entrée de la base fermée jusqu'à la Ligue.
+- [ ] 10.37 **Test** : perdre chaque combat du Groupe Ombre, puis en gagner un sans capturer l'Obscur. L'histoire continue, et l'Obscur passe en « Raté ».
+- [ ] 10.38 **Lavandia**, devant l'arène : un Sbire, avec Debugant. À faire avant le badge 3, sans bloquer l'entrée de l'arène.
 
 ### Étape 11. Ligue
 
@@ -1655,6 +1742,9 @@ Le plus gros chantier. À faire dans cet ordre (section 9). Décisions D.1 à D.
 - [ ] 12.35 **Coup du Voyageur** : puissance copiée sur la plus forte des autres attaques, type du lanceur, ignore hausses, murs, abris et clones. **Test** : avec Coup Victoire, sans lui, sans autre attaque offensive, et contre Abri, Protection, Clonage et Reflet.
 - [ ] 12.36 **Célébi rejoint le joueur** quand les 130 Obscurs sont purifiés, une seule fois.
 - [ ] 12.37 **Kraknoix aux yeux dorés de secours**, à Là-Bas : seulement si le premier a été relâché. **Test** : le relâcher, le retrouver, et vérifier qu'il n'apparaît pas quand on l'a encore dans l'équipe, au PC ou à la Pension.
+- [ ] 12.38 **Base du Groupe Ombre**, Route 123 : nouvelle carte, ouverte après la Ligue. Trois Sbires, Léon, Arnauld, Athaïs, Doria, le soin, puis Sylveroy (12.27).
+- [ ] 12.39 **Combat de Doria** : Rayquaza, les trois oiseaux de Galar, Gueriaigle et Draïeul, tous Obscurs. Prévoir ce qui se passe quand on en rate un.
+- [ ] 12.40 **Fin de Doria** : scène au labo à la purification de Sylveroy, et plantes de la Route 123 qui refleurissent après la purification de Sylveroy.
 
 ### Étape 13. Finitions
 
